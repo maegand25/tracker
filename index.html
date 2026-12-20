@@ -3,112 +3,630 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>4-Week Solo Reset Planner</title>
+  <title>4-Week Solo Reset Dashboard</title>
   <style>
     :root {
-      --bg: #fbf6f2;
-      --card: #fffdfb;
-      --ink: #3b322c;
-      --muted: #7c6f66;
-      --accent: #d98a9c;
-      --accent-soft: #f7e6eb;
-      --border: #efe4dc;
+      --bg: #f6f1ec;
+      --surface: #fffdf9;
+      --ink: #2f2824;
+      --muted: #766960;
+      --line: #eadfd5;
+      --peach: #f9e4d8;
+      --rose: #f8e1e8;
+      --sage: #e3efe6;
+      --sky: #e3eff9;
+      --lavender: #ebe5f8;
+      --butter: #f9f0cf;
+      --accent: #5b7c99;
     }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      padding: 28px 16px;
+      padding: 20px;
     }
-    .planner {
-      max-width: 680px;
+
+    .app-shell {
+      max-width: 1120px;
       margin: 0 auto;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 28px;
-      box-shadow: 0 12px 30px rgba(59, 50, 44, 0.06);
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 18px;
+      align-items: start;
     }
-    h1 { margin: 0 0 6px; font-size: 1.6rem; }
-    .subtitle { margin: 0 0 22px; color: var(--muted); font-size: 0.95rem; }
-    .task {
+
+    .rail {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 16px 10px;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 12px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
+      gap: 14px;
+      position: sticky;
+      top: 20px;
+      box-shadow: 0 8px 24px rgba(47, 40, 36, 0.04);
+    }
+
+    .rail-dot {
+      width: 44px;
+      height: 44px;
       border-radius: 14px;
+      border: 1px solid var(--line);
       background: var(--bg);
-      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
       cursor: pointer;
     }
-    .task input { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; }
-    .task.done span { text-decoration: line-through; color: var(--muted); }
-    .note-box {
-      margin-top: 20px;
-      background: var(--accent-soft);
-      border-radius: 16px;
-      padding: 16px;
+
+    .rail-dot.active {
+      background: var(--rose);
+      border-color: #e6c2ce;
     }
-    .note-box label { display: block; font-weight: 600; margin-bottom: 8px; }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(47, 40, 36, 0.04);
+    }
+
+    .banner {
+      grid-column: span 12;
+      padding: 0;
+      overflow: hidden;
+      position: relative;
+      min-height: 175px;
+      background: linear-gradient(120deg, #222b52 0%, #4b5d8f 48%, #e5a99c 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .banner-scenery {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 82% 28%, rgba(255, 245, 214, 0.9) 0 24px, transparent 26px),
+        linear-gradient(to top, rgba(34, 46, 54, 0.78) 0 46px, transparent 47px);
+      pointer-events: none;
+    }
+
+    .banner-content {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      padding: 24px 26px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .banner h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      font-weight: 700;
+    }
+
+    .banner p {
+      margin: 0;
+      font-size: 0.95rem;
+      opacity: 0.92;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .habits-card {
+      grid-column: span 7;
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+
+    .card-head h2 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+
+    .reset-btn {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .tiles-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .habit-tile {
+      border: 1px solid rgba(47, 40, 36, 0.08);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+      text-align: left;
+    }
+
+    .habit-tile:hover { transform: translateY(-2px); }
+    .habit-tile.t-peach { background: var(--peach); }
+    .habit-tile.t-rose { background: var(--rose); }
+    .habit-tile.t-sage { background: var(--sage); }
+    .habit-tile.t-sky { background: var(--sky); }
+    .habit-tile.t-lavender { background: var(--lavender); }
+    .habit-tile.t-butter { background: var(--butter); }
+
+    .tile-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .check-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      display: grid;
+      place-items: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .habit-tile.done .check-badge {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .habit-tile.done .tile-title {
+      text-decoration: line-through;
+      opacity: 0.65;
+    }
+
+    .tile-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      line-height: 1.3;
+    }
+
+    .tile-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .right-stack {
+      grid-column: span 5;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .water-card {
+      background: linear-gradient(180deg, #eef6fc 0%, #dceefa 100%);
+      border-color: #c8e0f2;
+    }
+
+    .water-visual {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 12px 0 14px;
+    }
+
+    .glass-box {
+      width: 68px;
+      height: 84px;
+      border: 2px solid #6b9ac4;
+      border-top: none;
+      border-radius: 0 0 14px 14px;
+      background: rgba(255, 255, 255, 0.55);
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .glass-fill {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 0%;
+      background: linear-gradient(180deg, #7cc0f0 0%, #4b96d1 100%);
+      transition: height 0.25s ease;
+    }
+
+    .water-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-soft {
+      background: rgba(255, 255, 255, 0.75);
+      color: var(--ink);
+      border: 1px solid rgba(47, 40, 36, 0.12);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mood-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .mood-btn {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      border-radius: 14px;
+      padding: 10px 4px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .mood-btn span:first-child { font-size: 1.3rem; }
+    .mood-btn.selected {
+      background: var(--butter);
+      border-color: #d9be6c;
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .weekly-card {
+      grid-column: span 7;
+    }
+
+    .weekly-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+
+    .weekly-item input {
+      width: 17px;
+      height: 17px;
+      accent-color: #7c68a6;
+      cursor: pointer;
+    }
+
+    .weekly-item.done span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .note-card {
+      grid-column: span 5;
+      background: var(--rose);
+      border-color: #edd0d9;
+    }
+
     textarea {
       width: 100%;
-      min-height: 76px;
-      border: 1px solid #e7cfd6;
-      border-radius: 12px;
-      padding: 10px;
+      min-height: 125px;
+      border: 1px solid #e2c2cd;
+      border-radius: 16px;
+      padding: 12px;
       font-family: inherit;
-      background: #ffffff;
+      font-size: 0.92rem;
+      background: rgba(255, 255, 255, 0.85);
       color: var(--ink);
+      resize: vertical;
+    }
+
+    @media (max-width: 860px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .rail {
+        position: static;
+        flex-direction: row;
+        justify-content: center;
+        padding: 10px;
+      }
+      .habits-card, .right-stack, .weekly-card, .note-card {
+        grid-column: span 12;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .tiles-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <div class="planner">
-    <h1>4-Week Solo Reset Planner</h1>
-    <p class="subtitle">Small daily promises—checked off one step at a time.</p>
-    <div id="tasks"></div>
-    <div class="note-box">
-      <label for="reflection">Patience & Self-Trust Note</label>
-      <textarea id="reflection" placeholder="One promise I kept today or a moment I paused before snapping..."></textarea>
-    </div>
+  <div class="app-shell">
+    <nav class="rail" aria-label="Dashboard sections">
+      <button class="rail-dot active" title="Overview" onclick="scrollToCard('topBanner')">✨</button>
+      <button class="rail-dot" title="Daily Habits" onclick="scrollToCard('habitsCard')">🌿</button>
+      <button class="rail-dot" title="Hydration & Mood" onclick="scrollToCard('waterCard')">💧</button>
+      <button class="rail-dot" title="Weekly & Reset" onclick="scrollToCard('weeklyCard')">🌸</button>
+    </nav>
+
+    <main class="main-grid">
+      <section class="card banner" id="topBanner">
+        <div class="banner-scenery"></div>
+        <div class="banner-content">
+          <div>
+            <h1 id="greeting">4-Week Solo Reset</h1>
+            <p id="dateSubline">Small daily promises—movement, calm patience, and care for yourself.</p>
+          </div>
+          <div class="pill" id="progressPill">0 of 6 daily habits done</div>
+        </div>
+      </section>
+
+      <section class="card habits-card" id="habitsCard">
+        <div class="card-head">
+          <h2>Daily Habits (60m Split Reset)</h2>
+          <button class="reset-btn" id="clearDailyBtn" type="button">Uncheck all</button>
+        </div>
+        <div class="tiles-grid" id="tilesGrid"></div>
+      </section>
+
+      <div class="right-stack">
+        <section class="card water-card" id="waterCard">
+          <div class="card-head">
+            <h2>Drink Water</h2>
+            <span class="pill" id="waterCountLabel" style="background:#fff;color:#2f2824;border-color:#c8e0f2;">0 of 8 glasses</span>
+          </div>
+          <div class="water-visual">
+            <div class="glass-box">
+              <div class="glass-fill" id="glassFill"></div>
+            </div>
+            <div>
+              <div style="font-weight:700;margin-bottom:4px;">Steady hydration</div>
+              <div style="font-size:0.84rem;color:var(--muted);">Helps keep afternoon energy and skin steady.</div>
+            </div>
+          </div>
+          <div class="water-actions">
+            <button class="btn-primary" id="addGlassBtn" type="button">+ Pour a glass</button>
+            <button class="btn-soft" id="minusGlassBtn" type="button">−1</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2>How do you feel right now?</h2>
+          </div>
+          <div class="mood-row" id="moodRow"></div>
+        </section>
+      </div>
+
+      <section class="card weekly-card" id="weeklyCard">
+        <div class="card-head">
+          <h2>Weekly Reset & Self-Care</h2>
+        </div>
+        <div id="weeklyList"></div>
+      </section>
+
+      <section class="card note-card">
+        <div class="card-head">
+          <h2>Patience & Self-Trust Log</h2>
+        </div>
+        <textarea id="reflectionBox" placeholder="One promise I kept today, a moment I paused before snapping, or a small win..."></textarea>
+      </section>
+    </main>
   </div>
+
   <script>
-    const items = [
-      "Morning Face & Mobility (15 min)",
-      "Meeting Micro-Resets (2 x 5 min)",
-      "Steady Fuel & Water",
-      "Midday Outdoor / Indoor Reset (25 min)",
-      "'Commute Home' Reset at 5 PM (20 min)",
-      "Evening Face, Body & Wind-Down"
+    const dailyHabits = [
+      { title: "Morning Face & Mobility", sub: "15m · Cleanse, SPF + 10m desk stretch", color: "t-peach" },
+      { title: "Meeting Micro-Resets", sub: "2 × 5m · Calf raises, hip stretch, breaths", color: "t-sage" },
+      { title: "Steady Fuel & Snack", sub: "Protein + fiber so energy stays even", color: "t-butter" },
+      { title: "Midday Walk / Indoor Reset", sub: "25m · 10m screen-free + 15m call/walk", color: "t-sky" },
+      { title: "5 PM 'Commute Home'", sub: "20m · 15m Pilates/yoga + 5m quiet buffer", color: "t-lavender" },
+      { title: "Evening Face & Wind-Down", sub: "10–15m · Cleanse, moisturizer, hair/nails", color: "t-rose" }
     ];
-    const container = document.getElementById("tasks");
-    const saved = JSON.parse(localStorage.getItem("cozyPlannerChecks") || "{}");
 
-    items.forEach((label, idx) => {
-      const row = document.createElement("label");
-      row.className = "task" + (saved[idx] ? " done" : "");
-      const cb = document.createElement("input");
-      cb.type = "checkbox";
-      cb.checked = !!saved[idx];
-      cb.addEventListener("change", () => {
-        saved[idx] = cb.checked;
-        row.classList.toggle("done", cb.checked);
-        localStorage.setItem("cozyPlannerChecks", JSON.stringify(saved));
+    const weeklyHabits = [
+      "Body & KP Care (3–4x/wk): Salicylic wash + glycolic/PHA lotion on damp skin",
+      "Longer Outdoor or Trail Walk (1–2x/wk) in daylight",
+      "Low-Pressure Social Touchpoint (2x/wk): walk-and-talk or coffee/call",
+      "Protected Solo Rest Block (1x/wk): guilt-free quiet recharge",
+      "Sunday Feminine Reset (30m): hair mask/oil, nails & cuticles",
+      "Weekly Reset & Prep (30m): high-protein lunches & skincare check"
+    ];
+
+    const moods = [
+      { emoji: "🌧️", label: "Rough" },
+      { emoji: "☁️", label: "Low" },
+      { emoji: "🌤️", label: "Okay" },
+      { emoji: "☀️", label: "Good" },
+      { emoji: "✨", label: "Great" }
+    ];
+
+    const state = {
+      daily: JSON.parse(localStorage.getItem("reset_daily_v1") || "{}"),
+      weekly: JSON.parse(localStorage.getItem("reset_weekly_v1") || "{}"),
+      water: Number(localStorage.getItem("reset_water_v1") || "0"),
+      mood: localStorage.getItem("reset_mood_v1") || "",
+      note: localStorage.getItem("reset_note_v1") || ""
+    };
+
+    const now = new Date();
+    const hour = now.getHours();
+    const timeGreeting = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+    document.getElementById("greeting").textContent = `${timeGreeting} · 4-Week Solo Reset`;
+    document.getElementById("dateSubline").textContent =
+      now.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" }) +
+      " — one small promise at a time.";
+
+    function scrollToCard(id) {
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function updateProgressPill() {
+      const doneCount = Object.values(state.daily).filter(Boolean).length;
+      document.getElementById("progressPill").textContent =
+        `${doneCount} of ${dailyHabits.length} daily habits done`;
+    }
+
+    function renderDaily() {
+      const grid = document.getElementById("tilesGrid");
+      grid.innerHTML = "";
+      dailyHabits.forEach((h, idx) => {
+        const isDone = !!state.daily[idx];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `habit-tile ${h.color}` + (isDone ? " done" : "");
+        btn.innerHTML = `
+          <div class="tile-top">
+            <span>HABIT 0${idx + 1}</span>
+            <span class="check-badge">${isDone ? "✓" : ""}</span>
+          </div>
+          <div>
+            <div class="tile-title">${h.title}</div>
+            <div class="tile-sub">${h.sub}</div>
+          </div>
+        `;
+        btn.addEventListener("click", () => {
+          state.daily[idx] = !state.daily[idx];
+          localStorage.setItem("reset_daily_v1", JSON.stringify(state.daily));
+          renderDaily();
+          updateProgressPill();
+        });
+        grid.appendChild(btn);
       });
-      const span = document.createElement("span");
-      span.textContent = label;
-      row.append(cb, span);
-      container.appendChild(row);
+      updateProgressPill();
+    }
+
+    function renderWater() {
+      const clamped = Math.max(0, Math.min(8, state.water));
+      state.water = clamped;
+      localStorage.setItem("reset_water_v1", String(clamped));
+      document.getElementById("waterCountLabel").textContent = `${clamped} of 8 glasses`;
+      document.getElementById("glassFill").style.height = `${(clamped / 8) * 100}%`;
+    }
+
+    function renderMoods() {
+      const row = document.getElementById("moodRow");
+      row.innerHTML = "";
+      moods.forEach((m) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "mood-btn" + (state.mood === m.label ? " selected" : "");
+        b.innerHTML = `<span>${m.emoji}</span><span>${m.label}</span>`;
+        b.addEventListener("click", () => {
+          state.mood = m.label;
+          localStorage.setItem("reset_mood_v1", m.label);
+          renderMoods();
+        });
+        row.appendChild(b);
+      });
+    }
+
+    function renderWeekly() {
+      const wrap = document.getElementById("weeklyList");
+      wrap.innerHTML = "";
+      weeklyHabits.forEach((text, idx) => {
+        const isDone = !!state.weekly[idx];
+        const row = document.createElement("label");
+        row.className = "weekly-item" + (isDone ? " done" : "");
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = isDone;
+        cb.addEventListener("change", () => {
+          state.weekly[idx] = cb.checked;
+          localStorage.setItem("reset_weekly_v1", JSON.stringify(state.weekly));
+          renderWeekly();
+        });
+        const span = document.createElement("span");
+        span.textContent = text;
+        row.append(cb, span);
+        wrap.appendChild(row);
+      });
+    }
+
+    document.getElementById("addGlassBtn").addEventListener("click", () => {
+      state.water += 1;
+      renderWater();
     });
 
-    const note = document.getElementById("reflection");
-    note.value = localStorage.getItem("cozyPlannerNote") || "";
-    note.addEventListener("input", () => {
-      localStorage.setItem("cozyPlannerNote", note.value);
+    document.getElementById("minusGlassBtn").addEventListener("click", () => {
+      state.water -= 1;
+      renderWater();
     });
+
+    document.getElementById("clearDailyBtn").addEventListener("click", () => {
+      state.daily = {};
+      localStorage.setItem("reset_daily_v1", "{}");
+      renderDaily();
+    });
+
+    const noteEl = document.getElementById("reflectionBox");
+    noteEl.value = state.note;
+    noteEl.addEventListener("input", () => {
+      state.note = noteEl.value;
+      localStorage.setItem("reset_note_v1", noteEl.value);
+    });
+
+    renderDaily();
+    renderWater();
+    renderMoods();
+    renderWeekly();
   </script>
 </body>
 </html>
