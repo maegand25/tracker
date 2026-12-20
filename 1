@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cozy Daily Reset Planner</title>
+  <style>
+    :root {
+      --bg: #fbf6f2;
+      --card: #fffdfb;
+      --ink: #3b322c;
+      --muted: #7c6f66;
+      --accent: #d98a9c;
+      --accent-soft: #f7e6eb;
+      --border: #efe4dc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding: 28px 16px;
+    }
+    .planner {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 12px 30px rgba(59, 50, 44, 0.06);
+    }
+    h1 { margin: 0 0 6px; font-size: 1.6rem; }
+    .subtitle { margin: 0 0 22px; color: var(--muted); font-size: 0.95rem; }
+    .task {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      border-radius: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .task input { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; }
+    .task.done span { text-decoration: line-through; color: var(--muted); }
+    .note-box {
+      margin-top: 20px;
+      background: var(--accent-soft);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .note-box label { display: block; font-weight: 600; margin-bottom: 8px; }
+    textarea {
+      width: 100%;
+      min-height: 76px;
+      border: 1px solid #e7cfd6;
+      border-radius: 12px;
+      padding: 10px;
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--ink);
+    }
+  </style>
+</head>
+<body>
+  <div class="planner">
+    <h1>4-Week Solo Reset Planner</h1>
+    <p class="subtitle">Small daily promises—checked off one step at a time.</p>
+    <div id="tasks"></div>
+    <div class="note-box">
+      <label for="reflection">Patience & Self-Trust Note</label>
+      <textarea id="reflection" placeholder="One promise I kept today or a moment I paused before snapping..."></textarea>
+    </div>
+  </div>
+  <script>
+    const items = [
+      "Morning Face & Mobility (15 min)",
+      "Meeting Micro-Resets (2 x 5 min)",
+      "Steady Fuel & Water",
+      "Midday Outdoor / Indoor Reset (25 min)",
+      "'Commute Home' Reset at 5 PM (20 min)",
+      "Evening Face, Body & Wind-Down"
+    ];
+    const container = document.getElementById("tasks");
+    const saved = JSON.parse(localStorage.getItem("cozyPlannerChecks") || "{}");
+
+    items.forEach((label, idx) => {
+      const row = document.createElement("label");
+      row.className = "task" + (saved[idx] ? " done" : "");
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.checked = !!saved[idx];
+      cb.addEventListener("change", () => {
+        saved[idx] = cb.checked;
+        row.classList.toggle("done", cb.checked);
+        localStorage.setItem("cozyPlannerChecks", JSON.stringify(saved));
+      });
+      const span = document.createElement("span");
+      span.textContent = label;
+      row.append(cb, span);
+      container.appendChild(row);
+    });
+
+    const note = document.getElementById("reflection");
+    note.value = localStorage.getItem("cozyPlannerNote") || "";
+    note.addEventListener("input", () => {
+      localStorage.setItem("cozyPlannerNote", note.value);
+    });
+  </script>
+</body>
+</html>
