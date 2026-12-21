@@ -618,6 +618,29 @@
       font-size: 0.78rem;
     }
 
+    .weekly-history-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .weekly-period-label {
+      flex: 1;
+      min-width: 140px;
+      text-align: center;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .weekly-completion-count {
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-bottom: 12px;
+    }
+
     .weekly-item {
       position: relative;
       display: flex;
@@ -957,6 +980,13 @@
             <button class="reset-btn" id="addWeeklyHabitBtn" type="button">+ Add habit</button>
           </div>
         </div>
+        <div class="weekly-history-nav" aria-label="Browse weekly checklist history">
+          <button class="reset-btn" id="previousChecklistWeekBtn" type="button">← Previous week</button>
+          <span class="weekly-period-label" id="weeklyPeriodLabel"></span>
+          <button class="reset-btn" id="nextChecklistWeekBtn" type="button">Next week →</button>
+          <button class="reset-btn" id="currentChecklistWeekBtn" type="button">Current week</button>
+        </div>
+        <div class="weekly-completion-count" id="weeklyCompletionCount" aria-live="polite"></div>
         <div id="weeklyList"></div>
       </section>
 
@@ -1062,6 +1092,7 @@
       noteByDate: JSON.parse(localStorage.getItem("reset_note_by_date_v1") || "{}"),
       gratitudeByDate: JSON.parse(localStorage.getItem("reset_gratitude_by_date_v1") || "{}"),
       weekly: JSON.parse(localStorage.getItem("reset_weekly_v1") || "{}"),
+      weeklyHistoryByStart: JSON.parse(localStorage.getItem("reset_weekly_history_v1") || "{}"),
       activeWeek: Number(localStorage.getItem("reset_active_week_v1") || "1"),
       spending: JSON.parse(
         localStorage.getItem("reset_spending_v1") ||
@@ -1129,6 +1160,8 @@
       return getLocalDateKey(weekStart);
     }
 
+    let viewedWeeklyStart = getWeekStartKey(new Date());
+
     // Preserve entries saved before date history was added.
     const legacyDaily = JSON.parse(localStorage.getItem("reset_daily_v1") || "{}");
     const legacyWater = Number(localStorage.getItem("reset_water_v1") || "0");
@@ -1163,10 +1196,34 @@
       const currentWeekStart = getWeekStartKey(new Date());
       const savedWeekStart = localStorage.getItem("reset_weekly_start_v1");
       if (savedWeekStart && savedWeekStart !== currentWeekStart) {
+        if (!state.weeklyHistoryByStart[savedWeekStart]) {
+          state.weeklyHistoryByStart[savedWeekStart] = createWeeklySnapshot(state.weekly, state.weeklyHabits);
+        }
         state.weekly = {};
         localStorage.setItem("reset_weekly_v1", "{}");
       }
+      state.weeklyWeekStart = currentWeekStart;
       localStorage.setItem("reset_weekly_start_v1", currentWeekStart);
+      saveCurrentWeeklySnapshot();
+      saveWeeklyHistory();
+      return savedWeekStart !== null && savedWeekStart !== currentWeekStart;
+    }
+
+    function createWeeklySnapshot(checked, habits) {
+      return {
+        habits: habits.map((habit) => ({ ...habit })),
+        checked: { ...checked }
+      };
+    }
+
+    function saveWeeklyHistory() {
+      localStorage.setItem("reset_weekly_history_v1", JSON.stringify(state.weeklyHistoryByStart));
+    }
+
+    function saveCurrentWeeklySnapshot() {
+      if (!state.weeklyWeekStart) return;
+      state.weeklyHistoryByStart[state.weeklyWeekStart] =
+        createWeeklySnapshot(state.weekly, state.weeklyHabits);
     }
 
     function scheduleWeeklyReset() {
@@ -1175,7 +1232,7 @@
       const nextSunday = new Date(current.getFullYear(), current.getMonth(), current.getDate() + daysUntilSunday);
       const delay = nextSunday.getTime() - current.getTime();
       window.setTimeout(() => {
-        ensureCurrentWeeklyChecklist();
+        if (ensureCurrentWeeklyChecklist()) viewedWeeklyStart = state.weeklyWeekStart;
         renderWeekly();
         scheduleWeeklyReset();
       }, delay);
@@ -1183,7 +1240,7 @@
 
     function refreshWeeklyChecklist() {
       const weekStart = localStorage.getItem("reset_weekly_start_v1");
-      ensureCurrentWeeklyChecklist();
+      if (ensureCurrentWeeklyChecklist()) viewedWeeklyStart = state.weeklyWeekStart;
       if (weekStart !== localStorage.getItem("reset_weekly_start_v1")) renderWeekly();
     }
 
@@ -1392,23 +1449,52 @@
     function renderWeekly() {
       const wrap = document.getElementById("weeklyList");
       wrap.innerHTML = "";
-      if (!state.weeklyHabits.length) {
+      const currentWeekStart = getWeekStartKey(new Date());
+      const isCurrentWeek = viewedWeeklyStart === currentWeekStart;
+      const snapshot = isCurrentWeek
+        ? createWeeklySnapshot(state.weekly, state.weeklyHabits)
+        : state.weeklyHistoryByStart[viewedWeeklyStart];
+      const periodStart = parseLocalDate(viewedWeeklyStart);
+      const periodEnd = parseLocalDate(addDays(viewedWeeklyStart, 6));
+      const startLabel = periodStart.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+      const endLabel = periodEnd.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+      document.getElementById("weeklyPeriodLabel").textContent = `${startLabel} – ${endLabel}`;
+      document.getElementById("nextChecklistWeekBtn").disabled = viewedWeeklyStart >= currentWeekStart;
+      document.getElementById("currentChecklistWeekBtn").disabled = isCurrentWeek;
+      document.getElementById("addWeeklyHabitBtn").disabled = !isCurrentWeek;
+
+      if (!snapshot) {
+        document.getElementById("weeklyCompletionCount").textContent = "No saved checklist data for this week.";
         const empty = document.createElement("div");
         empty.className = "empty-state";
-        empty.textContent = "No weekly habits yet. Add one to get started.";
+        empty.textContent = "Weekly history starts being saved from this week onward.";
+        wrap.appendChild(empty);
+        return;
+      }
+      const checkedCount = snapshot.habits.filter((habit) => snapshot.checked[habit.id]).length;
+      document.getElementById("weeklyCompletionCount").textContent =
+        `${checkedCount} of ${snapshot.habits.length} items checked${isCurrentWeek ? "" : " · Past week"}`;
+
+      if (!snapshot.habits.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = "No weekly habits for this week.";
         wrap.appendChild(empty);
       }
-      state.weeklyHabits.forEach((habit) => {
-        const isDone = !!state.weekly[habit.id];
+      snapshot.habits.forEach((habit) => {
+        const isDone = !!snapshot.checked[habit.id];
         const row = document.createElement("div");
         row.className = "weekly-item" + (isDone ? " done" : "");
         const cb = document.createElement("input");
         cb.type = "checkbox";
         cb.checked = isDone;
+        cb.disabled = !isCurrentWeek;
         cb.setAttribute("aria-label", `Mark ${habit.title} complete`);
         cb.addEventListener("change", () => {
           state.weekly[habit.id] = cb.checked;
           localStorage.setItem("reset_weekly_v1", JSON.stringify(state.weekly));
+          saveCurrentWeeklySnapshot();
+          saveWeeklyHistory();
           renderWeekly();
         });
         const content = document.createElement("div");
@@ -1425,11 +1511,14 @@
         }
         const actions = document.createElement("div");
         actions.className = "habit-actions";
-        actions.append(
-          createHabitAction("Edit", "Edit habit", () => openHabitDialog("weekly", habit.id), "habit-edit-btn"),
-          createHabitAction("×", "Remove habit", () => removeHabit("weekly", habit.id), "habit-delete-btn")
-        );
-        row.append(cb, content, actions);
+        if (isCurrentWeek) {
+          actions.append(
+            createHabitAction("Edit", "Edit habit", () => openHabitDialog("weekly", habit.id), "habit-edit-btn"),
+            createHabitAction("×", "Remove habit", () => removeHabit("weekly", habit.id), "habit-delete-btn")
+          );
+        }
+        row.append(cb, content);
+        if (isCurrentWeek) row.appendChild(actions);
         wrap.appendChild(row);
       });
     }
@@ -1484,6 +1573,10 @@
         habits.push(newHabit);
       }
       saveHabitSettings();
+      if (editingHabit.type === "weekly") {
+        saveCurrentWeeklySnapshot();
+        saveWeeklyHistory();
+      }
       habitDialog.close();
       renderDaily();
       renderWeekly();
@@ -1497,6 +1590,8 @@
         renderDaily();
       } else {
         state.weeklyHabits = state.weeklyHabits.filter((habit) => habit.id !== habitId);
+        saveCurrentWeeklySnapshot();
+        saveWeeklyHistory();
         renderWeekly();
       }
       saveHabitSettings();
@@ -1523,6 +1618,21 @@
     document.getElementById("renameWeeklyHeadingBtn").addEventListener("click", () => weeklyHeading.focus());
     document.getElementById("addDailyHabitBtn").addEventListener("click", () => openHabitDialog("daily"));
     document.getElementById("addWeeklyHabitBtn").addEventListener("click", () => openHabitDialog("weekly"));
+    document.getElementById("previousChecklistWeekBtn").addEventListener("click", () => {
+      viewedWeeklyStart = addDays(viewedWeeklyStart, -7);
+      renderWeekly();
+    });
+    document.getElementById("nextChecklistWeekBtn").addEventListener("click", () => {
+      const nextWeekStart = addDays(viewedWeeklyStart, 7);
+      if (nextWeekStart <= getWeekStartKey(new Date())) {
+        viewedWeeklyStart = nextWeekStart;
+        renderWeekly();
+      }
+    });
+    document.getElementById("currentChecklistWeekBtn").addEventListener("click", () => {
+      viewedWeeklyStart = getWeekStartKey(new Date());
+      renderWeekly();
+    });
 
     function saveSpending() {
       localStorage.setItem("reset_spending_v1", JSON.stringify(state.spending));
