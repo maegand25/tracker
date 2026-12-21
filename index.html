@@ -536,6 +536,29 @@
       flex-wrap: wrap;
     }
 
+    .water-amount-form {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .water-amount-form label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .water-amount-input {
+      width: 100px;
+      padding: 9px 10px;
+      border: 1px solid #c8e0f2;
+      border-radius: 10px;
+      background: #ffffff;
+      color: var(--ink);
+      font: inherit;
+    }
+
     .btn-primary {
       background: var(--accent);
       color: #ffffff;
@@ -890,7 +913,7 @@
         <section class="card water-card" id="waterCard">
           <div class="card-head">
             <h2>Drink Water</h2>
-            <span class="pill" id="waterCountLabel" style="background:#fff;color:#2f2824;border-color:#c8e0f2;">0 of 8 glasses</span>
+            <span class="pill" id="waterCountLabel" style="background:#fff;color:#2f2824;border-color:#c8e0f2;">0 / 2,200 ml</span>
           </div>
           <div class="water-visual">
             <div class="glass-box">
@@ -898,13 +921,15 @@
             </div>
             <div>
               <div style="font-weight:700;margin-bottom:4px;">Steady hydration</div>
-              <div style="font-size:0.84rem;color:var(--muted);">Helps keep afternoon energy and skin steady.</div>
+              <div id="waterRemainingLabel" style="font-size:0.84rem;color:var(--muted);">2,200 ml to your 2.2 L goal</div>
             </div>
           </div>
-          <div class="water-actions">
-            <button class="btn-primary" id="addGlassBtn" type="button">+ Pour a glass</button>
-            <button class="btn-soft" id="minusGlassBtn" type="button">−1</button>
-          </div>
+          <form class="water-amount-form" id="waterAmountForm">
+            <label for="waterAmountInput">Amount (ml)</label>
+            <input class="water-amount-input" type="number" id="waterAmountInput" min="1" step="1" value="250" required />
+            <button class="btn-primary" type="submit">+ Add water</button>
+            <button class="btn-soft" id="removeWaterBtn" type="button">− Remove</button>
+          </form>
         </section>
 
         <section class="card">
@@ -1016,7 +1041,7 @@
       dailyHeading: localStorage.getItem("reset_daily_heading_v1") || "Daily Habits (60m Split Reset)",
       weeklyHeading: localStorage.getItem("reset_weekly_heading_v1") || "Weekly Reset & Self-Care",
       dailyByDate: JSON.parse(localStorage.getItem("reset_daily_by_date_v1") || "{}"),
-      waterByDate: JSON.parse(localStorage.getItem("reset_water_by_date_v1") || "{}"),
+      waterByDate: JSON.parse(localStorage.getItem("reset_water_ml_by_date_v1") || "{}"),
       moodByDate: JSON.parse(localStorage.getItem("reset_mood_by_date_v1") || "{}"),
       noteByDate: JSON.parse(localStorage.getItem("reset_note_by_date_v1") || "{}"),
       weekly: JSON.parse(localStorage.getItem("reset_weekly_v1") || "{}"),
@@ -1084,13 +1109,19 @@
     // Preserve entries saved before date history was added.
     const legacyDaily = JSON.parse(localStorage.getItem("reset_daily_v1") || "{}");
     const legacyWater = Number(localStorage.getItem("reset_water_v1") || "0");
+    if (localStorage.getItem("reset_water_ml_by_date_v1") === null) {
+      const legacyWaterByDate = JSON.parse(localStorage.getItem("reset_water_by_date_v1") || "{}");
+      state.waterByDate = Object.fromEntries(
+        Object.entries(legacyWaterByDate).map(([date, glasses]) => [date, Math.max(0, Number(glasses) || 0) * 250])
+      );
+    }
     const legacyMood = localStorage.getItem("reset_mood_v1") || "";
     const legacyNote = localStorage.getItem("reset_note_v1") || "";
     if (Object.keys(legacyDaily).length && state.dailyByDate[selectedDate] === undefined) {
       state.dailyByDate[selectedDate] = legacyDaily;
     }
     if (legacyWater > 0 && state.waterByDate[selectedDate] === undefined) {
-      state.waterByDate[selectedDate] = legacyWater;
+      state.waterByDate[selectedDate] = legacyWater * 250;
     }
     if (legacyMood && state.moodByDate[selectedDate] === undefined) {
       state.moodByDate[selectedDate] = legacyMood;
@@ -1109,7 +1140,7 @@
     }
 
     function saveWaterHistory() {
-      localStorage.setItem("reset_water_by_date_v1", JSON.stringify(state.waterByDate));
+      localStorage.setItem("reset_water_ml_by_date_v1", JSON.stringify(state.waterByDate));
     }
 
     function saveMoodHistory() {
@@ -1272,11 +1303,16 @@
     }
 
     function renderWater() {
-      const clamped = Math.max(0, Math.min(8, Number(state.waterByDate[selectedDate] || 0)));
-      state.waterByDate[selectedDate] = clamped;
+      const amount = Math.max(0, Number(state.waterByDate[selectedDate] || 0));
+      state.waterByDate[selectedDate] = amount;
       saveWaterHistory();
-      document.getElementById("waterCountLabel").textContent = `${clamped} of 8 glasses`;
-      document.getElementById("glassFill").style.height = `${(clamped / 8) * 100}%`;
+      document.getElementById("waterCountLabel").textContent =
+        `${amount.toLocaleString()} / 2,200 ml`;
+      document.getElementById("waterRemainingLabel").textContent =
+        amount >= 2200
+          ? `Goal reached! ${amount.toLocaleString()} ml (${(amount / 1000).toFixed(2)} L)`
+          : `${(2200 - amount).toLocaleString()} ml to your 2.2 L goal`;
+      document.getElementById("glassFill").style.height = `${Math.min(100, (amount / 2200) * 100)}%`;
     }
 
     function renderMoods() {
@@ -1546,16 +1582,28 @@
       renderSpending();
     });
 
-    document.getElementById("addGlassBtn").addEventListener("click", () => {
-      state.waterByDate[selectedDate] = Math.min(8, Number(state.waterByDate[selectedDate] || 0) + 1);
+    const waterAmountForm = document.getElementById("waterAmountForm");
+    const waterAmountInput = document.getElementById("waterAmountInput");
+
+    function adjustWaterAmount(direction) {
+      const amountToAdjust = Number(waterAmountInput.value);
+      if (!Number.isSafeInteger(amountToAdjust) || amountToAdjust < 1) {
+        waterAmountInput.reportValidity();
+        return;
+      }
+      const currentAmount = Number(state.waterByDate[selectedDate] || 0);
+      state.waterByDate[selectedDate] = Math.max(0, currentAmount + direction * amountToAdjust);
       saveWaterHistory();
       renderWater();
+    }
+
+    waterAmountForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      adjustWaterAmount(1);
     });
 
-    document.getElementById("minusGlassBtn").addEventListener("click", () => {
-      state.waterByDate[selectedDate] = Math.max(0, Number(state.waterByDate[selectedDate] || 0) - 1);
-      saveWaterHistory();
-      renderWater();
+    document.getElementById("removeWaterBtn").addEventListener("click", () => {
+      adjustWaterAmount(-1);
     });
 
     document.getElementById("clearDailyBtn").addEventListener("click", () => {
