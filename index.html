@@ -987,9 +987,16 @@
 
       <section class="card note-card">
         <div class="card-head">
-          <h2>Patience & Self-Trust Log</h2>
+          <h2>Promise For The Day</h2>
         </div>
-        <textarea id="reflectionBox" placeholder="One promise I kept today, a moment I paused before snapping, or a small win..."></textarea>
+        <textarea id="reflectionBox" aria-label="Promise For The Day" placeholder="What promise will you make to yourself today?"></textarea>
+      </section>
+
+      <section class="card note-card">
+        <div class="card-head">
+          <h2>One Thing I'm Grateful/Happy/Lucky For</h2>
+        </div>
+        <textarea id="gratitudeBox" aria-label="One Thing I'm Grateful/Happy/Lucky For" placeholder="A person, moment, or small thing you feel grateful, happy, or lucky to have..."></textarea>
       </section>
     </main>
   </div>
@@ -1044,6 +1051,7 @@
       waterByDate: JSON.parse(localStorage.getItem("reset_water_ml_by_date_v1") || "{}"),
       moodByDate: JSON.parse(localStorage.getItem("reset_mood_by_date_v1") || "{}"),
       noteByDate: JSON.parse(localStorage.getItem("reset_note_by_date_v1") || "{}"),
+      gratitudeByDate: JSON.parse(localStorage.getItem("reset_gratitude_by_date_v1") || "{}"),
       weekly: JSON.parse(localStorage.getItem("reset_weekly_v1") || "{}"),
       activeWeek: Number(localStorage.getItem("reset_active_week_v1") || "1"),
       spending: JSON.parse(
@@ -1149,6 +1157,10 @@
 
     function saveNoteHistory() {
       localStorage.setItem("reset_note_by_date_v1", JSON.stringify(state.noteByDate));
+    }
+
+    function saveGratitudeHistory() {
+      localStorage.setItem("reset_gratitude_by_date_v1", JSON.stringify(state.gratitudeByDate));
     }
 
     function getDaily() {
@@ -1619,6 +1631,13 @@
       saveNoteHistory();
     });
 
+    const gratitudeEl = document.getElementById("gratitudeBox");
+    gratitudeEl.value = state.gratitudeByDate[selectedDate] || "";
+    gratitudeEl.addEventListener("input", () => {
+      state.gratitudeByDate[selectedDate] = gratitudeEl.value;
+      saveGratitudeHistory();
+    });
+
     function switchDate(newDate) {
       const todayKey = getLocalDateKey(now);
       if (!newDate || newDate > todayKey) return;
@@ -1630,6 +1649,7 @@
       renderWater();
       renderMoods();
       noteEl.value = state.noteByDate[selectedDate] || "";
+      gratitudeEl.value = state.gratitudeByDate[selectedDate] || "";
     }
 
     document.getElementById("previousDayBtn").addEventListener("click", () => {
