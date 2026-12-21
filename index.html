@@ -6,19 +6,21 @@
   <title>Life & Habit Tracker Dashboard</title>
   <style>
     :root {
-      --bg: #f6f1ec;
-      --surface: #fffdf9;
-      --ink: #2f2824;
-      --muted: #766960;
-      --line: #eadfd5;
-      --peach: #f9e4d8;
-      --rose: #f8e1e8;
-      --sage: #e3efe6;
-      --sky: #e3eff9;
-      --lavender: #ebe5f8;
-      --butter: #f9f0cf;
-      --mint: #dff1ec;
-      --accent: #5b7c99;
+      --bg: #f3ece2;
+      --surface: #fdfaf5;
+      --ink: #382c24;
+      --muted: #7d6b5d;
+      --line: #e6dacb;
+      --peach: #f7dfd0;
+      --rose: #f5dde0;
+      --sage: #e1eadf;
+      --sky: #e4edf2;
+      --lavender: #ebe4f2;
+      --butter: #f7eccb;
+      --mint: #e1ede6;
+      --accent: #b4654a;
+      --accent-dark: #965038;
+      --cocoa: #5c4638;
     }
 
     * { box-sizing: border-box; }
@@ -26,7 +28,10 @@
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at top left, rgba(247, 223, 208, 0.55), transparent 45%),
+        radial-gradient(circle at bottom right, rgba(247, 236, 203, 0.5), transparent 45%),
+        var(--bg);
       color: var(--ink);
       padding: 20px;
     }
@@ -44,14 +49,14 @@
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 24px;
-      padding: 16px 10px;
+      padding: 14px 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
+      gap: 10px;
       position: sticky;
       top: 20px;
-      box-shadow: 0 8px 24px rgba(47, 40, 36, 0.04);
+      box-shadow: 0 10px 26px rgba(92, 70, 56, 0.06);
     }
 
     .rail-dot {
@@ -59,16 +64,24 @@
       height: 44px;
       border-radius: 14px;
       border: 1px solid var(--line);
-      background: var(--bg);
+      background: #f8f2ea;
       display: grid;
       place-items: center;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .rail-dot:hover {
+      transform: translateY(-1px);
+      background: var(--peach);
+      border-color: #e5c6b3;
     }
 
     .rail-dot.active {
-      background: var(--rose);
-      border-color: #e6c2ce;
+      background: var(--butter);
+      border-color: #e0c57c;
+      box-shadow: 0 3px 10px rgba(92, 70, 56, 0.08);
     }
 
     .main-grid {
@@ -82,7 +95,8 @@
       border: 1px solid var(--line);
       border-radius: 24px;
       padding: 20px;
-      box-shadow: 0 8px 24px rgba(47, 40, 36, 0.04);
+      box-shadow: 0 10px 26px rgba(92, 70, 56, 0.05);
+      scroll-margin-top: 20px;
     }
 
     .banner {
@@ -92,8 +106,8 @@
       position: relative;
       z-index: 2;
       min-height: 175px;
-      background: linear-gradient(120deg, #222b52 0%, #4b5d8f 48%, #e5a99c 100%);
-      color: #ffffff;
+      background: linear-gradient(120deg, #54374b 0%, #9b5957 52%, #e3a877 100%);
+      color: #fffaf4;
       display: flex;
       align-items: flex-end;
     }
@@ -103,8 +117,8 @@
       inset: 0;
       border-radius: inherit;
       background:
-        radial-gradient(circle at 82% 28%, rgba(255, 245, 214, 0.9) 0 24px, transparent 26px),
-        linear-gradient(to top, rgba(34, 46, 54, 0.78) 0 46px, transparent 47px);
+        radial-gradient(circle at 82% 28%, rgba(255, 243, 206, 0.92) 0 24px, transparent 26px),
+        linear-gradient(to top, rgba(58, 38, 34, 0.72) 0 46px, transparent 47px);
       pointer-events: none;
     }
 
@@ -129,13 +143,13 @@
     .banner p {
       margin: 0;
       font-size: 0.95rem;
-      opacity: 0.92;
+      opacity: 0.94;
     }
 
     .pill {
-      background: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 250, 244, 0.2);
       backdrop-filter: blur(6px);
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      border: 1px solid rgba(255, 250, 244, 0.34);
       padding: 8px 14px;
       border-radius: 999px;
       font-size: 0.88rem;
@@ -151,15 +165,19 @@
     }
 
     .date-nav button {
-      border: 1px solid rgba(255, 255, 255, 0.32);
-      background: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
+      border: 1px solid rgba(255, 250, 244, 0.35);
+      background: rgba(255, 250, 244, 0.16);
+      color: #fffaf4;
       border-radius: 10px;
       height: 36px;
       min-width: 36px;
       padding: 0 10px;
       cursor: pointer;
       font-weight: 700;
+    }
+
+    .date-nav button:hover:not(:disabled) {
+      background: rgba(255, 250, 244, 0.26);
     }
 
     .date-nav button:disabled {
@@ -169,9 +187,9 @@
 
     .date-nav input {
       height: 36px;
-      border: 1px solid rgba(255, 255, 255, 0.32);
-      background: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
+      border: 1px solid rgba(255, 250, 244, 0.35);
+      background: rgba(255, 250, 244, 0.16);
+      color: #fffaf4;
       border-radius: 10px;
       padding: 0 8px;
       color-scheme: dark;
@@ -199,7 +217,7 @@
       background: var(--surface);
       color: var(--ink);
       border: 1px solid var(--line);
-      box-shadow: 0 12px 30px rgba(24, 30, 48, 0.24);
+      box-shadow: 0 14px 32px rgba(56, 44, 36, 0.18);
     }
 
     .calendar-popover[hidden] { display: none; }
@@ -222,7 +240,7 @@
       height: 30px !important;
       min-width: 30px !important;
       padding: 0 !important;
-      background: var(--bg) !important;
+      background: #f8f2ea !important;
       border-color: var(--line) !important;
       color: var(--ink) !important;
     }
@@ -260,14 +278,14 @@
     }
 
     .calendar-day:hover:not(:disabled) {
-      background: var(--sky) !important;
-      border-color: #c8e0f2 !important;
+      background: var(--peach) !important;
+      border-color: #e5c6b3 !important;
     }
 
     .calendar-day.selected {
       background: var(--accent) !important;
       border-color: var(--accent) !important;
-      color: #ffffff !important;
+      color: #fffaf4 !important;
     }
 
     .calendar-day.today:not(.selected) {
@@ -299,12 +317,17 @@
 
     .reset-btn {
       border: 1px solid var(--line);
-      background: var(--bg);
+      background: #f8f2ea;
       color: var(--muted);
       border-radius: 999px;
       padding: 6px 12px;
       font-size: 0.8rem;
       cursor: pointer;
+    }
+
+    .reset-btn:hover:not(:disabled) {
+      background: var(--peach);
+      color: var(--ink);
     }
 
     .reset-btn:disabled {
@@ -343,12 +366,12 @@
       place-items: center;
       font-size: 0.78rem;
       font-weight: 700;
-      background: rgba(255, 255, 255, 0.55);
+      background: rgba(255, 250, 244, 0.65);
     }
 
     .habit-tile.done .check-badge {
       background: var(--ink);
-      color: #ffffff;
+      color: #fffaf4;
     }
 
     .habit-tile.done .tile-title {
@@ -365,7 +388,7 @@
       height: 100%;
       min-height: 135px;
       padding: 40px 14px 14px;
-      border: 1px solid rgba(47, 40, 36, 0.08);
+      border: 1px solid rgba(56, 44, 36, 0.09);
       border-radius: 18px;
       display: flex;
       flex-direction: column;
@@ -390,7 +413,7 @@
     .habit-edit-btn,
     .habit-delete-btn {
       border: 1px solid var(--line);
-      background: rgba(255, 253, 249, 0.92);
+      background: rgba(253, 250, 245, 0.94);
       color: var(--muted);
       border-radius: 8px;
       padding: 4px 7px;
@@ -430,10 +453,10 @@
       padding: 22px;
       background: var(--surface);
       color: var(--ink);
-      box-shadow: 0 20px 60px rgba(24, 30, 48, 0.3);
+      box-shadow: 0 20px 60px rgba(56, 44, 36, 0.25);
     }
 
-    .habit-dialog::backdrop { background: rgba(24, 30, 48, 0.42); }
+    .habit-dialog::backdrop { background: rgba(56, 44, 36, 0.38); }
 
     .habit-dialog h2 { margin: 0 0 16px; font-size: 1.2rem; }
 
@@ -488,8 +511,8 @@
     }
 
     .water-card {
-      background: linear-gradient(180deg, #eef6fc 0%, #dceefa 100%);
-      border-color: #c8e0f2;
+      background: linear-gradient(180deg, #f5f9fb 0%, #e6eff3 100%);
+      border-color: #d3e1e8;
     }
 
     .water-visual {
@@ -502,10 +525,10 @@
     .glass-box {
       width: 68px;
       height: 84px;
-      border: 2px solid #6b9ac4;
+      border: 2px solid #7698a8;
       border-top: none;
       border-radius: 0 0 14px 14px;
-      background: rgba(255, 255, 255, 0.55);
+      background: rgba(255, 250, 244, 0.65);
       position: relative;
       overflow: hidden;
       flex-shrink: 0;
@@ -517,7 +540,7 @@
       right: 0;
       bottom: 0;
       height: 0%;
-      background: linear-gradient(180deg, #7cc0f0 0%, #4b96d1 100%);
+      background: linear-gradient(180deg, #9ac3d6 0%, #6b9ab0 100%);
       transition: height 0.25s ease;
     }
 
@@ -543,7 +566,7 @@
     .water-amount-input {
       width: 100px;
       padding: 9px 10px;
-      border: 1px solid #c8e0f2;
+      border: 1px solid #d3e1e8;
       border-radius: 10px;
       background: #ffffff;
       color: var(--ink);
@@ -552,7 +575,7 @@
 
     .btn-primary {
       background: var(--accent);
-      color: #ffffff;
+      color: #fffaf4;
       border: none;
       border-radius: 12px;
       padding: 10px 14px;
@@ -560,10 +583,14 @@
       cursor: pointer;
     }
 
+    .btn-primary:hover {
+      background: var(--accent-dark);
+    }
+
     .btn-soft {
-      background: rgba(255, 255, 255, 0.82);
+      background: rgba(255, 250, 244, 0.88);
       color: var(--ink);
-      border: 1px solid rgba(47, 40, 36, 0.12);
+      border: 1px solid rgba(56, 44, 36, 0.14);
       border-radius: 12px;
       padding: 10px 12px;
       font-weight: 600;
@@ -579,7 +606,7 @@
 
     .mood-btn {
       border: 1px solid var(--line);
-      background: var(--bg);
+      background: #f8f2ea;
       border-radius: 14px;
       padding: 10px 4px;
       cursor: pointer;
@@ -594,7 +621,7 @@
     .mood-btn span:first-child { font-size: 1.3rem; }
     .mood-btn.selected {
       background: var(--butter);
-      border-color: #d9be6c;
+      border-color: #dec174;
       color: var(--ink);
       font-weight: 700;
     }
@@ -639,7 +666,7 @@
       gap: 10px;
       padding: 10px 96px 10px 12px;
       border-radius: 14px;
-      background: var(--bg);
+      background: #f8f2ea;
       border: 1px solid var(--line);
       margin-bottom: 8px;
       cursor: pointer;
@@ -649,7 +676,7 @@
     .weekly-item input {
       width: 17px;
       height: 17px;
-      accent-color: #7c68a6;
+      accent-color: var(--accent);
       cursor: pointer;
     }
 
@@ -658,1186 +685,4 @@
       color: var(--muted);
     }
 
-    .weekly-item.done .weekly-item-content {
-      text-decoration: line-through;
-      color: var(--muted);
-    }
-
-    .weekly-item .habit-actions {
-      top: 50%;
-      transform: translateY(-50%);
-    }
-
-    .spending-card {
-      grid-column: span 6;
-      background: linear-gradient(180deg, #f8fcf9 0%, #eef7f1 100%);
-      border-color: #d3e7da;
-    }
-
-    .week-tabs {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .week-tab {
-      border: 1px solid #cfe2d6;
-      background: rgba(255, 255, 255, 0.75);
-      color: var(--muted);
-      border-radius: 999px;
-      padding: 5px 11px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .week-tab.active {
-      background: #3d6b56;
-      border-color: #3d6b56;
-      color: #ffffff;
-    }
-
-    .spend-summary {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .spend-stat {
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid #d9e9df;
-      border-radius: 16px;
-      padding: 12px 14px;
-    }
-
-    .spend-stat-label {
-      font-size: 0.75rem;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    .spend-stat-val {
-      font-size: 1.2rem;
-      font-weight: 700;
-    }
-
-    .budget-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: rgba(255, 255, 255, 0.7);
-      border: 1px solid #dcebe2;
-      border-radius: 14px;
-      padding: 8px 12px;
-      margin-bottom: 12px;
-      font-size: 0.84rem;
-    }
-
-    .budget-input-wrap {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      font-weight: 600;
-    }
-
-    .budget-input-wrap input {
-      width: 84px;
-      padding: 5px 8px;
-      border-radius: 10px;
-      border: 1px solid #c9ddd0;
-      background: #ffffff;
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 0.85rem;
-      text-align: right;
-    }
-
-    .spend-form {
-      display: grid;
-      grid-template-columns: 1fr 105px auto;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .spend-form input {
-      padding: 9px 11px;
-      border-radius: 12px;
-      border: 1px solid #c9ddd0;
-      background: #ffffff;
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 0.88rem;
-      min-width: 0;
-    }
-
-    .btn-mint {
-      background: #3d6b56;
-      color: #ffffff;
-      border: none;
-      border-radius: 12px;
-      padding: 9px 14px;
-      font-weight: 600;
-      font-size: 0.88rem;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .expense-list {
-      max-height: 175px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .expense-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid #e1ede5;
-      border-radius: 12px;
-      padding: 8px 12px;
-      font-size: 0.88rem;
-    }
-
-    .expense-meta {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .expense-amt {
-      font-weight: 700;
-    }
-
-    .del-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      cursor: pointer;
-      font-size: 0.9rem;
-      padding: 2px 6px;
-      border-radius: 8px;
-    }
-
-    .del-btn:hover {
-      background: var(--rose);
-      color: var(--ink);
-    }
-
-    .empty-state {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.84rem;
-      padding: 14px 8px;
-    }
-
-    .note-card {
-      grid-column: span 12;
-      background: var(--rose);
-      border-color: #edd0d9;
-    }
-
-    textarea {
-      width: 100%;
-      min-height: 110px;
-      border: 1px solid #e2c2cd;
-      border-radius: 16px;
-      padding: 12px;
-      font-family: inherit;
-      font-size: 0.92rem;
-      background: rgba(255, 255, 255, 0.85);
-      color: var(--ink);
-      resize: vertical;
-    }
-
-    @media (max-width: 860px) {
-      .app-shell { grid-template-columns: 1fr; }
-      .rail {
-        position: static;
-        flex-direction: row;
-        justify-content: center;
-        padding: 10px;
-      }
-      .habits-card, .right-stack, .weekly-card, .spending-card, .note-card {
-        grid-column: span 12;
-      }
-    }
-
-    @media (max-width: 540px) {
-      .tiles-grid { grid-template-columns: 1fr; }
-      .spend-form { grid-template-columns: 1fr; }
-    }
-  </style>
-</head>
-<body>
-  <div class="app-shell">
-    <nav class="rail" aria-label="Dashboard sections">
-      <button class="rail-dot active" title="Overview" onclick="scrollToCard('topBanner')">✨</button>
-      <button class="rail-dot" title="Daily Habits" onclick="scrollToCard('habitsCard')">🌿</button>
-      <button class="rail-dot" title="Hydration & Mood" onclick="scrollToCard('waterCard')">💧</button>
-      <button class="rail-dot" title="Weekly & Spending" onclick="scrollToCard('spendingCard')">🧺</button>
-    </nav>
-
-    <main class="main-grid">
-      <section class="card banner" id="topBanner">
-        <div class="banner-scenery"></div>
-        <div class="banner-content">
-          <div>
-            <h1 id="greeting">Life & Habit Tracker</h1>
-            <p id="dateSubline">Everyday routines, gentle check-ins, and simple tracking.</p>
-            <div class="date-nav" aria-label="Choose dashboard date">
-              <button type="button" id="previousDayBtn" title="Previous day" aria-label="Previous day">←</button>
-              <input type="date" id="dashboardDate" aria-label="Dashboard date" />
-              <button type="button" id="nextDayBtn" title="Next day" aria-label="Next day">→</button>
-              <button type="button" id="todayBtn">Today</button>
-              <div class="calendar-wrap">
-                <button type="button" id="calendarToggle" class="calendar-toggle" aria-haspopup="dialog" aria-expanded="false">
-                  <span aria-hidden="true">▦</span> Calendar
-                </button>
-                <div class="calendar-popover" id="calendarPopover" role="dialog" aria-label="Choose a dashboard date" hidden>
-                  <div class="calendar-header">
-                    <button type="button" id="previousMonthBtn" class="calendar-month-nav" aria-label="Previous month">←</button>
-                    <span class="calendar-month" id="calendarMonthLabel"></span>
-                    <button type="button" id="nextMonthBtn" class="calendar-month-nav" aria-label="Next month">→</button>
-                  </div>
-                  <div class="calendar-weekdays" aria-hidden="true">
-                    <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
-                  </div>
-                  <div class="calendar-days" id="calendarDays"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="pill" id="progressPill">0 of 6 daily habits done</div>
-        </div>
-      </section>
-
-      <section class="card habits-card" id="habitsCard">
-        <div class="card-head">
-          <h2 class="editable-heading" id="dailyHeading" contenteditable="true" role="textbox" aria-label="Edit daily habits section title">Daily Habits</h2>
-          <div class="water-actions">
-            <button class="reset-btn" id="renameDailyHeadingBtn" type="button">Rename</button>
-            <button class="reset-btn" id="addDailyHabitBtn" type="button">+ Add habit</button>
-            <button class="reset-btn" id="clearDailyBtn" type="button">Uncheck all</button>
-          </div>
-        </div>
-        <div class="tiles-grid" id="tilesGrid"></div>
-      </section>
-
-      <div class="right-stack">
-        <section class="card water-card" id="waterCard">
-          <div class="card-head">
-            <h2>Drink Water</h2>
-            <span class="pill" id="waterCountLabel" style="background:#fff;color:#2f2824;border-color:#c8e0f2;">0 / 2,200 ml</span>
-          </div>
-          <div class="water-visual">
-            <div class="glass-box">
-              <div class="glass-fill" id="glassFill"></div>
-            </div>
-            <div>
-              <div style="font-weight:700;margin-bottom:4px;">Daily hydration</div>
-              <div id="waterRemainingLabel" style="font-size:0.84rem;color:var(--muted);">2,200 ml to your 2.2 L goal</div>
-            </div>
-          </div>
-          <form class="water-amount-form" id="waterAmountForm">
-            <label for="waterAmountInput">Amount (ml)</label>
-            <input class="water-amount-input" type="number" id="waterAmountInput" min="1" step="1" value="250" required />
-            <button class="btn-primary" type="submit">+ Add water</button>
-            <button class="btn-soft" id="removeWaterBtn" type="button">− Remove</button>
-          </form>
-        </section>
-
-        <section class="card">
-          <div class="card-head">
-            <h2>How do you feel right now?</h2>
-          </div>
-          <div class="mood-row" id="moodRow"></div>
-        </section>
-      </div>
-
-      <section class="card weekly-card" id="weeklyCard">
-        <div class="card-head">
-          <div>
-            <h2 class="editable-heading" id="weeklyHeading" contenteditable="true" role="textbox" aria-label="Edit weekly habits section title">Weekly Checklist</h2>
-            <p class="weekly-reset-note">Week runs Sunday–Saturday; checklist resets each Sunday.</p>
-          </div>
-          <div class="water-actions">
-            <button class="reset-btn" id="renameWeeklyHeadingBtn" type="button">Rename</button>
-            <button class="reset-btn" id="addWeeklyHabitBtn" type="button">+ Add habit</button>
-          </div>
-        </div>
-        <div class="weekly-history-nav" aria-label="Browse weekly checklist history">
-          <button class="reset-btn" id="previousChecklistWeekBtn" type="button">← Previous week</button>
-          <span class="weekly-period-label" id="weeklyPeriodLabel"></span>
-          <button class="reset-btn" id="nextChecklistWeekBtn" type="button">Next week →</button>
-          <button class="reset-btn" id="currentChecklistWeekBtn" type="button">Current week</button>
-        </div>
-        <div class="weekly-completion-count" id="weeklyCompletionCount" aria-live="polite"></div>
-        <div id="weeklyList"></div>
-      </section>
-
-      <section class="card spending-card" id="spendingCard">
-        <div class="card-head">
-          <h2>Weekly Spending</h2>
-          <div class="week-tabs" id="weekTabs"></div>
-        </div>
-
-        <div class="spend-summary">
-          <div class="spend-stat">
-            <div class="spend-stat-label" id="weekSpentLabel">Week 1 Spent</div>
-            <div class="spend-stat-val" id="weekSpentVal">$0.00</div>
-          </div>
-          <div class="spend-stat">
-            <div class="spend-stat-label" id="weekRemainingLabel">Remaining</div>
-            <div class="spend-stat-val" id="weekRemainingVal">—</div>
-          </div>
-        </div>
-
-        <div class="budget-row">
-          <span>Weekly cap (optional)</span>
-          <div class="budget-input-wrap">
-            <span>$</span>
-            <input type="number" id="weeklyBudgetInput" min="0" step="1" placeholder="0.00" />
-          </div>
-        </div>
-
-        <form class="spend-form" id="expenseForm">
-          <input type="text" id="expenseDesc" placeholder="Item or note (e.g. coffee, groceries)" required />
-          <input type="number" id="expenseAmount" placeholder="0.00" min="0.01" step="0.01" required />
-          <button type="submit" class="btn-mint">+ Add</button>
-        </form>
-
-        <div class="expense-list" id="expenseList"></div>
-      </section>
-
-      <section class="card note-card">
-        <div class="card-head">
-          <h2>Promise For The Day</h2>
-        </div>
-        <textarea id="reflectionBox" aria-label="Promise For The Day" placeholder="Write a gentle intention or promise for today..."></textarea>
-      </section>
-
-      <section class="card note-card">
-        <div class="card-head">
-          <h2>One Thing I'm Grateful/Happy/Lucky For</h2>
-        </div>
-        <textarea id="gratitudeBox" aria-label="One Thing I'm Grateful/Happy/Lucky For" placeholder="Write one moment, person, or detail you appreciate today..."></textarea>
-      </section>
-    </main>
-  </div>
-
-  <dialog class="habit-dialog" id="habitDialog" aria-labelledby="habitDialogTitle">
-    <form class="habit-form" id="habitForm">
-      <h2 id="habitDialogTitle">Add habit</h2>
-      <label for="habitTitleInput">Habit name</label>
-      <input id="habitTitleInput" type="text" maxlength="100" required />
-      <label for="habitDetailInput">Details (optional)</label>
-      <textarea id="habitDetailInput" maxlength="180"></textarea>
-      <div class="habit-form-actions">
-        <button class="btn-soft" id="cancelHabitBtn" type="button">Cancel</button>
-        <button class="btn-primary" type="submit">Save habit</button>
-      </div>
-    </form>
-  </dialog>
-
-  <script>
-    const tileColors = ["t-peach", "t-sage", "t-butter", "t-sky", "t-lavender", "t-rose"];
-
-    const defaultDailyHabits = [
-      { id: "daily-1", title: "Morning Routine", sub: "Hydrate, stretch & ease into the day", color: "t-peach" },
-      { id: "daily-2", title: "Screen & Posture Break", sub: "Step away, roll shoulders & reset", color: "t-sage" },
-      { id: "daily-3", title: "Nourishing Meals", sub: "Balanced food & regular energy breaks", color: "t-butter" },
-      { id: "daily-4", title: "Daily Movement", sub: "Walk, workout, or light indoor activity", color: "t-sky" },
-      { id: "daily-5", title: "End-of-Day Shutdown", sub: "Wrap up tasks & shift into rest", color: "t-lavender" },
-      { id: "daily-6", title: "Evening Wind-Down", sub: "Skincare, cozy pause & prep for tomorrow", color: "t-rose" }
-    ];
-
-    const defaultWeeklyHabits = [
-      { id: "weekly-1", title: "Grocery & Meal Planning", sub: "Stock staples & plan simple meals" },
-      { id: "weekly-2", title: "Fresh Air or Outdoor Time", sub: "Spend unhurried time outside" },
-      { id: "weekly-3", title: "Check In With Someone", sub: "Send a message, call, or meet up" },
-      { id: "weekly-4", title: "Quiet Personal Time", sub: "Set aside unscheduled downtime" },
-      { id: "weekly-5", title: "Tidy & Reset Space", sub: "Clear clutter in a favorite spot" },
-      { id: "weekly-6", title: "Weekly Review", sub: "Look back on wins & plan next week" }
-    ];
-
-    const moods = [
-      { emoji: "🌧️", label: "Rough" },
-      { emoji: "☁️", label: "Low" },
-      { emoji: "🌤️", label: "Okay" },
-      { emoji: "☀️", label: "Good" },
-      { emoji: "✨", label: "Great" }
-    ];
-
-    const state = {
-      dailyHabits: JSON.parse(localStorage.getItem("template_daily_habits_v1") || "null") || defaultDailyHabits,
-      weeklyHabits: JSON.parse(localStorage.getItem("template_weekly_habits_v1") || "null") || defaultWeeklyHabits,
-      dailyHeading: localStorage.getItem("template_daily_heading_v1") || "Daily Habits",
-      weeklyHeading: localStorage.getItem("template_weekly_heading_v1") || "Weekly Checklist",
-      dailyByDate: JSON.parse(localStorage.getItem("template_daily_by_date_v1") || "{}"),
-      waterByDate: JSON.parse(localStorage.getItem("template_water_ml_by_date_v1") || "{}"),
-      moodByDate: JSON.parse(localStorage.getItem("template_mood_by_date_v1") || "{}"),
-      noteByDate: JSON.parse(localStorage.getItem("template_note_by_date_v1") || "{}"),
-      gratitudeByDate: JSON.parse(localStorage.getItem("template_gratitude_by_date_v1") || "{}"),
-      weekly: JSON.parse(localStorage.getItem("template_weekly_v1") || "{}"),
-      weeklyHistoryByStart: JSON.parse(localStorage.getItem("template_weekly_history_v1") || "{}"),
-      activeWeek: Number(localStorage.getItem("template_active_week_v1") || "1"),
-      spending: JSON.parse(
-        localStorage.getItem("template_spending_v1") ||
-        '{"1":{"budget":0,"items":[]},"2":{"budget":0,"items":[]},"3":{"budget":0,"items":[]},"4":{"budget":0,"items":[]}}'
-      )
-    };
-
-    const now = new Date();
-    let selectedDate = getLocalDateKey(now);
-    let calendarMonth = new Date(now.getFullYear(), now.getMonth(), 1);
-
-    function getLocalDateKey(date) {
-      const year = date.getFullYear();
-      const month = String(date.getMonth() + 1).padStart(2, "0");
-      const day = String(date.getDate()).padStart(2, "0");
-      return `${year}-${month}-${day}`;
-    }
-
-    function parseLocalDate(key) {
-      const [year, month, day] = key.split("-").map(Number);
-      return new Date(year, month - 1, day);
-    }
-
-    function addDays(key, amount) {
-      const date = parseLocalDate(key);
-      date.setDate(date.getDate() + amount);
-      return getLocalDateKey(date);
-    }
-
-    function getWeekStartKey(date) {
-      const weekStart = new Date(date.getFullYear(), date.getMonth(), date.getDate());
-      weekStart.setDate(weekStart.getDate() - weekStart.getDay());
-      return getLocalDateKey(weekStart);
-    }
-
-    let viewedWeeklyStart = getWeekStartKey(new Date());
-
-    function saveHabitSettings() {
-      localStorage.setItem("template_daily_habits_v1", JSON.stringify(state.dailyHabits));
-      localStorage.setItem("template_weekly_habits_v1", JSON.stringify(state.weeklyHabits));
-      localStorage.setItem("template_daily_heading_v1", state.dailyHeading);
-      localStorage.setItem("template_weekly_heading_v1", state.weeklyHeading);
-    }
-
-    function createWeeklySnapshot(checked, habits) {
-      return {
-        habits: habits.map((habit) => ({ ...habit })),
-        checked: { ...checked }
-      };
-    }
-
-    function saveWeeklyHistory() {
-      localStorage.setItem("template_weekly_history_v1", JSON.stringify(state.weeklyHistoryByStart));
-    }
-
-    function saveCurrentWeeklySnapshot() {
-      if (!state.weeklyWeekStart) return;
-      state.weeklyHistoryByStart[state.weeklyWeekStart] =
-        createWeeklySnapshot(state.weekly, state.weeklyHabits);
-    }
-
-    function ensureCurrentWeeklyChecklist() {
-      const currentWeekStart = getWeekStartKey(new Date());
-      const savedWeekStart = localStorage.getItem("template_weekly_start_v1");
-      if (savedWeekStart && savedWeekStart !== currentWeekStart) {
-        if (!state.weeklyHistoryByStart[savedWeekStart]) {
-          state.weeklyHistoryByStart[savedWeekStart] = createWeeklySnapshot(state.weekly, state.weeklyHabits);
-        }
-        state.weekly = {};
-        localStorage.setItem("template_weekly_v1", "{}");
-      }
-      state.weeklyWeekStart = currentWeekStart;
-      localStorage.setItem("template_weekly_start_v1", currentWeekStart);
-      saveCurrentWeeklySnapshot();
-      saveWeeklyHistory();
-      return savedWeekStart !== null && savedWeekStart !== currentWeekStart;
-    }
-
-    function scheduleWeeklyReset() {
-      const current = new Date();
-      const daysUntilSunday = (7 - current.getDay()) % 7 || 7;
-      const nextSunday = new Date(current.getFullYear(), current.getMonth(), current.getDate() + daysUntilSunday);
-      const delay = nextSunday.getTime() - current.getTime();
-      window.setTimeout(() => {
-        if (ensureCurrentWeeklyChecklist()) viewedWeeklyStart = state.weeklyWeekStart;
-        renderWeekly();
-        scheduleWeeklyReset();
-      }, delay);
-    }
-
-    function refreshWeeklyChecklist() {
-      const weekStart = localStorage.getItem("template_weekly_start_v1");
-      if (ensureCurrentWeeklyChecklist()) viewedWeeklyStart = state.weeklyWeekStart;
-      if (weekStart !== localStorage.getItem("template_weekly_start_v1")) renderWeekly();
-    }
-
-    ensureCurrentWeeklyChecklist();
-
-    function saveDailyHistory() {
-      localStorage.setItem("template_daily_by_date_v1", JSON.stringify(state.dailyByDate));
-    }
-
-    function saveWaterHistory() {
-      localStorage.setItem("template_water_ml_by_date_v1", JSON.stringify(state.waterByDate));
-    }
-
-    function saveMoodHistory() {
-      localStorage.setItem("template_mood_by_date_v1", JSON.stringify(state.moodByDate));
-    }
-
-    function saveNoteHistory() {
-      localStorage.setItem("template_note_by_date_v1", JSON.stringify(state.noteByDate));
-    }
-
-    function saveGratitudeHistory() {
-      localStorage.setItem("template_gratitude_by_date_v1", JSON.stringify(state.gratitudeByDate));
-    }
-
-    function getDaily() {
-      return state.dailyByDate[selectedDate] || {};
-    }
-
-    function renderCalendar() {
-      const monthLabel = document.getElementById("calendarMonthLabel");
-      const daysEl = document.getElementById("calendarDays");
-      const year = calendarMonth.getFullYear();
-      const month = calendarMonth.getMonth();
-      const todayKey = getLocalDateKey(now);
-      const currentMonth = new Date(now.getFullYear(), now.getMonth(), 1);
-
-      monthLabel.textContent = calendarMonth.toLocaleDateString(undefined, {
-        month: "long",
-        year: "numeric"
-      });
-      document.getElementById("nextMonthBtn").disabled =
-        calendarMonth.getTime() >= currentMonth.getTime();
-
-      daysEl.innerHTML = "";
-      const firstWeekday = new Date(year, month, 1).getDay();
-      const daysInMonth = new Date(year, month + 1, 0).getDate();
-
-      for (let blank = 0; blank < firstWeekday; blank += 1) {
-        const empty = document.createElement("span");
-        empty.className = "calendar-empty";
-        empty.setAttribute("aria-hidden", "true");
-        daysEl.appendChild(empty);
-      }
-
-      for (let day = 1; day <= daysInMonth; day += 1) {
-        const date = new Date(year, month, day);
-        const dateKey = getLocalDateKey(date);
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "calendar-day";
-        if (dateKey === selectedDate) button.classList.add("selected");
-        if (dateKey === todayKey) button.classList.add("today");
-        button.textContent = String(day);
-        button.setAttribute("aria-label", date.toLocaleDateString(undefined, {
-          month: "long",
-          day: "numeric",
-          year: "numeric"
-        }));
-        button.setAttribute("aria-pressed", String(dateKey === selectedDate));
-        button.disabled = dateKey > todayKey;
-        button.addEventListener("click", () => {
-          switchDate(dateKey);
-          document.getElementById("calendarPopover").hidden = true;
-          document.getElementById("calendarToggle").setAttribute("aria-expanded", "false");
-        });
-        daysEl.appendChild(button);
-      }
-    }
-
-    function renderDateHeader() {
-      const date = parseLocalDate(selectedDate);
-      const todayKey = getLocalDateKey(now);
-      const hour = now.getHours();
-      const timeGreeting = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
-      const dateLabel = date.toLocaleDateString(undefined, {
-        weekday: "long",
-        month: "long",
-        day: "numeric",
-        year: "numeric"
-      });
-
-      document.getElementById("greeting").textContent =
-        selectedDate === todayKey
-          ? `${timeGreeting} · Life & Habit Tracker`
-          : `Life & Habit Tracker · ${dateLabel}`;
-      document.getElementById("dateSubline").textContent =
-        dateLabel + " — everyday routines, gentle check-ins, and simple tracking.";
-
-      const dateInput = document.getElementById("dashboardDate");
-      dateInput.value = selectedDate;
-      dateInput.max = todayKey;
-      document.getElementById("nextDayBtn").disabled = selectedDate >= todayKey;
-      document.getElementById("todayBtn").disabled = selectedDate === todayKey;
-      renderCalendar();
-    }
-
-    function scrollToCard(id) {
-      document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
-
-    function updateProgressPill() {
-      const daily = getDaily();
-      const doneCount = state.dailyHabits.filter((habit) => daily[habit.id]).length;
-      document.getElementById("progressPill").textContent =
-        `${doneCount} of ${state.dailyHabits.length} daily habits done`;
-    }
-
-    function createHabitAction(text, label, action, className) {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = className;
-      button.textContent = text;
-      button.setAttribute("aria-label", label);
-      button.addEventListener("click", (event) => {
-        event.stopPropagation();
-        action();
-      });
-      return button;
-    }
-
-    function removeHabit(type, habitId) {
-      if (type === "daily") {
-        state.dailyHabits = state.dailyHabits.filter((item) => item.id !== habitId);
-        saveHabitSettings();
-        renderDaily();
-      } else {
-        state.weeklyHabits = state.weeklyHabits.filter((item) => item.id !== habitId);
-        delete state.weekly[habitId];
-        localStorage.setItem("template_weekly_v1", JSON.stringify(state.weekly));
-        saveCurrentWeeklySnapshot();
-        saveWeeklyHistory();
-        saveHabitSettings();
-        renderWeekly();
-      }
-    }
-
-    let editingHabit = null;
-    const habitDialog = document.getElementById("habitDialog");
-    const habitForm = document.getElementById("habitForm");
-    const habitTitleInput = document.getElementById("habitTitleInput");
-    const habitDetailInput = document.getElementById("habitDetailInput");
-    const habitDialogTitle = document.getElementById("habitDialogTitle");
-
-    function openHabitDialog(type, habitId = null) {
-      const habits = type === "daily" ? state.dailyHabits : state.weeklyHabits;
-      const habit = habits.find((item) => item.id === habitId);
-      editingHabit = { type, habitId };
-      habitDialogTitle.textContent = habit ? "Edit habit" : "Add habit";
-      habitTitleInput.value = habit ? habit.title : "";
-      habitDetailInput.value = habit ? habit.sub || "" : "";
-      if (typeof habitDialog.showModal === "function") {
-        habitDialog.showModal();
-      } else {
-        habitDialog.setAttribute("open", "");
-      }
-      habitTitleInput.focus();
-    }
-
-    function closeHabitDialog() {
-      editingHabit = null;
-      if (typeof habitDialog.close === "function" && habitDialog.open) {
-        habitDialog.close();
-      } else {
-        habitDialog.removeAttribute("open");
-      }
-    }
-
-    document.getElementById("cancelHabitBtn").addEventListener("click", closeHabitDialog);
-
-    habitForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-      if (!editingHabit) return;
-      const title = habitTitleInput.value.trim();
-      const sub = habitDetailInput.value.trim();
-      if (!title) return;
-
-      const { type, habitId } = editingHabit;
-      if (type === "daily") {
-        if (habitId) {
-          const target = state.dailyHabits.find((item) => item.id === habitId);
-          if (target) {
-            target.title = title;
-            target.sub = sub;
-          }
-        } else {
-          const color = tileColors[state.dailyHabits.length % tileColors.length];
-          state.dailyHabits.push({
-            id: `daily-${Date.now()}`,
-            title,
-            sub,
-            color
-          });
-        }
-        saveHabitSettings();
-        renderDaily();
-      } else {
-        if (habitId) {
-          const target = state.weeklyHabits.find((item) => item.id === habitId);
-          if (target) {
-            target.title = title;
-            target.sub = sub;
-          }
-        } else {
-          state.weeklyHabits.push({
-            id: `weekly-${Date.now()}`,
-            title,
-            sub
-          });
-        }
-        saveCurrentWeeklySnapshot();
-        saveWeeklyHistory();
-        saveHabitSettings();
-        renderWeekly();
-      }
-      closeHabitDialog();
-    });
-
-    function renderDaily() {
-      const grid = document.getElementById("tilesGrid");
-      grid.innerHTML = "";
-      const daily = getDaily();
-      if (!state.dailyHabits.length) {
-        const empty = document.createElement("div");
-        empty.className = "empty-state";
-        empty.textContent = "No daily habits yet. Add one to get started.";
-        grid.appendChild(empty);
-      }
-      state.dailyHabits.forEach((habit, idx) => {
-        const isDone = !!daily[habit.id];
-        const wrap = document.createElement("div");
-        wrap.className = "habit-tile-wrap";
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = `habit-tile ${habit.color || "t-peach"}` + (isDone ? " done" : "");
-        btn.setAttribute("aria-pressed", String(isDone));
-        const top = document.createElement("div");
-        top.className = "tile-top";
-        const label = document.createElement("span");
-        label.textContent = `HABIT ${String(idx + 1).padStart(2, "0")}`;
-        const badge = document.createElement("span");
-        badge.className = "check-badge";
-        badge.textContent = isDone ? "✓" : "";
-        top.append(label, badge);
-        const content = document.createElement("div");
-        const title = document.createElement("div");
-        title.className = "tile-title";
-        title.textContent = habit.title;
-        content.appendChild(title);
-        if (habit.sub) {
-          const sub = document.createElement("div");
-          sub.className = "tile-sub";
-          sub.textContent = habit.sub;
-          content.appendChild(sub);
-        }
-        btn.append(top, content);
-        btn.addEventListener("click", () => {
-          const dailyForDate = getDaily();
-          dailyForDate[habit.id] = !dailyForDate[habit.id];
-          state.dailyByDate[selectedDate] = dailyForDate;
-          saveDailyHistory();
-          renderDaily();
-          updateProgressPill();
-        });
-        const actions = document.createElement("div");
-        actions.className = "habit-actions";
-        actions.append(
-          createHabitAction("Edit", "Edit habit", () => openHabitDialog("daily", habit.id), "habit-edit-btn"),
-          createHabitAction("×", "Remove habit", () => removeHabit("daily", habit.id), "habit-delete-btn")
-        );
-        wrap.append(btn, actions);
-        grid.appendChild(wrap);
-      });
-      updateProgressPill();
-    }
-
-    function renderWater() {
-      const amount = Math.max(0, Number(state.waterByDate[selectedDate] || 0));
-      state.waterByDate[selectedDate] = amount;
-      saveWaterHistory();
-      document.getElementById("waterCountLabel").textContent =
-        `${amount.toLocaleString()} / 2,200 ml`;
-      document.getElementById("waterRemainingLabel").textContent =
-        amount >= 2200
-          ? `Goal reached! ${amount.toLocaleString()} ml (${(amount / 1000).toFixed(2)} L)`
-          : `${(2200 - amount).toLocaleString()} ml to your 2.2 L goal`;
-      document.getElementById("glassFill").style.height = `${Math.min(100, (amount / 2200) * 100)}%`;
-    }
-
-    function renderMoods() {
-      const row = document.getElementById("moodRow");
-      row.innerHTML = "";
-      const selectedMood = state.moodByDate[selectedDate] || "";
-      moods.forEach((m) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "mood-btn" + (selectedMood === m.label ? " selected" : "");
-        b.innerHTML = `<span>${m.emoji}</span><span>${m.label}</span>`;
-        b.addEventListener("click", () => {
-          state.moodByDate[selectedDate] = m.label;
-          saveMoodHistory();
-          renderMoods();
-        });
-        row.appendChild(b);
-      });
-    }
-
-    function renderWeekly() {
-      const wrap = document.getElementById("weeklyList");
-      wrap.innerHTML = "";
-      const currentWeekStart = getWeekStartKey(new Date());
-      const isCurrentWeek = viewedWeeklyStart === currentWeekStart;
-      const snapshot = isCurrentWeek
-        ? createWeeklySnapshot(state.weekly, state.weeklyHabits)
-        : state.weeklyHistoryByStart[viewedWeeklyStart];
-      const periodStart = parseLocalDate(viewedWeeklyStart);
-      const periodEnd = parseLocalDate(addDays(viewedWeeklyStart, 6));
-      const startLabel = periodStart.toLocaleDateString(undefined, { month: "short", day: "numeric" });
-      const endLabel = periodEnd.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
-      document.getElementById("weeklyPeriodLabel").textContent = `${startLabel} – ${endLabel}`;
-      document.getElementById("nextChecklistWeekBtn").disabled = viewedWeeklyStart >= currentWeekStart;
-      document.getElementById("currentChecklistWeekBtn").disabled = isCurrentWeek;
-      document.getElementById("addWeeklyHabitBtn").disabled = !isCurrentWeek;
-
-      if (!snapshot) {
-        document.getElementById("weeklyCompletionCount").textContent = "No saved checklist data for this week.";
-        const empty = document.createElement("div");
-        empty.className = "empty-state";
-        empty.textContent = "Weekly history starts being saved from this week onward.";
-        wrap.appendChild(empty);
-        return;
-      }
-      const checkedCount = snapshot.habits.filter((habit) => snapshot.checked[habit.id]).length;
-      document.getElementById("weeklyCompletionCount").textContent =
-        `${checkedCount} of ${snapshot.habits.length} items checked${isCurrentWeek ? "" : " · Past week"}`;
-
-      if (!snapshot.habits.length) {
-        const empty = document.createElement("div");
-        empty.className = "empty-state";
-        empty.textContent = "No weekly habits for this week.";
-        wrap.appendChild(empty);
-      }
-      snapshot.habits.forEach((habit) => {
-        const isDone = !!snapshot.checked[habit.id];
-        const row = document.createElement("div");
-        row.className = "weekly-item" + (isDone ? " done" : "");
-        const cb = document.createElement("input");
-        cb.type = "checkbox";
-        cb.checked = isDone;
-        cb.disabled = !isCurrentWeek;
-        cb.setAttribute("aria-label", `Mark ${habit.title} complete`);
-        cb.addEventListener("change", () => {
-          state.weekly[habit.id] = cb.checked;
-          localStorage.setItem("template_weekly_v1", JSON.stringify(state.weekly));
-          saveCurrentWeeklySnapshot();
-          saveWeeklyHistory();
-          renderWeekly();
-        });
-        const content = document.createElement("div");
-        content.className = "weekly-item-content";
-        const title = document.createElement("div");
-        title.className = "weekly-item-title";
-        title.textContent = habit.title;
-        content.appendChild(title);
-        if (habit.sub) {
-          const sub = document.createElement("div");
-          sub.className = "weekly-item-sub";
-          sub.textContent = habit.sub;
-          content.appendChild(sub);
-        }
-        const actions = document.createElement("div");
-        actions.className = "habit-actions";
-        if (isCurrentWeek) {
-          actions.append(
-            createHabitAction("Edit", "Edit habit", () => openHabitDialog("weekly", habit.id), "habit-edit-btn"),
-            createHabitAction("×", "Remove habit", () => removeHabit("weekly", habit.id), "habit-delete-btn")
-          );
-        }
-        row.append(cb, content);
-        if (isCurrentWeek) row.appendChild(actions);
-        wrap.appendChild(row);
-      });
-    }
-
-    const dailyHeading = document.getElementById("dailyHeading");
-    const weeklyHeading = document.getElementById("weeklyHeading");
-    dailyHeading.textContent = state.dailyHeading;
-    weeklyHeading.textContent = state.weeklyHeading;
-    dailyHeading.addEventListener("blur", () => {
-      state.dailyHeading = dailyHeading.textContent.trim() || "Daily Habits";
-      dailyHeading.textContent = state.dailyHeading;
-      saveHabitSettings();
-    });
-    weeklyHeading.addEventListener("blur", () => {
-      state.weeklyHeading = weeklyHeading.textContent.trim() || "Weekly Checklist";
-      weeklyHeading.textContent = state.weeklyHeading;
-      saveHabitSettings();
-    });
-    document.getElementById("renameDailyHeadingBtn").addEventListener("click", () => dailyHeading.focus());
-    document.getElementById("renameWeeklyHeadingBtn").addEventListener("click", () => weeklyHeading.focus());
-    document.getElementById("addDailyHabitBtn").addEventListener("click", () => openHabitDialog("daily"));
-    document.getElementById("addWeeklyHabitBtn").addEventListener("click", () => openHabitDialog("weekly"));
-    document.getElementById("previousChecklistWeekBtn").addEventListener("click", () => {
-      viewedWeeklyStart = addDays(viewedWeeklyStart, -7);
-      renderWeekly();
-    });
-    document.getElementById("nextChecklistWeekBtn").addEventListener("click", () => {
-      const nextWeekStart = addDays(viewedWeeklyStart, 7);
-      if (nextWeekStart <= getWeekStartKey(new Date())) {
-        viewedWeeklyStart = nextWeekStart;
-        renderWeekly();
-      }
-    });
-    document.getElementById("currentChecklistWeekBtn").addEventListener("click", () => {
-      viewedWeeklyStart = getWeekStartKey(new Date());
-      renderWeekly();
-    });
-
-    function saveSpending() {
-      localStorage.setItem("template_spending_v1", JSON.stringify(state.spending));
-      localStorage.setItem("template_active_week_v1", String(state.activeWeek));
-    }
-
-    function formatMoney(num) {
-      return Number(num || 0).toLocaleString(undefined, {
-        style: "currency",
-        currency: "USD"
-      });
-    }
-
-    function renderSpending() {
-      const wkKey = String(state.activeWeek);
-      if (!state.spending[wkKey]) {
-        state.spending[wkKey] = { budget: 0, items: [] };
-      }
-      const wkData = state.spending[wkKey];
-
-      const tabsEl = document.getElementById("weekTabs");
-      tabsEl.innerHTML = "";
-      [1, 2, 3, 4].forEach((wk) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "week-tab" + (wk === state.activeWeek ? " active" : "");
-        btn.textContent = `Wk ${wk}`;
-        btn.addEventListener("click", () => {
-          state.activeWeek = wk;
-          saveSpending();
-          renderSpending();
-        });
-        tabsEl.appendChild(btn);
-      });
-
-      const totalSpent = wkData.items.reduce((sum, item) => sum + Number(item.amount || 0), 0);
-      document.getElementById("weekSpentLabel").textContent = `Week ${state.activeWeek} Spent`;
-      document.getElementById("weekSpentVal").textContent = formatMoney(totalSpent);
-
-      const budgetVal = Number(wkData.budget || 0);
-      const budgetInput = document.getElementById("weeklyBudgetInput");
-      budgetInput.value = budgetVal > 0 ? budgetVal : "";
-
-      const remEl = document.getElementById("weekRemainingVal");
-      if (budgetVal > 0) {
-        const rem = budgetVal - totalSpent;
-        remEl.textContent = formatMoney(rem);
-        remEl.style.color = rem < 0 ? "#a63a4e" : "#2d644b";
-      } else {
-        remEl.textContent = "No cap set";
-        remEl.style.color = "var(--muted)";
-      }
-
-      const listEl = document.getElementById("expenseList");
-      listEl.innerHTML = "";
-      if (!wkData.items.length) {
-        listEl.innerHTML = `<div class="empty-state">No expenses logged for Week ${state.activeWeek} yet.</div>`;
-      } else {
-        wkData.items.forEach((item, idx) => {
-          const row = document.createElement("div");
-          row.className = "expense-item";
-          const titleSpan = document.createElement("span");
-          titleSpan.textContent = item.desc;
-
-          const metaDiv = document.createElement("div");
-          metaDiv.className = "expense-meta";
-
-          const amtSpan = document.createElement("span");
-          amtSpan.className = "expense-amt";
-          amtSpan.textContent = formatMoney(item.amount);
-
-          const delBtn = document.createElement("button");
-          delBtn.type = "button";
-          delBtn.className = "del-btn";
-          delBtn.title = "Remove item";
-          delBtn.textContent = "✕";
-          delBtn.addEventListener("click", () => {
-            wkData.items.splice(idx, 1);
-            saveSpending();
-            renderSpending();
-          });
-
-          metaDiv.append(amtSpan, delBtn);
-          row.append(titleSpan, metaDiv);
-          listEl.appendChild(row);
-        });
-      }
-    }
-
-    document.getElementById("weeklyBudgetInput").addEventListener("input", (e) => {
-      const wkKey = String(state.activeWeek);
-      if (!state.spending[wkKey]) state.spending[wkKey] = { budget: 0, items: [] };
-      state.spending[wkKey].budget = Math.max(0, Number(e.target.value || 0));
-      saveSpending();
-      renderSpending();
-    });
-
-    document.getElementById("expenseForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const descInput = document.getElementById("expenseDesc");
-      const amtInput = document.getElementById("expenseAmount");
-      const desc = descInput.value.trim();
-      const amount = Number(amtInput.value);
-      if (!desc || !Number.isFinite(amount) || amount <= 0) return;
-
-      const wkKey = String(state.activeWeek);
-      if (!state.spending[wkKey]) state.spending[wkKey] = { budget: 0, items: [] };
-      state.spending[wkKey].items.unshift({ desc, amount });
-      saveSpending();
-
-      descInput.value = "";
-      amtInput.value = "";
-      renderSpending();
-    });
-
-    const waterAmountForm = document.getElementById("waterAmountForm");
-    const waterAmountInput = document.getElementById("waterAmountInput");
-
-    function adjustWaterAmount(direction) {
-      const amountToAdjust = Number(waterAmountInput.value);
-      if (!Number.isSafeInteger(amountToAdjust) || amountToAdjust < 1) {
-        waterAmountInput.reportValidity();
-        return;
-      }
-      const currentAmount = Number(state.waterByDate[selectedDate] || 0);
-      state.waterByDate[selectedDate] = Math.max(0, currentAmount + direction * amountToAdjust);
-      saveWaterHistory();
-      renderWater();
-    }
-
-    waterAmountForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-      adjustWaterAmount(1);
-    });
-
-    document.getElementById("removeWaterBtn").addEventListener("click", () => {
-      adjustWaterAmount(-1);
-    });
-
-    document.getElementById("clearDailyBtn").addEventListener("click", () => {
-      state.dailyByDate[selectedDate] = {};
-      saveDailyHistory();
-      renderDaily();
-    });
-
-    const noteEl = document.getElementById("reflectionBox");
-    noteEl.value = state.noteByDate[selectedDate] || "";
-    noteEl.addEventListener("input", () => {
-      state.noteByDate[selectedDate] = noteEl.value;
-      saveNoteHistory();
-    });
-
-    const gratitudeEl = document.getElementById("gratitudeBox");
-    gratitudeEl.value = state.gratitudeByDate[selectedDate] || "";
-    gratitudeEl.addEventListener("input", () => {
-      state.gratitudeByDate[selectedDate] = gratitudeEl.value;
-      saveGratitudeHistory();
-    });
-
-    function switchDate(newDate) {
-      const todayKey = getLocalDateKey(now);
-      if (!newDate || newDate > todayKey) return;
-      selectedDate = newDate;
-      const date = parseLocalDate(newDate);
-      calendarMonth = new Date(date.getFullYear(), date.getMonth(), 1);
-      renderDateHeader();
-      renderDaily();
-      renderWater();
-      renderMoods();
-      noteEl.value = state.noteByDate[selectedDate] || "";
-      gratitudeEl.value = state.gratitudeByDate[selectedDate] || "";
-    }
-
-    document.getElementById("previousDayBtn").addEventListener("click", () => {
-      switchDate(addDays(selectedDate, -1));
-    });
-
-    document.getElementById("nextDayBtn").addEventListener("click", () => {
-      switchDate(addDays(selectedDate, 1));
-    });
-
-    document.getElementById("todayBtn").addEventListener("click", () => {
-      switchDate(getLocalDateKey(now));
-    });
-
-    document.getElementById("dashboardDate").addEventListener("change", (e) => {
-      switchDate(e.target.value);
-    });
-
-    const calendarPopover = document.getElementById("calendarPopover");
-    const calendarToggle = document.getElementById("calendarToggle");
-    calendarToggle.addEventListener("click", () => {
-      calendarPopover.hidden = !calendarPopover.hidden;
-      calendarToggle.setAttribute("aria-expanded", String(!calendarPopover.hidden));
-      if (!calendarPopover.hidden) renderCalendar();
-    });
-
-    document.getElementById("previousMonthBtn").addEventListener("click", () => {
-      calendarMonth.setMonth(calendarMonth.getMonth() - 1);
-      renderCalendar();
-    });
-
-    document.getElementById("nextMonthBtn").addEventListener("click", () => {
-      calendarMonth.setMonth(calendarMonth.getMonth() + 1);
-      renderCalendar();
-    });
-
-    document.addEventListener("click", (event) => {
-      if (!document.querySelector(".calendar-wrap").contains(event.target)) {
-        calendarPopover.hidden = true;
-        calendarToggle.setAttribute("aria-expanded", "false");
-      }
-    });
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && !calendarPopover.hidden) {
-        calendarPopover.hidden = true;
-        calendarToggle.setAttribute("aria-expanded", "false");
-        calendarToggle.focus();
-      }
-    });
-
-    renderDateHeader();
-    renderDaily();
-    renderWater();
-    renderMoods();
-    renderWeekly();
-    renderSpending();
-    scheduleWeeklyReset();
-    document.addEventListener("visibilitychange", () => {
-      if (!document.hidden) refreshWeeklyChecklist();
-    });
-  </script>
-</body>
-</html>
+    .weekly-item
