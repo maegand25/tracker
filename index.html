@@ -612,6 +612,12 @@
       grid-column: span 6;
     }
 
+    .weekly-reset-note {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
     .weekly-item {
       position: relative;
       display: flex;
@@ -942,7 +948,10 @@
 
       <section class="card weekly-card" id="weeklyCard">
         <div class="card-head">
-          <h2 class="editable-heading" id="weeklyHeading" contenteditable="true" role="textbox" aria-label="Edit weekly habits section title">Weekly Reset & Self-Care</h2>
+          <div>
+            <h2 class="editable-heading" id="weeklyHeading" contenteditable="true" role="textbox" aria-label="Edit weekly habits section title">Weekly Reset & Self-Care</h2>
+            <p class="weekly-reset-note">Week runs Sunday–Saturday; checklist resets each Sunday.</p>
+          </div>
           <div class="water-actions">
             <button class="reset-btn" id="renameWeeklyHeadingBtn" type="button">Rename</button>
             <button class="reset-btn" id="addWeeklyHabitBtn" type="button">+ Add habit</button>
@@ -1114,6 +1123,12 @@
       return getLocalDateKey(date);
     }
 
+    function getWeekStartKey(date) {
+      const weekStart = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+      weekStart.setDate(weekStart.getDate() - weekStart.getDay());
+      return getLocalDateKey(weekStart);
+    }
+
     // Preserve entries saved before date history was added.
     const legacyDaily = JSON.parse(localStorage.getItem("reset_daily_v1") || "{}");
     const legacyWater = Number(localStorage.getItem("reset_water_v1") || "0");
@@ -1142,6 +1157,35 @@
     saveMoodHistory();
     saveNoteHistory();
     migrateHabitProgress();
+    ensureCurrentWeeklyChecklist();
+
+    function ensureCurrentWeeklyChecklist() {
+      const currentWeekStart = getWeekStartKey(new Date());
+      const savedWeekStart = localStorage.getItem("reset_weekly_start_v1");
+      if (savedWeekStart && savedWeekStart !== currentWeekStart) {
+        state.weekly = {};
+        localStorage.setItem("reset_weekly_v1", "{}");
+      }
+      localStorage.setItem("reset_weekly_start_v1", currentWeekStart);
+    }
+
+    function scheduleWeeklyReset() {
+      const current = new Date();
+      const daysUntilSunday = (7 - current.getDay()) % 7 || 7;
+      const nextSunday = new Date(current.getFullYear(), current.getMonth(), current.getDate() + daysUntilSunday);
+      const delay = nextSunday.getTime() - current.getTime();
+      window.setTimeout(() => {
+        ensureCurrentWeeklyChecklist();
+        renderWeekly();
+        scheduleWeeklyReset();
+      }, delay);
+    }
+
+    function refreshWeeklyChecklist() {
+      const weekStart = localStorage.getItem("reset_weekly_start_v1");
+      ensureCurrentWeeklyChecklist();
+      if (weekStart !== localStorage.getItem("reset_weekly_start_v1")) renderWeekly();
+    }
 
     function saveDailyHistory() {
       localStorage.setItem("reset_daily_by_date_v1", JSON.stringify(state.dailyByDate));
@@ -1707,6 +1751,10 @@
     renderMoods();
     renderWeekly();
     renderSpending();
+    scheduleWeeklyReset();
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) refreshWeeklyChecklist();
+    });
   </script>
 </body>
 </html>
