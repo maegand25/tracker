@@ -88,8 +88,9 @@
     .banner {
       grid-column: span 12;
       padding: 0;
-      overflow: hidden;
+      overflow: visible;
       position: relative;
+      z-index: 2;
       min-height: 175px;
       background: linear-gradient(120deg, #222b52 0%, #4b5d8f 48%, #e5a99c 100%);
       color: #ffffff;
@@ -100,6 +101,7 @@
     .banner-scenery {
       position: absolute;
       inset: 0;
+      border-radius: inherit;
       background:
         radial-gradient(circle at 82% 28%, rgba(255, 245, 214, 0.9) 0 24px, transparent 26px),
         linear-gradient(to top, rgba(34, 46, 54, 0.78) 0 46px, transparent 47px);
@@ -174,6 +176,107 @@
       padding: 0 8px;
       color-scheme: dark;
       font-family: inherit;
+    }
+
+    .calendar-wrap {
+      position: relative;
+    }
+
+    .calendar-toggle {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .calendar-popover {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      z-index: 5;
+      width: 280px;
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      box-shadow: 0 12px 30px rgba(24, 30, 48, 0.24);
+    }
+
+    .calendar-popover[hidden] { display: none; }
+
+    .calendar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .calendar-month {
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .calendar-month-nav {
+      width: 30px;
+      height: 30px !important;
+      min-width: 30px !important;
+      padding: 0 !important;
+      background: var(--bg) !important;
+      border-color: var(--line) !important;
+      color: var(--ink) !important;
+    }
+
+    .calendar-weekdays,
+    .calendar-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
+    }
+
+    .calendar-weekdays {
+      margin-bottom: 5px;
+      color: var(--muted);
+      font-size: 0.68rem;
+      font-weight: 700;
+    }
+
+    .calendar-day,
+    .calendar-empty {
+      width: 30px;
+      height: 30px;
+      margin: 0 auto;
+    }
+
+    .calendar-day {
+      min-width: 30px !important;
+      padding: 0 !important;
+      border-radius: 50% !important;
+      background: transparent !important;
+      border-color: transparent !important;
+      color: var(--ink) !important;
+      font-size: 0.78rem;
+    }
+
+    .calendar-day:hover:not(:disabled) {
+      background: var(--sky) !important;
+      border-color: #c8e0f2 !important;
+    }
+
+    .calendar-day.selected {
+      background: var(--accent) !important;
+      border-color: var(--accent) !important;
+      color: #ffffff !important;
+    }
+
+    .calendar-day.today:not(.selected) {
+      border-color: var(--accent) !important;
+      color: var(--accent) !important;
+    }
+
+    .calendar-day:disabled {
+      opacity: 0.35;
     }
 
     .habits-card {
@@ -625,6 +728,22 @@
               <input type="date" id="dashboardDate" aria-label="Dashboard date" />
               <button type="button" id="nextDayBtn" title="Next day" aria-label="Next day">→</button>
               <button type="button" id="todayBtn">Today</button>
+              <div class="calendar-wrap">
+                <button type="button" id="calendarToggle" class="calendar-toggle" aria-haspopup="dialog" aria-expanded="false">
+                  <span aria-hidden="true">▦</span> Calendar
+                </button>
+                <div class="calendar-popover" id="calendarPopover" role="dialog" aria-label="Choose a dashboard date" hidden>
+                  <div class="calendar-header">
+                    <button type="button" id="previousMonthBtn" class="calendar-month-nav" aria-label="Previous month">←</button>
+                    <span class="calendar-month" id="calendarMonthLabel"></span>
+                    <button type="button" id="nextMonthBtn" class="calendar-month-nav" aria-label="Next month">→</button>
+                  </div>
+                  <div class="calendar-weekdays" aria-hidden="true">
+                    <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+                  </div>
+                  <div class="calendar-days" id="calendarDays"></div>
+                </div>
+              </div>
             </div>
           </div>
           <div class="pill" id="progressPill">0 of 6 daily habits done</div>
@@ -760,6 +879,7 @@
 
     const now = new Date();
     let selectedDate = getLocalDateKey(now);
+    let calendarMonth = new Date(now.getFullYear(), now.getMonth(), 1);
 
     function getLocalDateKey(date) {
       const year = date.getFullYear();
@@ -821,6 +941,57 @@
       return state.dailyByDate[selectedDate] || {};
     }
 
+    function renderCalendar() {
+      const monthLabel = document.getElementById("calendarMonthLabel");
+      const daysEl = document.getElementById("calendarDays");
+      const year = calendarMonth.getFullYear();
+      const month = calendarMonth.getMonth();
+      const todayKey = getLocalDateKey(now);
+      const currentMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+
+      monthLabel.textContent = calendarMonth.toLocaleDateString(undefined, {
+        month: "long",
+        year: "numeric"
+      });
+      document.getElementById("nextMonthBtn").disabled =
+        calendarMonth.getTime() >= currentMonth.getTime();
+
+      daysEl.innerHTML = "";
+      const firstWeekday = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+      for (let blank = 0; blank < firstWeekday; blank += 1) {
+        const empty = document.createElement("span");
+        empty.className = "calendar-empty";
+        empty.setAttribute("aria-hidden", "true");
+        daysEl.appendChild(empty);
+      }
+
+      for (let day = 1; day <= daysInMonth; day += 1) {
+        const date = new Date(year, month, day);
+        const dateKey = getLocalDateKey(date);
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "calendar-day";
+        if (dateKey === selectedDate) button.classList.add("selected");
+        if (dateKey === todayKey) button.classList.add("today");
+        button.textContent = String(day);
+        button.setAttribute("aria-label", date.toLocaleDateString(undefined, {
+          month: "long",
+          day: "numeric",
+          year: "numeric"
+        }));
+        button.setAttribute("aria-pressed", String(dateKey === selectedDate));
+        button.disabled = dateKey > todayKey;
+        button.addEventListener("click", () => {
+          switchDate(dateKey);
+          document.getElementById("calendarPopover").hidden = true;
+          document.getElementById("calendarToggle").setAttribute("aria-expanded", "false");
+        });
+        daysEl.appendChild(button);
+      }
+    }
+
     function renderDateHeader() {
       const date = parseLocalDate(selectedDate);
       const todayKey = getLocalDateKey(now);
@@ -845,6 +1016,7 @@
       dateInput.max = todayKey;
       document.getElementById("nextDayBtn").disabled = selectedDate >= todayKey;
       document.getElementById("todayBtn").disabled = selectedDate === todayKey;
+      renderCalendar();
     }
 
     function scrollToCard(id) {
@@ -1080,6 +1252,8 @@
       const todayKey = getLocalDateKey(now);
       if (!newDate || newDate > todayKey) return;
       selectedDate = newDate;
+      const date = parseLocalDate(newDate);
+      calendarMonth = new Date(date.getFullYear(), date.getMonth(), 1);
       renderDateHeader();
       renderDaily();
       renderWater();
@@ -1101,6 +1275,39 @@
 
     document.getElementById("dashboardDate").addEventListener("change", (e) => {
       switchDate(e.target.value);
+    });
+
+    const calendarPopover = document.getElementById("calendarPopover");
+    const calendarToggle = document.getElementById("calendarToggle");
+    calendarToggle.addEventListener("click", () => {
+      calendarPopover.hidden = !calendarPopover.hidden;
+      calendarToggle.setAttribute("aria-expanded", String(!calendarPopover.hidden));
+      if (!calendarPopover.hidden) renderCalendar();
+    });
+
+    document.getElementById("previousMonthBtn").addEventListener("click", () => {
+      calendarMonth.setMonth(calendarMonth.getMonth() - 1);
+      renderCalendar();
+    });
+
+    document.getElementById("nextMonthBtn").addEventListener("click", () => {
+      calendarMonth.setMonth(calendarMonth.getMonth() + 1);
+      renderCalendar();
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!document.querySelector(".calendar-wrap").contains(event.target)) {
+        calendarPopover.hidden = true;
+        calendarToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !calendarPopover.hidden) {
+        calendarPopover.hidden = true;
+        calendarToggle.setAttribute("aria-expanded", "false");
+        calendarToggle.focus();
+      }
     });
 
     renderDateHeader();
