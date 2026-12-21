@@ -307,26 +307,17 @@
       cursor: pointer;
     }
 
+    .reset-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
     .tiles-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
     }
 
-    .habit-tile {
-      border: 1px solid rgba(47, 40, 36, 0.08);
-      border-radius: 18px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-      cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.12s ease;
-      text-align: left;
-    }
-
-    .habit-tile:hover { transform: translateY(-2px); }
     .habit-tile.t-peach { background: var(--peach); }
     .habit-tile.t-rose { background: var(--rose); }
     .habit-tile.t-sage { background: var(--sage); }
@@ -898,7 +889,7 @@
         <div class="banner-content">
           <div>
             <h1 id="greeting">Life & Habit Tracker</h1>
-            <p id="dateSubline">Small daily promises—movement, calm patience, and care for yourself.</p>
+            <p id="dateSubline">Everyday routines, gentle check-ins, and simple tracking.</p>
             <div class="date-nav" aria-label="Choose dashboard date">
               <button type="button" id="previousDayBtn" title="Previous day" aria-label="Previous day">←</button>
               <input type="date" id="dashboardDate" aria-label="Dashboard date" />
@@ -928,7 +919,7 @@
 
       <section class="card habits-card" id="habitsCard">
         <div class="card-head">
-          <h2 class="editable-heading" id="dailyHeading" contenteditable="true" role="textbox" aria-label="Edit daily habits section title">Daily Habits (60m Split Reset)</h2>
+          <h2 class="editable-heading" id="dailyHeading" contenteditable="true" role="textbox" aria-label="Edit daily habits section title">Daily Habits</h2>
           <div class="water-actions">
             <button class="reset-btn" id="renameDailyHeadingBtn" type="button">Rename</button>
             <button class="reset-btn" id="addDailyHabitBtn" type="button">+ Add habit</button>
@@ -949,7 +940,7 @@
               <div class="glass-fill" id="glassFill"></div>
             </div>
             <div>
-              <div style="font-weight:700;margin-bottom:4px;">Steady hydration</div>
+              <div style="font-weight:700;margin-bottom:4px;">Daily hydration</div>
               <div id="waterRemainingLabel" style="font-size:0.84rem;color:var(--muted);">2,200 ml to your 2.2 L goal</div>
             </div>
           </div>
@@ -972,7 +963,7 @@
       <section class="card weekly-card" id="weeklyCard">
         <div class="card-head">
           <div>
-            <h2 class="editable-heading" id="weeklyHeading" contenteditable="true" role="textbox" aria-label="Edit weekly habits section title">Weekly Reset & Self-Care</h2>
+            <h2 class="editable-heading" id="weeklyHeading" contenteditable="true" role="textbox" aria-label="Edit weekly habits section title">Weekly Checklist</h2>
             <p class="weekly-reset-note">Week runs Sunday–Saturday; checklist resets each Sunday.</p>
           </div>
           <div class="water-actions">
@@ -1028,14 +1019,14 @@
         <div class="card-head">
           <h2>Promise For The Day</h2>
         </div>
-        <textarea id="reflectionBox" aria-label="Promise For The Day" placeholder="What promise will you make to yourself today?"></textarea>
+        <textarea id="reflectionBox" aria-label="Promise For The Day" placeholder="Write a gentle intention or promise for today..."></textarea>
       </section>
 
       <section class="card note-card">
         <div class="card-head">
           <h2>One Thing I'm Grateful/Happy/Lucky For</h2>
         </div>
-        <textarea id="gratitudeBox" aria-label="One Thing I'm Grateful/Happy/Lucky For" placeholder="A person, moment, or small thing you feel grateful, happy, or lucky to have..."></textarea>
+        <textarea id="gratitudeBox" aria-label="One Thing I'm Grateful/Happy/Lucky For" placeholder="Write one moment, person, or detail you appreciate today..."></textarea>
       </section>
     </main>
   </div>
@@ -1055,22 +1046,24 @@
   </dialog>
 
   <script>
+    const tileColors = ["t-peach", "t-sage", "t-butter", "t-sky", "t-lavender", "t-rose"];
+
     const defaultDailyHabits = [
-      { id: "daily-1", title: "Morning Face & Mobility", sub: "15m · Cleanse, SPF + 10m desk stretch", color: "t-peach" },
-      { id: "daily-2", title: "Meeting Micro-Resets", sub: "2 × 5m · Calf raises, hip stretch, breaths", color: "t-sage" },
-      { id: "daily-3", title: "Steady Fuel & Snack", sub: "Protein + fiber so energy stays even", color: "t-butter" },
-      { id: "daily-4", title: "Midday Walk / Indoor Reset", sub: "25m · 10m screen-free + 15m call/walk", color: "t-sky" },
-      { id: "daily-5", title: "5 PM 'Commute Home'", sub: "20m · 15m Pilates/yoga + 5m quiet buffer", color: "t-lavender" },
-      { id: "daily-6", title: "Evening Face & Wind-Down", sub: "10–15m · Cleanse, moisturizer, hair/nails", color: "t-rose" }
+      { id: "daily-1", title: "Morning Routine", sub: "Hydrate, stretch & ease into the day", color: "t-peach" },
+      { id: "daily-2", title: "Screen & Posture Break", sub: "Step away, roll shoulders & reset", color: "t-sage" },
+      { id: "daily-3", title: "Nourishing Meals", sub: "Balanced food & regular energy breaks", color: "t-butter" },
+      { id: "daily-4", title: "Daily Movement", sub: "Walk, workout, or light indoor activity", color: "t-sky" },
+      { id: "daily-5", title: "End-of-Day Shutdown", sub: "Wrap up tasks & shift into rest", color: "t-lavender" },
+      { id: "daily-6", title: "Evening Wind-Down", sub: "Skincare, cozy pause & prep for tomorrow", color: "t-rose" }
     ];
 
     const defaultWeeklyHabits = [
-      { id: "weekly-1", title: "Body & KP Care (3–4x/wk): Salicylic wash + glycolic/PHA lotion on damp skin", sub: "" },
-      { id: "weekly-2", title: "Longer Outdoor or Trail Walk (1–2x/wk) in daylight", sub: "" },
-      { id: "weekly-3", title: "Low-Pressure Social Touchpoint (2x/wk): walk-and-talk or coffee/call", sub: "" },
-      { id: "weekly-4", title: "Protected Solo Rest Block (1x/wk): guilt-free quiet recharge", sub: "" },
-      { id: "weekly-5", title: "Sunday Feminine Reset (30m): hair mask/oil, nails & cuticles", sub: "" },
-      { id: "weekly-6", title: "Weekly Reset & Prep (30m): high-protein lunches & skincare check", sub: "" }
+      { id: "weekly-1", title: "Grocery & Meal Planning", sub: "Stock staples & plan simple meals" },
+      { id: "weekly-2", title: "Fresh Air or Outdoor Time", sub: "Spend unhurried time outside" },
+      { id: "weekly-3", title: "Check In With Someone", sub: "Send a message, call, or meet up" },
+      { id: "weekly-4", title: "Quiet Personal Time", sub: "Set aside unscheduled downtime" },
+      { id: "weekly-5", title: "Tidy & Reset Space", sub: "Clear clutter in a favorite spot" },
+      { id: "weekly-6", title: "Weekly Review", sub: "Look back on wins & plan next week" }
     ];
 
     const moods = [
@@ -1082,55 +1075,23 @@
     ];
 
     const state = {
-      dailyHabits: JSON.parse(localStorage.getItem("reset_daily_habits_v1") || "null") || defaultDailyHabits,
-      weeklyHabits: JSON.parse(localStorage.getItem("reset_weekly_habits_v1") || "null") || defaultWeeklyHabits,
-      dailyHeading: localStorage.getItem("reset_daily_heading_v1") || "Daily Habits (60m Split Reset)",
-      weeklyHeading: localStorage.getItem("reset_weekly_heading_v1") || "Weekly Reset & Self-Care",
-      dailyByDate: JSON.parse(localStorage.getItem("reset_daily_by_date_v1") || "{}"),
-      waterByDate: JSON.parse(localStorage.getItem("reset_water_ml_by_date_v1") || "{}"),
-      moodByDate: JSON.parse(localStorage.getItem("reset_mood_by_date_v1") || "{}"),
-      noteByDate: JSON.parse(localStorage.getItem("reset_note_by_date_v1") || "{}"),
-      gratitudeByDate: JSON.parse(localStorage.getItem("reset_gratitude_by_date_v1") || "{}"),
-      weekly: JSON.parse(localStorage.getItem("reset_weekly_v1") || "{}"),
-      weeklyHistoryByStart: JSON.parse(localStorage.getItem("reset_weekly_history_v1") || "{}"),
-      activeWeek: Number(localStorage.getItem("reset_active_week_v1") || "1"),
+      dailyHabits: JSON.parse(localStorage.getItem("template_daily_habits_v1") || "null") || defaultDailyHabits,
+      weeklyHabits: JSON.parse(localStorage.getItem("template_weekly_habits_v1") || "null") || defaultWeeklyHabits,
+      dailyHeading: localStorage.getItem("template_daily_heading_v1") || "Daily Habits",
+      weeklyHeading: localStorage.getItem("template_weekly_heading_v1") || "Weekly Checklist",
+      dailyByDate: JSON.parse(localStorage.getItem("template_daily_by_date_v1") || "{}"),
+      waterByDate: JSON.parse(localStorage.getItem("template_water_ml_by_date_v1") || "{}"),
+      moodByDate: JSON.parse(localStorage.getItem("template_mood_by_date_v1") || "{}"),
+      noteByDate: JSON.parse(localStorage.getItem("template_note_by_date_v1") || "{}"),
+      gratitudeByDate: JSON.parse(localStorage.getItem("template_gratitude_by_date_v1") || "{}"),
+      weekly: JSON.parse(localStorage.getItem("template_weekly_v1") || "{}"),
+      weeklyHistoryByStart: JSON.parse(localStorage.getItem("template_weekly_history_v1") || "{}"),
+      activeWeek: Number(localStorage.getItem("template_active_week_v1") || "1"),
       spending: JSON.parse(
-        localStorage.getItem("reset_spending_v1") ||
+        localStorage.getItem("template_spending_v1") ||
         '{"1":{"budget":0,"items":[]},"2":{"budget":0,"items":[]},"3":{"budget":0,"items":[]},"4":{"budget":0,"items":[]}}'
       )
     };
-
-    function saveHabitSettings() {
-      localStorage.setItem("reset_daily_habits_v1", JSON.stringify(state.dailyHabits));
-      localStorage.setItem("reset_weekly_habits_v1", JSON.stringify(state.weeklyHabits));
-      localStorage.setItem("reset_daily_heading_v1", state.dailyHeading);
-      localStorage.setItem("reset_weekly_heading_v1", state.weeklyHeading);
-    }
-
-    function migrateHabitProgress() {
-      state.dailyByDate = Object.fromEntries(
-        Object.entries(state.dailyByDate).map(([date, progress]) => {
-          const migrated = { ...progress };
-          defaultDailyHabits.forEach((habit, index) => {
-            if (migrated[String(index)] !== undefined) {
-              if (migrated[habit.id] === undefined) migrated[habit.id] = migrated[String(index)];
-              delete migrated[String(index)];
-            }
-          });
-          return [date, migrated];
-        })
-      );
-
-      defaultWeeklyHabits.forEach((habit, index) => {
-        if (state.weekly[String(index)] !== undefined) {
-          if (state.weekly[habit.id] === undefined) state.weekly[habit.id] = state.weekly[String(index)];
-          delete state.weekly[String(index)];
-        }
-      });
-      saveDailyHistory();
-      localStorage.setItem("reset_weekly_v1", JSON.stringify(state.weekly));
-      saveHabitSettings();
-    }
 
     const now = new Date();
     let selectedDate = getLocalDateKey(now);
@@ -1162,51 +1123,11 @@
 
     let viewedWeeklyStart = getWeekStartKey(new Date());
 
-    // Preserve entries saved before date history was added.
-    const legacyDaily = JSON.parse(localStorage.getItem("reset_daily_v1") || "{}");
-    const legacyWater = Number(localStorage.getItem("reset_water_v1") || "0");
-    if (localStorage.getItem("reset_water_ml_by_date_v1") === null) {
-      const legacyWaterByDate = JSON.parse(localStorage.getItem("reset_water_by_date_v1") || "{}");
-      state.waterByDate = Object.fromEntries(
-        Object.entries(legacyWaterByDate).map(([date, glasses]) => [date, Math.max(0, Number(glasses) || 0) * 250])
-      );
-    }
-    const legacyMood = localStorage.getItem("reset_mood_v1") || "";
-    const legacyNote = localStorage.getItem("reset_note_v1") || "";
-    if (Object.keys(legacyDaily).length && state.dailyByDate[selectedDate] === undefined) {
-      state.dailyByDate[selectedDate] = legacyDaily;
-    }
-    if (legacyWater > 0 && state.waterByDate[selectedDate] === undefined) {
-      state.waterByDate[selectedDate] = legacyWater * 250;
-    }
-    if (legacyMood && state.moodByDate[selectedDate] === undefined) {
-      state.moodByDate[selectedDate] = legacyMood;
-    }
-    if (legacyNote && state.noteByDate[selectedDate] === undefined) {
-      state.noteByDate[selectedDate] = legacyNote;
-    }
-    saveDailyHistory();
-    saveWaterHistory();
-    saveMoodHistory();
-    saveNoteHistory();
-    migrateHabitProgress();
-    ensureCurrentWeeklyChecklist();
-
-    function ensureCurrentWeeklyChecklist() {
-      const currentWeekStart = getWeekStartKey(new Date());
-      const savedWeekStart = localStorage.getItem("reset_weekly_start_v1");
-      if (savedWeekStart && savedWeekStart !== currentWeekStart) {
-        if (!state.weeklyHistoryByStart[savedWeekStart]) {
-          state.weeklyHistoryByStart[savedWeekStart] = createWeeklySnapshot(state.weekly, state.weeklyHabits);
-        }
-        state.weekly = {};
-        localStorage.setItem("reset_weekly_v1", "{}");
-      }
-      state.weeklyWeekStart = currentWeekStart;
-      localStorage.setItem("reset_weekly_start_v1", currentWeekStart);
-      saveCurrentWeeklySnapshot();
-      saveWeeklyHistory();
-      return savedWeekStart !== null && savedWeekStart !== currentWeekStart;
+    function saveHabitSettings() {
+      localStorage.setItem("template_daily_habits_v1", JSON.stringify(state.dailyHabits));
+      localStorage.setItem("template_weekly_habits_v1", JSON.stringify(state.weeklyHabits));
+      localStorage.setItem("template_daily_heading_v1", state.dailyHeading);
+      localStorage.setItem("template_weekly_heading_v1", state.weeklyHeading);
     }
 
     function createWeeklySnapshot(checked, habits) {
@@ -1217,13 +1138,30 @@
     }
 
     function saveWeeklyHistory() {
-      localStorage.setItem("reset_weekly_history_v1", JSON.stringify(state.weeklyHistoryByStart));
+      localStorage.setItem("template_weekly_history_v1", JSON.stringify(state.weeklyHistoryByStart));
     }
 
     function saveCurrentWeeklySnapshot() {
       if (!state.weeklyWeekStart) return;
       state.weeklyHistoryByStart[state.weeklyWeekStart] =
         createWeeklySnapshot(state.weekly, state.weeklyHabits);
+    }
+
+    function ensureCurrentWeeklyChecklist() {
+      const currentWeekStart = getWeekStartKey(new Date());
+      const savedWeekStart = localStorage.getItem("template_weekly_start_v1");
+      if (savedWeekStart && savedWeekStart !== currentWeekStart) {
+        if (!state.weeklyHistoryByStart[savedWeekStart]) {
+          state.weeklyHistoryByStart[savedWeekStart] = createWeeklySnapshot(state.weekly, state.weeklyHabits);
+        }
+        state.weekly = {};
+        localStorage.setItem("template_weekly_v1", "{}");
+      }
+      state.weeklyWeekStart = currentWeekStart;
+      localStorage.setItem("template_weekly_start_v1", currentWeekStart);
+      saveCurrentWeeklySnapshot();
+      saveWeeklyHistory();
+      return savedWeekStart !== null && savedWeekStart !== currentWeekStart;
     }
 
     function scheduleWeeklyReset() {
@@ -1239,29 +1177,31 @@
     }
 
     function refreshWeeklyChecklist() {
-      const weekStart = localStorage.getItem("reset_weekly_start_v1");
+      const weekStart = localStorage.getItem("template_weekly_start_v1");
       if (ensureCurrentWeeklyChecklist()) viewedWeeklyStart = state.weeklyWeekStart;
-      if (weekStart !== localStorage.getItem("reset_weekly_start_v1")) renderWeekly();
+      if (weekStart !== localStorage.getItem("template_weekly_start_v1")) renderWeekly();
     }
 
+    ensureCurrentWeeklyChecklist();
+
     function saveDailyHistory() {
-      localStorage.setItem("reset_daily_by_date_v1", JSON.stringify(state.dailyByDate));
+      localStorage.setItem("template_daily_by_date_v1", JSON.stringify(state.dailyByDate));
     }
 
     function saveWaterHistory() {
-      localStorage.setItem("reset_water_ml_by_date_v1", JSON.stringify(state.waterByDate));
+      localStorage.setItem("template_water_ml_by_date_v1", JSON.stringify(state.waterByDate));
     }
 
     function saveMoodHistory() {
-      localStorage.setItem("reset_mood_by_date_v1", JSON.stringify(state.moodByDate));
+      localStorage.setItem("template_mood_by_date_v1", JSON.stringify(state.moodByDate));
     }
 
     function saveNoteHistory() {
-      localStorage.setItem("reset_note_by_date_v1", JSON.stringify(state.noteByDate));
+      localStorage.setItem("template_note_by_date_v1", JSON.stringify(state.noteByDate));
     }
 
     function saveGratitudeHistory() {
-      localStorage.setItem("reset_gratitude_by_date_v1", JSON.stringify(state.gratitudeByDate));
+      localStorage.setItem("template_gratitude_by_date_v1", JSON.stringify(state.gratitudeByDate));
     }
 
     function getDaily() {
@@ -1336,7 +1276,7 @@
           ? `${timeGreeting} · Life & Habit Tracker`
           : `Life & Habit Tracker · ${dateLabel}`;
       document.getElementById("dateSubline").textContent =
-        dateLabel + " — one small promise at a time.";
+        dateLabel + " — everyday routines, gentle check-ins, and simple tracking.";
 
       const dateInput = document.getElementById("dashboardDate");
       dateInput.value = selectedDate;
@@ -1356,6 +1296,116 @@
       document.getElementById("progressPill").textContent =
         `${doneCount} of ${state.dailyHabits.length} daily habits done`;
     }
+
+    function createHabitAction(text, label, action, className) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = className;
+      button.textContent = text;
+      button.setAttribute("aria-label", label);
+      button.addEventListener("click", (event) => {
+        event.stopPropagation();
+        action();
+      });
+      return button;
+    }
+
+    function removeHabit(type, habitId) {
+      if (type === "daily") {
+        state.dailyHabits = state.dailyHabits.filter((item) => item.id !== habitId);
+        saveHabitSettings();
+        renderDaily();
+      } else {
+        state.weeklyHabits = state.weeklyHabits.filter((item) => item.id !== habitId);
+        delete state.weekly[habitId];
+        localStorage.setItem("template_weekly_v1", JSON.stringify(state.weekly));
+        saveCurrentWeeklySnapshot();
+        saveWeeklyHistory();
+        saveHabitSettings();
+        renderWeekly();
+      }
+    }
+
+    let editingHabit = null;
+    const habitDialog = document.getElementById("habitDialog");
+    const habitForm = document.getElementById("habitForm");
+    const habitTitleInput = document.getElementById("habitTitleInput");
+    const habitDetailInput = document.getElementById("habitDetailInput");
+    const habitDialogTitle = document.getElementById("habitDialogTitle");
+
+    function openHabitDialog(type, habitId = null) {
+      const habits = type === "daily" ? state.dailyHabits : state.weeklyHabits;
+      const habit = habits.find((item) => item.id === habitId);
+      editingHabit = { type, habitId };
+      habitDialogTitle.textContent = habit ? "Edit habit" : "Add habit";
+      habitTitleInput.value = habit ? habit.title : "";
+      habitDetailInput.value = habit ? habit.sub || "" : "";
+      if (typeof habitDialog.showModal === "function") {
+        habitDialog.showModal();
+      } else {
+        habitDialog.setAttribute("open", "");
+      }
+      habitTitleInput.focus();
+    }
+
+    function closeHabitDialog() {
+      editingHabit = null;
+      if (typeof habitDialog.close === "function" && habitDialog.open) {
+        habitDialog.close();
+      } else {
+        habitDialog.removeAttribute("open");
+      }
+    }
+
+    document.getElementById("cancelHabitBtn").addEventListener("click", closeHabitDialog);
+
+    habitForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!editingHabit) return;
+      const title = habitTitleInput.value.trim();
+      const sub = habitDetailInput.value.trim();
+      if (!title) return;
+
+      const { type, habitId } = editingHabit;
+      if (type === "daily") {
+        if (habitId) {
+          const target = state.dailyHabits.find((item) => item.id === habitId);
+          if (target) {
+            target.title = title;
+            target.sub = sub;
+          }
+        } else {
+          const color = tileColors[state.dailyHabits.length % tileColors.length];
+          state.dailyHabits.push({
+            id: `daily-${Date.now()}`,
+            title,
+            sub,
+            color
+          });
+        }
+        saveHabitSettings();
+        renderDaily();
+      } else {
+        if (habitId) {
+          const target = state.weeklyHabits.find((item) => item.id === habitId);
+          if (target) {
+            target.title = title;
+            target.sub = sub;
+          }
+        } else {
+          state.weeklyHabits.push({
+            id: `weekly-${Date.now()}`,
+            title,
+            sub
+          });
+        }
+        saveCurrentWeeklySnapshot();
+        saveWeeklyHistory();
+        saveHabitSettings();
+        renderWeekly();
+      }
+      closeHabitDialog();
+    });
 
     function renderDaily() {
       const grid = document.getElementById("tilesGrid");
@@ -1492,7 +1542,7 @@
         cb.setAttribute("aria-label", `Mark ${habit.title} complete`);
         cb.addEventListener("change", () => {
           state.weekly[habit.id] = cb.checked;
-          localStorage.setItem("reset_weekly_v1", JSON.stringify(state.weekly));
+          localStorage.setItem("template_weekly_v1", JSON.stringify(state.weekly));
           saveCurrentWeeklySnapshot();
           saveWeeklyHistory();
           renderWeekly();
@@ -1523,83 +1573,6 @@
       });
     }
 
-    function createHabitAction(text, label, action, className) {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = className;
-      button.textContent = text;
-      button.setAttribute("aria-label", label);
-      button.addEventListener("click", action);
-      return button;
-    }
-
-    let editingHabit = null;
-    const habitDialog = document.getElementById("habitDialog");
-    const habitForm = document.getElementById("habitForm");
-    const habitTitleInput = document.getElementById("habitTitleInput");
-    const habitDetailInput = document.getElementById("habitDetailInput");
-
-    function openHabitDialog(type, habitId = null) {
-      const habits = type === "daily" ? state.dailyHabits : state.weeklyHabits;
-      const habit = habits.find((item) => item.id === habitId);
-      editingHabit = { type, habitId };
-      document.getElementById("habitDialogTitle").textContent =
-        `${habit ? "Edit" : "Add"} ${type} habit`;
-      habitTitleInput.value = habit?.title || "";
-      habitDetailInput.value = habit?.sub || "";
-      habitDialog.showModal();
-      habitTitleInput.focus();
-    }
-
-    habitForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const title = habitTitleInput.value.trim();
-      if (!title || !editingHabit) return;
-      const habits = editingHabit.type === "daily" ? state.dailyHabits : state.weeklyHabits;
-      const habit = habits.find((item) => item.id === editingHabit.habitId);
-      const colorClasses = ["t-peach", "t-sage", "t-butter", "t-sky", "t-lavender", "t-rose"];
-      if (habit) {
-        habit.title = title;
-        habit.sub = habitDetailInput.value.trim();
-      } else {
-        const newHabit = {
-          id: `habit-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-          title,
-          sub: habitDetailInput.value.trim()
-        };
-        if (editingHabit.type === "daily") {
-          newHabit.color = colorClasses[habits.length % colorClasses.length];
-        }
-        habits.push(newHabit);
-      }
-      saveHabitSettings();
-      if (editingHabit.type === "weekly") {
-        saveCurrentWeeklySnapshot();
-        saveWeeklyHistory();
-      }
-      habitDialog.close();
-      renderDaily();
-      renderWeekly();
-      editingHabit = null;
-    });
-
-    function removeHabit(type, habitId) {
-      if (!window.confirm("Remove this habit? Its saved progress will remain in history.")) return;
-      if (type === "daily") {
-        state.dailyHabits = state.dailyHabits.filter((habit) => habit.id !== habitId);
-        renderDaily();
-      } else {
-        state.weeklyHabits = state.weeklyHabits.filter((habit) => habit.id !== habitId);
-        saveCurrentWeeklySnapshot();
-        saveWeeklyHistory();
-        renderWeekly();
-      }
-      saveHabitSettings();
-    }
-
-    document.getElementById("cancelHabitBtn").addEventListener("click", () => habitDialog.close());
-    habitDialog.addEventListener("close", () => { editingHabit = null; });
-
     const dailyHeading = document.getElementById("dailyHeading");
     const weeklyHeading = document.getElementById("weeklyHeading");
     dailyHeading.textContent = state.dailyHeading;
@@ -1610,7 +1583,7 @@
       saveHabitSettings();
     });
     weeklyHeading.addEventListener("blur", () => {
-      state.weeklyHeading = weeklyHeading.textContent.trim() || "Weekly Habits";
+      state.weeklyHeading = weeklyHeading.textContent.trim() || "Weekly Checklist";
       weeklyHeading.textContent = state.weeklyHeading;
       saveHabitSettings();
     });
@@ -1635,8 +1608,8 @@
     });
 
     function saveSpending() {
-      localStorage.setItem("reset_spending_v1", JSON.stringify(state.spending));
-      localStorage.setItem("reset_active_week_v1", String(state.activeWeek));
+      localStorage.setItem("template_spending_v1", JSON.stringify(state.spending));
+      localStorage.setItem("template_active_week_v1", String(state.activeWeek));
     }
 
     function formatMoney(num) {
