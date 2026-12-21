@@ -140,6 +140,42 @@
       font-weight: 600;
     }
 
+    .date-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .date-nav button {
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border-radius: 10px;
+      height: 36px;
+      min-width: 36px;
+      padding: 0 10px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .date-nav button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .date-nav input {
+      height: 36px;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 0 8px;
+      color-scheme: dark;
+      font-family: inherit;
+    }
+
     .habits-card {
       grid-column: span 7;
     }
@@ -584,6 +620,12 @@
           <div>
             <h1 id="greeting">4-Week Solo Reset</h1>
             <p id="dateSubline">Small daily promises—movement, calm patience, and care for yourself.</p>
+            <div class="date-nav" aria-label="Choose dashboard date">
+              <button type="button" id="previousDayBtn" title="Previous day" aria-label="Previous day">←</button>
+              <input type="date" id="dashboardDate" aria-label="Dashboard date" />
+              <button type="button" id="nextDayBtn" title="Next day" aria-label="Next day">→</button>
+              <button type="button" id="todayBtn">Today</button>
+            </div>
           </div>
           <div class="pill" id="progressPill">0 of 6 daily habits done</div>
         </div>
@@ -704,11 +746,11 @@
     ];
 
     const state = {
-      daily: JSON.parse(localStorage.getItem("reset_daily_v1") || "{}"),
+      dailyByDate: JSON.parse(localStorage.getItem("reset_daily_by_date_v1") || "{}"),
+      waterByDate: JSON.parse(localStorage.getItem("reset_water_by_date_v1") || "{}"),
+      moodByDate: JSON.parse(localStorage.getItem("reset_mood_by_date_v1") || "{}"),
+      noteByDate: JSON.parse(localStorage.getItem("reset_note_by_date_v1") || "{}"),
       weekly: JSON.parse(localStorage.getItem("reset_weekly_v1") || "{}"),
-      water: Number(localStorage.getItem("reset_water_v1") || "0"),
-      mood: localStorage.getItem("reset_mood_v1") || "",
-      note: localStorage.getItem("reset_note_v1") || "",
       activeWeek: Number(localStorage.getItem("reset_active_week_v1") || "1"),
       spending: JSON.parse(
         localStorage.getItem("reset_spending_v1") ||
@@ -717,19 +759,100 @@
     };
 
     const now = new Date();
-    const hour = now.getHours();
-    const timeGreeting = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
-    document.getElementById("greeting").textContent = `${timeGreeting} · 4-Week Solo Reset`;
-    document.getElementById("dateSubline").textContent =
-      now.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" }) +
-      " — one small promise at a time.";
+    let selectedDate = getLocalDateKey(now);
+
+    function getLocalDateKey(date) {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
+    function parseLocalDate(key) {
+      const [year, month, day] = key.split("-").map(Number);
+      return new Date(year, month - 1, day);
+    }
+
+    function addDays(key, amount) {
+      const date = parseLocalDate(key);
+      date.setDate(date.getDate() + amount);
+      return getLocalDateKey(date);
+    }
+
+    // Preserve entries saved before date history was added.
+    const legacyDaily = JSON.parse(localStorage.getItem("reset_daily_v1") || "{}");
+    const legacyWater = Number(localStorage.getItem("reset_water_v1") || "0");
+    const legacyMood = localStorage.getItem("reset_mood_v1") || "";
+    const legacyNote = localStorage.getItem("reset_note_v1") || "";
+    if (Object.keys(legacyDaily).length && state.dailyByDate[selectedDate] === undefined) {
+      state.dailyByDate[selectedDate] = legacyDaily;
+    }
+    if (legacyWater > 0 && state.waterByDate[selectedDate] === undefined) {
+      state.waterByDate[selectedDate] = legacyWater;
+    }
+    if (legacyMood && state.moodByDate[selectedDate] === undefined) {
+      state.moodByDate[selectedDate] = legacyMood;
+    }
+    if (legacyNote && state.noteByDate[selectedDate] === undefined) {
+      state.noteByDate[selectedDate] = legacyNote;
+    }
+    saveDailyHistory();
+    saveWaterHistory();
+    saveMoodHistory();
+    saveNoteHistory();
+
+    function saveDailyHistory() {
+      localStorage.setItem("reset_daily_by_date_v1", JSON.stringify(state.dailyByDate));
+    }
+
+    function saveWaterHistory() {
+      localStorage.setItem("reset_water_by_date_v1", JSON.stringify(state.waterByDate));
+    }
+
+    function saveMoodHistory() {
+      localStorage.setItem("reset_mood_by_date_v1", JSON.stringify(state.moodByDate));
+    }
+
+    function saveNoteHistory() {
+      localStorage.setItem("reset_note_by_date_v1", JSON.stringify(state.noteByDate));
+    }
+
+    function getDaily() {
+      return state.dailyByDate[selectedDate] || {};
+    }
+
+    function renderDateHeader() {
+      const date = parseLocalDate(selectedDate);
+      const todayKey = getLocalDateKey(now);
+      const hour = now.getHours();
+      const timeGreeting = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+      const dateLabel = date.toLocaleDateString(undefined, {
+        weekday: "long",
+        month: "long",
+        day: "numeric",
+        year: "numeric"
+      });
+
+      document.getElementById("greeting").textContent =
+        selectedDate === todayKey
+          ? `${timeGreeting} · 4-Week Solo Reset`
+          : `4-Week Solo Reset · ${dateLabel}`;
+      document.getElementById("dateSubline").textContent =
+        dateLabel + " — one small promise at a time.";
+
+      const dateInput = document.getElementById("dashboardDate");
+      dateInput.value = selectedDate;
+      dateInput.max = todayKey;
+      document.getElementById("nextDayBtn").disabled = selectedDate >= todayKey;
+      document.getElementById("todayBtn").disabled = selectedDate === todayKey;
+    }
 
     function scrollToCard(id) {
       document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
     function updateProgressPill() {
-      const doneCount = Object.values(state.daily).filter(Boolean).length;
+      const doneCount = Object.values(getDaily()).filter(Boolean).length;
       document.getElementById("progressPill").textContent =
         `${doneCount} of ${dailyHabits.length} daily habits done`;
     }
@@ -737,8 +860,9 @@
     function renderDaily() {
       const grid = document.getElementById("tilesGrid");
       grid.innerHTML = "";
+      const daily = getDaily();
       dailyHabits.forEach((h, idx) => {
-        const isDone = !!state.daily[idx];
+        const isDone = !!daily[idx];
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = `habit-tile ${h.color}` + (isDone ? " done" : "");
@@ -753,8 +877,10 @@
           </div>
         `;
         btn.addEventListener("click", () => {
-          state.daily[idx] = !state.daily[idx];
-          localStorage.setItem("reset_daily_v1", JSON.stringify(state.daily));
+          const dailyForDate = getDaily();
+          dailyForDate[idx] = !dailyForDate[idx];
+          state.dailyByDate[selectedDate] = dailyForDate;
+          saveDailyHistory();
           renderDaily();
           updateProgressPill();
         });
@@ -764,9 +890,9 @@
     }
 
     function renderWater() {
-      const clamped = Math.max(0, Math.min(8, state.water));
-      state.water = clamped;
-      localStorage.setItem("reset_water_v1", String(clamped));
+      const clamped = Math.max(0, Math.min(8, Number(state.waterByDate[selectedDate] || 0)));
+      state.waterByDate[selectedDate] = clamped;
+      saveWaterHistory();
       document.getElementById("waterCountLabel").textContent = `${clamped} of 8 glasses`;
       document.getElementById("glassFill").style.height = `${(clamped / 8) * 100}%`;
     }
@@ -774,14 +900,15 @@
     function renderMoods() {
       const row = document.getElementById("moodRow");
       row.innerHTML = "";
+      const selectedMood = state.moodByDate[selectedDate] || "";
       moods.forEach((m) => {
         const b = document.createElement("button");
         b.type = "button";
-        b.className = "mood-btn" + (state.mood === m.label ? " selected" : "");
+        b.className = "mood-btn" + (selectedMood === m.label ? " selected" : "");
         b.innerHTML = `<span>${m.emoji}</span><span>${m.label}</span>`;
         b.addEventListener("click", () => {
-          state.mood = m.label;
-          localStorage.setItem("reset_mood_v1", m.label);
+          state.moodByDate[selectedDate] = m.label;
+          saveMoodHistory();
           renderMoods();
         });
         row.appendChild(b);
@@ -925,28 +1052,58 @@
     });
 
     document.getElementById("addGlassBtn").addEventListener("click", () => {
-      state.water += 1;
+      state.waterByDate[selectedDate] = Math.min(8, Number(state.waterByDate[selectedDate] || 0) + 1);
+      saveWaterHistory();
       renderWater();
     });
 
     document.getElementById("minusGlassBtn").addEventListener("click", () => {
-      state.water -= 1;
+      state.waterByDate[selectedDate] = Math.max(0, Number(state.waterByDate[selectedDate] || 0) - 1);
+      saveWaterHistory();
       renderWater();
     });
 
     document.getElementById("clearDailyBtn").addEventListener("click", () => {
-      state.daily = {};
-      localStorage.setItem("reset_daily_v1", "{}");
+      state.dailyByDate[selectedDate] = {};
+      saveDailyHistory();
       renderDaily();
     });
 
     const noteEl = document.getElementById("reflectionBox");
-    noteEl.value = state.note;
+    noteEl.value = state.noteByDate[selectedDate] || "";
     noteEl.addEventListener("input", () => {
-      state.note = noteEl.value;
-      localStorage.setItem("reset_note_v1", noteEl.value);
+      state.noteByDate[selectedDate] = noteEl.value;
+      saveNoteHistory();
     });
 
+    function switchDate(newDate) {
+      const todayKey = getLocalDateKey(now);
+      if (!newDate || newDate > todayKey) return;
+      selectedDate = newDate;
+      renderDateHeader();
+      renderDaily();
+      renderWater();
+      renderMoods();
+      noteEl.value = state.noteByDate[selectedDate] || "";
+    }
+
+    document.getElementById("previousDayBtn").addEventListener("click", () => {
+      switchDate(addDays(selectedDate, -1));
+    });
+
+    document.getElementById("nextDayBtn").addEventListener("click", () => {
+      switchDate(addDays(selectedDate, 1));
+    });
+
+    document.getElementById("todayBtn").addEventListener("click", () => {
+      switchDate(getLocalDateKey(now));
+    });
+
+    document.getElementById("dashboardDate").addEventListener("change", (e) => {
+      switchDate(e.target.value);
+    });
+
+    renderDateHeader();
     renderDaily();
     renderWater();
     renderMoods();
