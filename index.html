@@ -3,23 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Life & Habit Tracker Dashboard</title>
+  <title>4-Week Solo Reset Dashboard</title>
   <style>
     :root {
-      --bg: #f3ece2;
-      --surface: #fdfaf5;
-      --ink: #382c24;
-      --muted: #7d6b5d;
-      --line: #e6dacb;
-      --peach: #f7dfd0;
-      --rose: #f5dde0;
-      --sage: #e1eadf;
-      --sky: #e4edf2;
-      --lavender: #ebe4f2;
-      --butter: #f7eccb;
-      --mint: #e1ede6;
-      --accent: #b4654a;
-      --accent-dark: #965038;
+      --bg: #f6f1ec;
+      --surface: #fffdf9;
+      --ink: #2f2824;
+      --muted: #766960;
+      --line: #eadfd5;
+      --peach: #f9e4d8;
+      --rose: #f8e1e8;
+      --sage: #e3efe6;
+      --sky: #e3eff9;
+      --lavender: #ebe5f8;
+      --butter: #f9f0cf;
+      --mint: #dff1ec;
+      --accent: #5b7c99;
     }
 
     * { box-sizing: border-box; }
@@ -27,10 +26,7 @@
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background:
-        radial-gradient(circle at top left, rgba(247, 223, 208, 0.55), transparent 45%),
-        radial-gradient(circle at bottom right, rgba(247, 236, 203, 0.5), transparent 45%),
-        var(--bg);
+      background: var(--bg);
       color: var(--ink);
       padding: 20px;
     }
@@ -48,14 +44,14 @@
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 24px;
-      padding: 14px 10px;
+      padding: 16px 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: 14px;
       position: sticky;
       top: 20px;
-      box-shadow: 0 10px 26px rgba(92, 70, 56, 0.06);
+      box-shadow: 0 8px 24px rgba(47, 40, 36, 0.04);
     }
 
     .rail-dot {
@@ -63,24 +59,16 @@
       height: 44px;
       border-radius: 14px;
       border: 1px solid var(--line);
-      background: #f8f2ea;
+      background: var(--bg);
       display: grid;
       place-items: center;
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       cursor: pointer;
-      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .rail-dot:hover {
-      transform: translateY(-1px);
-      background: var(--peach);
-      border-color: #e5c6b3;
     }
 
     .rail-dot.active {
-      background: var(--butter);
-      border-color: #e0c57c;
-      box-shadow: 0 3px 10px rgba(92, 70, 56, 0.08);
+      background: var(--rose);
+      border-color: #e6c2ce;
     }
 
     .main-grid {
@@ -94,8 +82,7 @@
       border: 1px solid var(--line);
       border-radius: 24px;
       padding: 20px;
-      box-shadow: 0 10px 26px rgba(92, 70, 56, 0.05);
-      scroll-margin-top: 20px;
+      box-shadow: 0 8px 24px rgba(47, 40, 36, 0.04);
     }
 
     .banner {
@@ -105,8 +92,8 @@
       position: relative;
       z-index: 2;
       min-height: 175px;
-      background: linear-gradient(120deg, #54374b 0%, #9b5957 52%, #e3a877 100%);
-      color: #fffaf4;
+      background: linear-gradient(120deg, #222b52 0%, #4b5d8f 48%, #e5a99c 100%);
+      color: #ffffff;
       display: flex;
       align-items: flex-end;
     }
@@ -116,8 +103,8 @@
       inset: 0;
       border-radius: inherit;
       background:
-        radial-gradient(circle at 82% 28%, rgba(255, 243, 206, 0.92) 0 24px, transparent 26px),
-        linear-gradient(to top, rgba(58, 38, 34, 0.72) 0 46px, transparent 47px);
+        radial-gradient(circle at 82% 28%, rgba(255, 245, 214, 0.9) 0 24px, transparent 26px),
+        linear-gradient(to top, rgba(34, 46, 54, 0.78) 0 46px, transparent 47px);
       pointer-events: none;
     }
 
@@ -142,13 +129,13 @@
     .banner p {
       margin: 0;
       font-size: 0.95rem;
-      opacity: 0.94;
+      opacity: 0.92;
     }
 
     .pill {
-      background: rgba(255, 250, 244, 0.2);
+      background: rgba(255, 255, 255, 0.18);
       backdrop-filter: blur(6px);
-      border: 1px solid rgba(255, 250, 244, 0.34);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       padding: 8px 14px;
       border-radius: 999px;
       font-size: 0.88rem;
@@ -164,19 +151,15 @@
     }
 
     .date-nav button {
-      border: 1px solid rgba(255, 250, 244, 0.35);
-      background: rgba(255, 250, 244, 0.16);
-      color: #fffaf4;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
       border-radius: 10px;
       height: 36px;
       min-width: 36px;
       padding: 0 10px;
       cursor: pointer;
       font-weight: 700;
-    }
-
-    .date-nav button:hover:not(:disabled) {
-      background: rgba(255, 250, 244, 0.26);
     }
 
     .date-nav button:disabled {
@@ -186,17 +169,24 @@
 
     .date-nav input {
       height: 36px;
-      border: 1px solid rgba(255, 250, 244, 0.35);
-      background: rgba(255, 250, 244, 0.16);
-      color: #fffaf4;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
       border-radius: 10px;
       padding: 0 8px;
       color-scheme: dark;
       font-family: inherit;
     }
 
-    .calendar-wrap { position: relative; }
-    .calendar-toggle { display: flex; align-items: center; gap: 6px; }
+    .calendar-wrap {
+      position: relative;
+    }
+
+    .calendar-toggle {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
 
     .calendar-popover {
       position: absolute;
@@ -209,7 +199,7 @@
       background: var(--surface);
       color: var(--ink);
       border: 1px solid var(--line);
-      box-shadow: 0 14px 32px rgba(56, 44, 36, 0.18);
+      box-shadow: 0 12px 30px rgba(24, 30, 48, 0.24);
     }
 
     .calendar-popover[hidden] { display: none; }
@@ -222,14 +212,17 @@
       margin-bottom: 10px;
     }
 
-    .calendar-month { font-weight: 700; font-size: 0.92rem; }
+    .calendar-month {
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
 
     .calendar-month-nav {
       width: 30px;
       height: 30px !important;
       min-width: 30px !important;
       padding: 0 !important;
-      background: #f8f2ea !important;
+      background: var(--bg) !important;
       border-color: var(--line) !important;
       color: var(--ink) !important;
     }
@@ -267,14 +260,14 @@
     }
 
     .calendar-day:hover:not(:disabled) {
-      background: var(--peach) !important;
-      border-color: #e5c6b3 !important;
+      background: var(--sky) !important;
+      border-color: #c8e0f2 !important;
     }
 
     .calendar-day.selected {
       background: var(--accent) !important;
       border-color: var(--accent) !important;
-      color: #fffaf4 !important;
+      color: #ffffff !important;
     }
 
     .calendar-day.today:not(.selected) {
@@ -282,8 +275,13 @@
       color: var(--accent) !important;
     }
 
-    .calendar-day:disabled { opacity: 0.35; }
-    .habits-card { grid-column: span 7; }
+    .calendar-day:disabled {
+      opacity: 0.35;
+    }
+
+    .habits-card {
+      grid-column: span 7;
+    }
 
     .card-head {
       display: flex;
@@ -294,11 +292,14 @@
       flex-wrap: wrap;
     }
 
-    .card-head h2 { margin: 0; font-size: 1.15rem; }
+    .card-head h2 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
 
     .reset-btn {
       border: 1px solid var(--line);
-      background: #f8f2ea;
+      background: var(--bg);
       color: var(--muted);
       border-radius: 999px;
       padding: 6px 12px;
@@ -306,15 +307,27 @@
       cursor: pointer;
     }
 
-    .reset-btn:hover:not(:disabled) { background: var(--peach); color: var(--ink); }
-    .reset-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-
     .tiles-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
     }
 
+    .habit-tile {
+      border: 1px solid rgba(47, 40, 36, 0.08);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+      text-align: left;
+      color: var(--ink);
+    }
+
+    .habit-tile:hover { transform: translateY(-2px); }
     .habit-tile.t-peach { background: var(--peach); }
     .habit-tile.t-rose { background: var(--rose); }
     .habit-tile.t-sage { background: var(--sage); }
@@ -340,19 +353,29 @@
       place-items: center;
       font-size: 0.78rem;
       font-weight: 700;
-      background: rgba(255, 250, 244, 0.65);
+      background: rgba(255, 255, 255, 0.55);
     }
 
-    .habit-tile.done .check-badge { background: var(--ink); color: #fffaf4; }
-    .habit-tile.done .tile-title { text-decoration: line-through; opacity: 0.65; }
-    .habit-tile-wrap { position: relative; }
+    .habit-tile.done .check-badge {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .habit-tile.done .tile-title {
+      text-decoration: line-through;
+      opacity: 0.65;
+    }
+
+    .habit-tile-wrap {
+      position: relative;
+    }
 
     .habit-tile-wrap .habit-tile {
       width: 100%;
       height: 100%;
       min-height: 135px;
       padding: 40px 14px 14px;
-      border: 1px solid rgba(56, 44, 36, 0.09);
+      border: 1px solid rgba(47, 40, 36, 0.08);
       border-radius: 18px;
       display: flex;
       flex-direction: column;
@@ -361,7 +384,6 @@
       cursor: pointer;
       text-align: left;
       font-family: inherit;
-      color: var(--ink);
       transition: transform 0.12s ease;
     }
 
@@ -378,7 +400,7 @@
     .habit-edit-btn,
     .habit-delete-btn {
       border: 1px solid var(--line);
-      background: rgba(253, 250, 245, 0.94);
+      background: rgba(255, 253, 249, 0.92);
       color: var(--muted);
       border-radius: 8px;
       padding: 4px 7px;
@@ -387,11 +409,29 @@
     }
 
     .habit-delete-btn:hover { background: var(--rose); color: var(--ink); }
-    .editable-heading { border-radius: 5px; cursor: text; }
-    .editable-heading:focus { outline: 2px solid var(--accent); outline-offset: 3px; }
-    .weekly-item-content { flex: 1; min-width: 0; }
+
+    .editable-heading {
+      border-radius: 5px;
+      cursor: text;
+    }
+
+    .editable-heading:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .weekly-item-content {
+      flex: 1;
+      min-width: 0;
+    }
+
     .weekly-item-title { font-weight: 600; }
-    .weekly-item-sub { color: var(--muted); font-size: 0.82rem; margin-top: 3px; }
+
+    .weekly-item-sub {
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 3px;
+    }
 
     .habit-dialog {
       width: min(440px, calc(100% - 32px));
@@ -400,12 +440,17 @@
       padding: 22px;
       background: var(--surface);
       color: var(--ink);
-      box-shadow: 0 20px 60px rgba(56, 44, 36, 0.25);
+      box-shadow: 0 20px 60px rgba(24, 30, 48, 0.3);
     }
 
-    .habit-dialog::backdrop { background: rgba(56, 44, 36, 0.38); }
+    .habit-dialog::backdrop { background: rgba(24, 30, 48, 0.42); }
+
     .habit-dialog h2 { margin: 0 0 16px; font-size: 1.2rem; }
-    .habit-form { display: grid; gap: 12px; }
+
+    .habit-form {
+      display: grid;
+      gap: 12px;
+    }
 
     .habit-form label {
       display: grid;
@@ -434,8 +479,16 @@
       margin-top: 4px;
     }
 
-    .tile-title { font-weight: 700; font-size: 0.98rem; line-height: 1.3; }
-    .tile-sub { font-size: 0.82rem; color: var(--muted); }
+    .tile-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      line-height: 1.3;
+    }
+
+    .tile-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
 
     .right-stack {
       grid-column: span 5;
@@ -445,8 +498,8 @@
     }
 
     .water-card {
-      background: linear-gradient(180deg, #f5f9fb 0%, #e6eff3 100%);
-      border-color: #d3e1e8;
+      background: linear-gradient(180deg, #eef6fc 0%, #dceefa 100%);
+      border-color: #c8e0f2;
     }
 
     .water-visual {
@@ -459,10 +512,10 @@
     .glass-box {
       width: 68px;
       height: 84px;
-      border: 2px solid #7698a8;
+      border: 2px solid #6b9ac4;
       border-top: none;
       border-radius: 0 0 14px 14px;
-      background: rgba(255, 250, 244, 0.65);
+      background: rgba(255, 255, 255, 0.55);
       position: relative;
       overflow: hidden;
       flex-shrink: 0;
@@ -474,11 +527,16 @@
       right: 0;
       bottom: 0;
       height: 0%;
-      background: linear-gradient(180deg, #9ac3d6 0%, #6b9ab0 100%);
+      background: linear-gradient(180deg, #7cc0f0 0%, #4b96d1 100%);
       transition: height 0.25s ease;
     }
 
-    .water-actions,
+    .water-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .water-amount-form {
       display: flex;
       gap: 8px;
@@ -495,7 +553,7 @@
     .water-amount-input {
       width: 100px;
       padding: 9px 10px;
-      border: 1px solid #d3e1e8;
+      border: 1px solid #c8e0f2;
       border-radius: 10px;
       background: #ffffff;
       color: var(--ink);
@@ -504,7 +562,7 @@
 
     .btn-primary {
       background: var(--accent);
-      color: #fffaf4;
+      color: #ffffff;
       border: none;
       border-radius: 12px;
       padding: 10px 14px;
@@ -512,12 +570,10 @@
       cursor: pointer;
     }
 
-    .btn-primary:hover { background: var(--accent-dark); }
-
     .btn-soft {
-      background: rgba(255, 250, 244, 0.88);
+      background: rgba(255, 255, 255, 0.82);
       color: var(--ink);
-      border: 1px solid rgba(56, 44, 36, 0.14);
+      border: 1px solid rgba(47, 40, 36, 0.12);
       border-radius: 12px;
       padding: 10px 12px;
       font-weight: 600;
@@ -533,7 +589,7 @@
 
     .mood-btn {
       border: 1px solid var(--line);
-      background: #f8f2ea;
+      background: var(--bg);
       border-radius: 14px;
       padding: 10px 4px;
       cursor: pointer;
@@ -546,16 +602,22 @@
     }
 
     .mood-btn span:first-child { font-size: 1.3rem; }
-
     .mood-btn.selected {
       background: var(--butter);
-      border-color: #dec174;
+      border-color: #d9be6c;
       color: var(--ink);
       font-weight: 700;
     }
 
-    .weekly-card { grid-column: span 6; }
-    .weekly-reset-note { margin: 4px 0 0; color: var(--muted); font-size: 0.78rem; }
+    .weekly-card {
+      grid-column: span 6;
+    }
+
+    .weekly-reset-note {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
 
     .weekly-history-nav {
       display: flex;
@@ -587,7 +649,7 @@
       gap: 10px;
       padding: 10px 96px 10px 12px;
       border-radius: 14px;
-      background: #f8f2ea;
+      background: var(--bg);
       border: 1px solid var(--line);
       margin-bottom: 8px;
       cursor: pointer;
@@ -597,29 +659,40 @@
     .weekly-item input {
       width: 17px;
       height: 17px;
-      accent-color: var(--accent);
+      accent-color: #7c68a6;
       cursor: pointer;
     }
 
-    .weekly-item.done span,
+    .weekly-item.done span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
     .weekly-item.done .weekly-item-content {
       text-decoration: line-through;
       color: var(--muted);
     }
 
-    .weekly-item .habit-actions { top: 50%; transform: translateY(-50%); }
+    .weekly-item .habit-actions {
+      top: 50%;
+      transform: translateY(-50%);
+    }
 
     .spending-card {
       grid-column: span 6;
-      background: linear-gradient(180deg, #f8faf6 0%, #edf3ea 100%);
-      border-color: #d6e2d2;
+      background: linear-gradient(180deg, #f8fcf9 0%, #eef7f1 100%);
+      border-color: #d3e7da;
     }
 
-    .week-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .week-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
 
     .week-tab {
-      border: 1px solid #d0decb;
-      background: rgba(255, 250, 244, 0.8);
+      border: 1px solid #cfe2d6;
+      background: rgba(255, 255, 255, 0.75);
       color: var(--muted);
       border-radius: 999px;
       padding: 5px 11px;
@@ -629,9 +702,9 @@
     }
 
     .week-tab.active {
-      background: #5b7862;
-      border-color: #5b7862;
-      color: #fffaf4;
+      background: #3d6b56;
+      border-color: #3d6b56;
+      color: #ffffff;
     }
 
     .spend-summary {
@@ -642,35 +715,48 @@
     }
 
     .spend-stat {
-      background: rgba(255, 250, 244, 0.9);
-      border: 1px solid #dce6d8;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid #d9e9df;
       border-radius: 16px;
       padding: 12px 14px;
     }
 
-    .spend-stat-label { font-size: 0.75rem; color: var(--muted); margin-bottom: 4px; }
-    .spend-stat-val { font-size: 1.2rem; font-weight: 700; }
+    .spend-stat-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .spend-stat-val {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
 
     .budget-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: rgba(255, 250, 244, 0.76);
-      border: 1px solid #dce6d8;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid #dcebe2;
       border-radius: 14px;
       padding: 8px 12px;
       margin-bottom: 12px;
       font-size: 0.84rem;
     }
 
-    .budget-input-wrap { display: flex; align-items: center; gap: 4px; font-weight: 600; }
+    .budget-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 600;
+    }
 
     .budget-input-wrap input {
       width: 84px;
       padding: 5px 8px;
       border-radius: 10px;
-      border: 1px solid #cddbc8;
+      border: 1px solid #c9ddd0;
       background: #ffffff;
       color: var(--ink);
       font-family: inherit;
@@ -688,7 +774,7 @@
     .spend-form input {
       padding: 9px 11px;
       border-radius: 12px;
-      border: 1px solid #cddbc8;
+      border: 1px solid #c9ddd0;
       background: #ffffff;
       color: var(--ink);
       font-family: inherit;
@@ -697,8 +783,8 @@
     }
 
     .btn-mint {
-      background: #5b7862;
-      color: #fffaf4;
+      background: #3d6b56;
+      color: #ffffff;
       border: none;
       border-radius: 12px;
       padding: 9px 14px;
@@ -721,15 +807,22 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      background: rgba(255, 250, 244, 0.9);
-      border: 1px solid #e2ece0;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid #e1ede5;
       border-radius: 12px;
       padding: 8px 12px;
       font-size: 0.88rem;
     }
 
-    .expense-meta { display: flex; align-items: center; gap: 10px; }
-    .expense-amt { font-weight: 700; }
+    .expense-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .expense-amt {
+      font-weight: 700;
+    }
 
     .del-btn {
       border: none;
@@ -741,7 +834,10 @@
       border-radius: 8px;
     }
 
-    .del-btn:hover { background: var(--rose); color: var(--ink); }
+    .del-btn:hover {
+      background: var(--rose);
+      color: var(--ink);
+    }
 
     .empty-state {
       text-align: center;
@@ -752,36 +848,28 @@
 
     .note-card {
       grid-column: span 12;
-      background: linear-gradient(180deg, #fcf3f0 0%, #f7e6e2 100%);
-      border-color: #ead3cd;
-    }
-
-    .note-card.gratitude-card {
-      background: linear-gradient(180deg, #fcf7ea 0%, #f6ebd1 100%);
-      border-color: #e9d9b4;
+      background: var(--rose);
+      border-color: #edd0d9;
     }
 
     textarea {
       width: 100%;
       min-height: 110px;
-      border: 1px solid #e3cbc4;
+      border: 1px solid #e2c2cd;
       border-radius: 16px;
       padding: 12px;
       font-family: inherit;
       font-size: 0.92rem;
-      background: rgba(255, 250, 244, 0.9);
+      background: rgba(255, 255, 255, 0.85);
       color: var(--ink);
       resize: vertical;
     }
-
-    .note-card.gratitude-card textarea { border-color: #e2cfa4; }
 
     @media (max-width: 860px) {
       .app-shell { grid-template-columns: 1fr; }
       .rail {
         position: static;
         flex-direction: row;
-        flex-wrap: wrap;
         justify-content: center;
         padding: 10px;
       }
@@ -815,7 +903,7 @@
         <div class="banner-content">
           <div>
             <h1 id="greeting">Life & Habit Tracker</h1>
-            <p id="dateSubline">Everyday routines, gentle check-ins, and simple tracking.</p>
+            <p id="dateSubline">Small daily promises—movement, calm patience, and care for yourself.</p>
             <div class="date-nav" aria-label="Choose dashboard date">
               <button type="button" id="previousDayBtn" title="Previous day" aria-label="Previous day">←</button>
               <input type="date" id="dashboardDate" aria-label="Dashboard date" />
@@ -845,7 +933,7 @@
 
       <section class="card habits-card" id="habitsCard">
         <div class="card-head">
-          <h2 class="editable-heading" id="dailyHeading" contenteditable="true" role="textbox" aria-label="Edit daily habits section title">Daily Habits</h2>
+          <h2 class="editable-heading" id="dailyHeading" contenteditable="true" role="textbox" aria-label="Edit daily habits section title">Daily Habits (60m Split Reset)</h2>
           <div class="water-actions">
             <button class="reset-btn" id="renameDailyHeadingBtn" type="button">Rename</button>
             <button class="reset-btn" id="addDailyHabitBtn" type="button">+ Add habit</button>
@@ -859,14 +947,14 @@
         <section class="card water-card" id="waterCard">
           <div class="card-head">
             <h2>Drink Water</h2>
-            <span class="pill" id="waterCountLabel" style="background:#fffaf4;color:#382c24;border-color:#d3e1e8;">0 / 2,200 ml</span>
+            <span class="pill" id="waterCountLabel" style="background:#fff;color:#2f2824;border-color:#c8e0f2;">0 / 2,200 ml</span>
           </div>
           <div class="water-visual">
             <div class="glass-box">
               <div class="glass-fill" id="glassFill"></div>
             </div>
             <div>
-              <div style="font-weight:700;margin-bottom:4px;">Daily hydration</div>
+              <div style="font-weight:700;margin-bottom:4px;">Steady hydration</div>
               <div id="waterRemainingLabel" style="font-size:0.84rem;color:var(--muted);">2,200 ml to your 2.2 L goal</div>
             </div>
           </div>
@@ -889,7 +977,7 @@
       <section class="card weekly-card" id="weeklyCard">
         <div class="card-head">
           <div>
-            <h2 class="editable-heading" id="weeklyHeading" contenteditable="true" role="textbox" aria-label="Edit weekly habits section title">Weekly Checklist</h2>
+            <h2 class="editable-heading" id="weeklyHeading" contenteditable="true" role="textbox" aria-label="Edit weekly habits section title">Weekly Reset & Self-Care</h2>
             <p class="weekly-reset-note">Week runs Sunday–Saturday; checklist resets each Sunday.</p>
           </div>
           <div class="water-actions">
@@ -914,4 +1002,924 @@
         </div>
 
         <div class="spend-summary">
-          <div class="spend-
+          <div class="spend-stat">
+            <div class="spend-stat-label" id="weekSpentLabel">Week 1 Spent</div>
+            <div class="spend-stat-val" id="weekSpentVal">$0.00</div>
+          </div>
+          <div class="spend-stat">
+            <div class="spend-stat-label" id="weekRemainingLabel">Remaining</div>
+            <div class="spend-stat-val" id="weekRemainingVal">—</div>
+          </div>
+        </div>
+
+        <div class="budget-row">
+          <span>Weekly cap (optional)</span>
+          <div class="budget-input-wrap">
+            <span>$</span>
+            <input type="number" id="weeklyBudgetInput" min="0" step="1" placeholder="0.00" />
+          </div>
+        </div>
+
+        <form class="spend-form" id="expenseForm">
+          <input type="text" id="expenseDesc" placeholder="Item or note (e.g. coffee, groceries)" required />
+          <input type="number" id="expenseAmount" placeholder="0.00" min="0.01" step="0.01" required />
+          <button type="submit" class="btn-mint">+ Add</button>
+        </form>
+
+        <div class="expense-list" id="expenseList"></div>
+      </section>
+
+      <section class="card note-card" id="promiseCard">
+        <div class="card-head">
+          <h2>Promise For The Day</h2>
+        </div>
+        <textarea id="reflectionBox" aria-label="Promise For The Day" placeholder="What promise will you make to yourself today?"></textarea>
+      </section>
+
+      <section class="card note-card gratitude-card" id="gratitudeCard">
+        <div class="card-head">
+          <h2>One Thing I'm Grateful/Happy/Lucky For</h2>
+        </div>
+        <textarea id="gratitudeBox" aria-label="One Thing I'm Grateful/Happy/Lucky For" placeholder="A person, moment, or small thing you feel grateful, happy, or lucky to have..."></textarea>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="habit-dialog" id="habitDialog" aria-labelledby="habitDialogTitle">
+    <form class="habit-form" id="habitForm">
+      <h2 id="habitDialogTitle">Add habit</h2>
+      <label for="habitTitleInput">Habit name</label>
+      <input id="habitTitleInput" type="text" maxlength="100" required />
+      <label for="habitDetailInput">Details (optional)</label>
+      <textarea id="habitDetailInput" maxlength="180"></textarea>
+      <div class="habit-form-actions">
+        <button class="btn-soft" id="cancelHabitBtn" type="button">Cancel</button>
+        <button class="btn-primary" type="submit">Save habit</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    const defaultDailyHabits = [
+      { id: "daily-1", title: "Morning Face & Mobility", sub: "15m · Cleanse, SPF + 10m desk stretch", color: "t-peach" },
+      { id: "daily-2", title: "Meeting Micro-Resets", sub: "2 × 5m · Calf raises, hip stretch, breaths", color: "t-sage" },
+      { id: "daily-3", title: "Steady Fuel & Snack", sub: "Protein + fiber so energy stays even", color: "t-butter" },
+      { id: "daily-4", title: "Midday Walk / Indoor Reset", sub: "25m · 10m screen-free + 15m call/walk", color: "t-sky" },
+      { id: "daily-5", title: "5 PM 'Commute Home'", sub: "20m · 15m Pilates/yoga + 5m quiet buffer", color: "t-lavender" },
+      { id: "daily-6", title: "Evening Face & Wind-Down", sub: "10–15m · Cleanse, moisturizer, hair/nails", color: "t-rose" }
+    ];
+
+    const defaultWeeklyHabits = [
+      { id: "weekly-1", title: "Body & KP Care (3–4x/wk): Salicylic wash + glycolic/PHA lotion on damp skin", sub: "" },
+      { id: "weekly-2", title: "Longer Outdoor or Trail Walk (1–2x/wk) in daylight", sub: "" },
+      { id: "weekly-3", title: "Low-Pressure Social Touchpoint (2x/wk): walk-and-talk or coffee/call", sub: "" },
+      { id: "weekly-4", title: "Protected Solo Rest Block (1x/wk): guilt-free quiet recharge", sub: "" },
+      { id: "weekly-5", title: "Sunday Feminine Reset (30m): hair mask/oil, nails & cuticles", sub: "" },
+      { id: "weekly-6", title: "Weekly Reset & Prep (30m): high-protein lunches & skincare check", sub: "" }
+    ];
+
+    const moods = [
+      { emoji: "🌧️", label: "Rough" },
+      { emoji: "☁️", label: "Low" },
+      { emoji: "🌤️", label: "Okay" },
+      { emoji: "☀️", label: "Good" },
+      { emoji: "✨", label: "Great" }
+    ];
+
+    const renamedStorageKeys = {
+      template_daily_habits_v1: "reset_daily_habits_v1",
+      template_weekly_habits_v1: "reset_weekly_habits_v1",
+      template_daily_heading_v1: "reset_daily_heading_v1",
+      template_weekly_heading_v1: "reset_weekly_heading_v1",
+      template_daily_by_date_v1: "reset_daily_by_date_v1",
+      template_water_ml_by_date_v1: "reset_water_ml_by_date_v1",
+      template_mood_by_date_v1: "reset_mood_by_date_v1",
+      template_note_by_date_v1: "reset_note_by_date_v1",
+      template_gratitude_by_date_v1: "reset_gratitude_by_date_v1",
+      template_weekly_v1: "reset_weekly_v1",
+      template_weekly_start_v1: "reset_weekly_start_v1",
+      template_weekly_history_v1: "reset_weekly_history_v1",
+      template_active_week_v1: "reset_active_week_v1",
+      template_spending_v1: "reset_spending_v1"
+    };
+
+    Object.entries(renamedStorageKeys).forEach(([newKey, existingKey]) => {
+      if (localStorage.getItem(existingKey) === null && localStorage.getItem(newKey) !== null) {
+        localStorage.setItem(existingKey, localStorage.getItem(newKey));
+      }
+    });
+
+    const state = {
+      dailyHabits: JSON.parse(localStorage.getItem("reset_daily_habits_v1") || "null") || defaultDailyHabits,
+      weeklyHabits: JSON.parse(localStorage.getItem("reset_weekly_habits_v1") || "null") || defaultWeeklyHabits,
+      dailyHeading: localStorage.getItem("reset_daily_heading_v1") || "Daily Habits (60m Split Reset)",
+      weeklyHeading: localStorage.getItem("reset_weekly_heading_v1") || "Weekly Reset & Self-Care",
+      dailyByDate: JSON.parse(localStorage.getItem("reset_daily_by_date_v1") || "{}"),
+      waterByDate: JSON.parse(localStorage.getItem("reset_water_ml_by_date_v1") || "{}"),
+      moodByDate: JSON.parse(localStorage.getItem("reset_mood_by_date_v1") || "{}"),
+      noteByDate: JSON.parse(localStorage.getItem("reset_note_by_date_v1") || "{}"),
+      gratitudeByDate: JSON.parse(localStorage.getItem("reset_gratitude_by_date_v1") || "{}"),
+      weekly: JSON.parse(localStorage.getItem("reset_weekly_v1") || "{}"),
+      weeklyHistoryByStart: JSON.parse(localStorage.getItem("reset_weekly_history_v1") || "{}"),
+      activeWeek: Number(localStorage.getItem("reset_active_week_v1") || "1"),
+      spending: JSON.parse(
+        localStorage.getItem("reset_spending_v1") ||
+        '{"1":{"budget":0,"items":[]},"2":{"budget":0,"items":[]},"3":{"budget":0,"items":[]},"4":{"budget":0,"items":[]}}'
+      )
+    };
+
+    function saveHabitSettings() {
+      localStorage.setItem("reset_daily_habits_v1", JSON.stringify(state.dailyHabits));
+      localStorage.setItem("reset_weekly_habits_v1", JSON.stringify(state.weeklyHabits));
+      localStorage.setItem("reset_daily_heading_v1", state.dailyHeading);
+      localStorage.setItem("reset_weekly_heading_v1", state.weeklyHeading);
+    }
+
+    function migrateHabitProgress() {
+      state.dailyByDate = Object.fromEntries(
+        Object.entries(state.dailyByDate).map(([date, progress]) => {
+          const migrated = { ...progress };
+          defaultDailyHabits.forEach((habit, index) => {
+            if (migrated[String(index)] !== undefined) {
+              if (migrated[habit.id] === undefined) migrated[habit.id] = migrated[String(index)];
+              delete migrated[String(index)];
+            }
+          });
+          return [date, migrated];
+        })
+      );
+
+      defaultWeeklyHabits.forEach((habit, index) => {
+        if (state.weekly[String(index)] !== undefined) {
+          if (state.weekly[habit.id] === undefined) state.weekly[habit.id] = state.weekly[String(index)];
+          delete state.weekly[String(index)];
+        }
+      });
+      saveDailyHistory();
+      localStorage.setItem("reset_weekly_v1", JSON.stringify(state.weekly));
+      saveHabitSettings();
+    }
+
+    const now = new Date();
+    let selectedDate = getLocalDateKey(now);
+    let calendarMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+
+    function getLocalDateKey(date) {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
+    function parseLocalDate(key) {
+      const [year, month, day] = key.split("-").map(Number);
+      return new Date(year, month - 1, day);
+    }
+
+    function addDays(key, amount) {
+      const date = parseLocalDate(key);
+      date.setDate(date.getDate() + amount);
+      return getLocalDateKey(date);
+    }
+
+    function getWeekStartKey(date) {
+      const weekStart = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+      weekStart.setDate(weekStart.getDate() - weekStart.getDay());
+      return getLocalDateKey(weekStart);
+    }
+
+    let viewedWeeklyStart = getWeekStartKey(new Date());
+
+    // Preserve entries saved before date history was added.
+    const legacyDaily = JSON.parse(localStorage.getItem("reset_daily_v1") || "{}");
+    const legacyWater = Number(localStorage.getItem("reset_water_v1") || "0");
+    if (localStorage.getItem("reset_water_ml_by_date_v1") === null) {
+      const legacyWaterByDate = JSON.parse(localStorage.getItem("reset_water_by_date_v1") || "{}");
+      state.waterByDate = Object.fromEntries(
+        Object.entries(legacyWaterByDate).map(([date, glasses]) => [date, Math.max(0, Number(glasses) || 0) * 250])
+      );
+    }
+    const legacyMood = localStorage.getItem("reset_mood_v1") || "";
+    const legacyNote = localStorage.getItem("reset_note_v1") || "";
+    if (Object.keys(legacyDaily).length && state.dailyByDate[selectedDate] === undefined) {
+      state.dailyByDate[selectedDate] = legacyDaily;
+    }
+    if (legacyWater > 0 && state.waterByDate[selectedDate] === undefined) {
+      state.waterByDate[selectedDate] = legacyWater * 250;
+    }
+    if (legacyMood && state.moodByDate[selectedDate] === undefined) {
+      state.moodByDate[selectedDate] = legacyMood;
+    }
+    if (legacyNote && state.noteByDate[selectedDate] === undefined) {
+      state.noteByDate[selectedDate] = legacyNote;
+    }
+    saveDailyHistory();
+    saveWaterHistory();
+    saveMoodHistory();
+    saveNoteHistory();
+    migrateHabitProgress();
+    ensureCurrentWeeklyChecklist();
+
+    function ensureCurrentWeeklyChecklist() {
+      const currentWeekStart = getWeekStartKey(new Date());
+      const savedWeekStart = localStorage.getItem("reset_weekly_start_v1");
+      if (savedWeekStart && savedWeekStart !== currentWeekStart) {
+        if (!state.weeklyHistoryByStart[savedWeekStart]) {
+          state.weeklyHistoryByStart[savedWeekStart] = createWeeklySnapshot(state.weekly, state.weeklyHabits);
+        }
+        state.weekly = {};
+        localStorage.setItem("reset_weekly_v1", "{}");
+      }
+      state.weeklyWeekStart = currentWeekStart;
+      localStorage.setItem("reset_weekly_start_v1", currentWeekStart);
+      saveCurrentWeeklySnapshot();
+      saveWeeklyHistory();
+      return savedWeekStart !== null && savedWeekStart !== currentWeekStart;
+    }
+
+    function createWeeklySnapshot(checked, habits) {
+      return {
+        habits: habits.map((habit) => ({ ...habit })),
+        checked: { ...checked }
+      };
+    }
+
+    function saveWeeklyHistory() {
+      localStorage.setItem("reset_weekly_history_v1", JSON.stringify(state.weeklyHistoryByStart));
+    }
+
+    function saveCurrentWeeklySnapshot() {
+      if (!state.weeklyWeekStart) return;
+      state.weeklyHistoryByStart[state.weeklyWeekStart] =
+        createWeeklySnapshot(state.weekly, state.weeklyHabits);
+    }
+
+    function scheduleWeeklyReset() {
+      const current = new Date();
+      const daysUntilSunday = (7 - current.getDay()) % 7 || 7;
+      const nextSunday = new Date(current.getFullYear(), current.getMonth(), current.getDate() + daysUntilSunday);
+      const delay = nextSunday.getTime() - current.getTime();
+      window.setTimeout(() => {
+        if (ensureCurrentWeeklyChecklist()) viewedWeeklyStart = state.weeklyWeekStart;
+        renderWeekly();
+        scheduleWeeklyReset();
+      }, delay);
+    }
+
+    function refreshWeeklyChecklist() {
+      const weekStart = localStorage.getItem("reset_weekly_start_v1");
+      if (ensureCurrentWeeklyChecklist()) viewedWeeklyStart = state.weeklyWeekStart;
+      if (weekStart !== localStorage.getItem("reset_weekly_start_v1")) renderWeekly();
+    }
+
+    function saveDailyHistory() {
+      localStorage.setItem("reset_daily_by_date_v1", JSON.stringify(state.dailyByDate));
+    }
+
+    function saveWaterHistory() {
+      localStorage.setItem("reset_water_ml_by_date_v1", JSON.stringify(state.waterByDate));
+    }
+
+    function saveMoodHistory() {
+      localStorage.setItem("reset_mood_by_date_v1", JSON.stringify(state.moodByDate));
+    }
+
+    function saveNoteHistory() {
+      localStorage.setItem("reset_note_by_date_v1", JSON.stringify(state.noteByDate));
+    }
+
+    function saveGratitudeHistory() {
+      localStorage.setItem("reset_gratitude_by_date_v1", JSON.stringify(state.gratitudeByDate));
+    }
+
+    function getDaily() {
+      return state.dailyByDate[selectedDate] || {};
+    }
+
+    function renderCalendar() {
+      const monthLabel = document.getElementById("calendarMonthLabel");
+      const daysEl = document.getElementById("calendarDays");
+      const year = calendarMonth.getFullYear();
+      const month = calendarMonth.getMonth();
+      const todayKey = getLocalDateKey(now);
+      const currentMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+
+      monthLabel.textContent = calendarMonth.toLocaleDateString(undefined, {
+        month: "long",
+        year: "numeric"
+      });
+      document.getElementById("nextMonthBtn").disabled =
+        calendarMonth.getTime() >= currentMonth.getTime();
+
+      daysEl.innerHTML = "";
+      const firstWeekday = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+      for (let blank = 0; blank < firstWeekday; blank += 1) {
+        const empty = document.createElement("span");
+        empty.className = "calendar-empty";
+        empty.setAttribute("aria-hidden", "true");
+        daysEl.appendChild(empty);
+      }
+
+      for (let day = 1; day <= daysInMonth; day += 1) {
+        const date = new Date(year, month, day);
+        const dateKey = getLocalDateKey(date);
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "calendar-day";
+        if (dateKey === selectedDate) button.classList.add("selected");
+        if (dateKey === todayKey) button.classList.add("today");
+        button.textContent = String(day);
+        button.setAttribute("aria-label", date.toLocaleDateString(undefined, {
+          month: "long",
+          day: "numeric",
+          year: "numeric"
+        }));
+        button.setAttribute("aria-pressed", String(dateKey === selectedDate));
+        button.disabled = dateKey > todayKey;
+        button.addEventListener("click", () => {
+          switchDate(dateKey);
+          document.getElementById("calendarPopover").hidden = true;
+          document.getElementById("calendarToggle").setAttribute("aria-expanded", "false");
+        });
+        daysEl.appendChild(button);
+      }
+    }
+
+    function renderDateHeader() {
+      const date = parseLocalDate(selectedDate);
+      const todayKey = getLocalDateKey(now);
+      const hour = now.getHours();
+      const timeGreeting = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+      const dateLabel = date.toLocaleDateString(undefined, {
+        weekday: "long",
+        month: "long",
+        day: "numeric",
+        year: "numeric"
+      });
+
+      document.getElementById("greeting").textContent =
+        selectedDate === todayKey
+          ? `${timeGreeting} · Life & Habit Tracker`
+          : `Life & Habit Tracker · ${dateLabel}`;
+      document.getElementById("dateSubline").textContent =
+        dateLabel + " — one small promise at a time.";
+
+      const dateInput = document.getElementById("dashboardDate");
+      dateInput.value = selectedDate;
+      dateInput.max = todayKey;
+      document.getElementById("nextDayBtn").disabled = selectedDate >= todayKey;
+      document.getElementById("todayBtn").disabled = selectedDate === todayKey;
+      renderCalendar();
+    }
+
+    const railButtons = Array.from(document.querySelectorAll(".rail-dot[data-target]"));
+
+    function setActiveRailButton(targetId) {
+      railButtons.forEach((button) => {
+        button.classList.toggle("active", button.dataset.target === targetId);
+      });
+    }
+
+    function scrollToCard(id) {
+      setActiveRailButton(id);
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    railButtons.forEach((button) => {
+      button.addEventListener("click", () => scrollToCard(button.dataset.target));
+    });
+
+    function syncActiveRailOnScroll() {
+      const offset = 110;
+      let currentId = railButtons[0]?.dataset.target || "topBanner";
+      railButtons.forEach((button) => {
+        const section = document.getElementById(button.dataset.target);
+        if (section && section.getBoundingClientRect().top <= offset) {
+          currentId = button.dataset.target;
+        }
+      });
+      setActiveRailButton(currentId);
+    }
+
+    window.addEventListener("scroll", syncActiveRailOnScroll, { passive: true });
+
+    function updateProgressPill() {
+      const daily = getDaily();
+      const doneCount = state.dailyHabits.filter((habit) => daily[habit.id]).length;
+      document.getElementById("progressPill").textContent =
+        `${doneCount} of ${state.dailyHabits.length} daily habits done`;
+    }
+
+    function renderDaily() {
+      const grid = document.getElementById("tilesGrid");
+      grid.innerHTML = "";
+      const daily = getDaily();
+      if (!state.dailyHabits.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = "No daily habits yet. Add one to get started.";
+        grid.appendChild(empty);
+      }
+      state.dailyHabits.forEach((habit, idx) => {
+        const isDone = !!daily[habit.id];
+        const wrap = document.createElement("div");
+        wrap.className = "habit-tile-wrap";
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `habit-tile ${habit.color || "t-peach"}` + (isDone ? " done" : "");
+        btn.setAttribute("aria-pressed", String(isDone));
+        const top = document.createElement("div");
+        top.className = "tile-top";
+        const label = document.createElement("span");
+        label.textContent = `HABIT ${String(idx + 1).padStart(2, "0")}`;
+        const badge = document.createElement("span");
+        badge.className = "check-badge";
+        badge.textContent = isDone ? "✓" : "";
+        top.append(label, badge);
+        const content = document.createElement("div");
+        const title = document.createElement("div");
+        title.className = "tile-title";
+        title.textContent = habit.title;
+        content.appendChild(title);
+        if (habit.sub) {
+          const sub = document.createElement("div");
+          sub.className = "tile-sub";
+          sub.textContent = habit.sub;
+          content.appendChild(sub);
+        }
+        btn.append(top, content);
+        btn.addEventListener("click", () => {
+          const dailyForDate = getDaily();
+          dailyForDate[habit.id] = !dailyForDate[habit.id];
+          state.dailyByDate[selectedDate] = dailyForDate;
+          saveDailyHistory();
+          renderDaily();
+          updateProgressPill();
+        });
+        const actions = document.createElement("div");
+        actions.className = "habit-actions";
+        actions.append(
+          createHabitAction("Edit", "Edit habit", () => openHabitDialog("daily", habit.id), "habit-edit-btn"),
+          createHabitAction("×", "Remove habit", () => removeHabit("daily", habit.id), "habit-delete-btn")
+        );
+        wrap.append(btn, actions);
+        grid.appendChild(wrap);
+      });
+      updateProgressPill();
+    }
+
+    function renderWater() {
+      const amount = Math.max(0, Number(state.waterByDate[selectedDate] || 0));
+      state.waterByDate[selectedDate] = amount;
+      saveWaterHistory();
+      document.getElementById("waterCountLabel").textContent =
+        `${amount.toLocaleString()} / 2,200 ml`;
+      document.getElementById("waterRemainingLabel").textContent =
+        amount >= 2200
+          ? `Goal reached! ${amount.toLocaleString()} ml (${(amount / 1000).toFixed(2)} L)`
+          : `${(2200 - amount).toLocaleString()} ml to your 2.2 L goal`;
+      document.getElementById("glassFill").style.height = `${Math.min(100, (amount / 2200) * 100)}%`;
+    }
+
+    function renderMoods() {
+      const row = document.getElementById("moodRow");
+      row.innerHTML = "";
+      const selectedMood = state.moodByDate[selectedDate] || "";
+      moods.forEach((m) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "mood-btn" + (selectedMood === m.label ? " selected" : "");
+        b.innerHTML = `<span>${m.emoji}</span><span>${m.label}</span>`;
+        b.addEventListener("click", () => {
+          state.moodByDate[selectedDate] = m.label;
+          saveMoodHistory();
+          renderMoods();
+        });
+        row.appendChild(b);
+      });
+    }
+
+    function renderWeekly() {
+      const wrap = document.getElementById("weeklyList");
+      wrap.innerHTML = "";
+      const currentWeekStart = getWeekStartKey(new Date());
+      const isCurrentWeek = viewedWeeklyStart === currentWeekStart;
+      const snapshot = isCurrentWeek
+        ? createWeeklySnapshot(state.weekly, state.weeklyHabits)
+        : state.weeklyHistoryByStart[viewedWeeklyStart];
+      const periodStart = parseLocalDate(viewedWeeklyStart);
+      const periodEnd = parseLocalDate(addDays(viewedWeeklyStart, 6));
+      const startLabel = periodStart.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+      const endLabel = periodEnd.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+      document.getElementById("weeklyPeriodLabel").textContent = `${startLabel} – ${endLabel}`;
+      document.getElementById("nextChecklistWeekBtn").disabled = viewedWeeklyStart >= currentWeekStart;
+      document.getElementById("currentChecklistWeekBtn").disabled = isCurrentWeek;
+      document.getElementById("addWeeklyHabitBtn").disabled = !isCurrentWeek;
+
+      if (!snapshot) {
+        document.getElementById("weeklyCompletionCount").textContent = "No saved checklist data for this week.";
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = "Weekly history starts being saved from this week onward.";
+        wrap.appendChild(empty);
+        return;
+      }
+      const checkedCount = snapshot.habits.filter((habit) => snapshot.checked[habit.id]).length;
+      document.getElementById("weeklyCompletionCount").textContent =
+        `${checkedCount} of ${snapshot.habits.length} items checked${isCurrentWeek ? "" : " · Past week"}`;
+
+      if (!snapshot.habits.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = "No weekly habits for this week.";
+        wrap.appendChild(empty);
+      }
+      snapshot.habits.forEach((habit) => {
+        const isDone = !!snapshot.checked[habit.id];
+        const row = document.createElement("div");
+        row.className = "weekly-item" + (isDone ? " done" : "");
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = isDone;
+        cb.disabled = !isCurrentWeek;
+        cb.setAttribute("aria-label", `Mark ${habit.title} complete`);
+        cb.addEventListener("change", () => {
+          state.weekly[habit.id] = cb.checked;
+          localStorage.setItem("reset_weekly_v1", JSON.stringify(state.weekly));
+          saveCurrentWeeklySnapshot();
+          saveWeeklyHistory();
+          renderWeekly();
+        });
+        const content = document.createElement("div");
+        content.className = "weekly-item-content";
+        const title = document.createElement("div");
+        title.className = "weekly-item-title";
+        title.textContent = habit.title;
+        content.appendChild(title);
+        if (habit.sub) {
+          const sub = document.createElement("div");
+          sub.className = "weekly-item-sub";
+          sub.textContent = habit.sub;
+          content.appendChild(sub);
+        }
+        const actions = document.createElement("div");
+        actions.className = "habit-actions";
+        if (isCurrentWeek) {
+          actions.append(
+            createHabitAction("Edit", "Edit habit", () => openHabitDialog("weekly", habit.id), "habit-edit-btn"),
+            createHabitAction("×", "Remove habit", () => removeHabit("weekly", habit.id), "habit-delete-btn")
+          );
+        }
+        row.append(cb, content);
+        if (isCurrentWeek) row.appendChild(actions);
+        wrap.appendChild(row);
+      });
+    }
+
+    function createHabitAction(text, label, action, className) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = className;
+      button.textContent = text;
+      button.setAttribute("aria-label", label);
+      button.addEventListener("click", action);
+      return button;
+    }
+
+    let editingHabit = null;
+    const habitDialog = document.getElementById("habitDialog");
+    const habitForm = document.getElementById("habitForm");
+    const habitTitleInput = document.getElementById("habitTitleInput");
+    const habitDetailInput = document.getElementById("habitDetailInput");
+
+    function openHabitDialog(type, habitId = null) {
+      const habits = type === "daily" ? state.dailyHabits : state.weeklyHabits;
+      const habit = habits.find((item) => item.id === habitId);
+      editingHabit = { type, habitId };
+      document.getElementById("habitDialogTitle").textContent =
+        `${habit ? "Edit" : "Add"} ${type} habit`;
+      habitTitleInput.value = habit?.title || "";
+      habitDetailInput.value = habit?.sub || "";
+      habitDialog.showModal();
+      habitTitleInput.focus();
+    }
+
+    habitForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const title = habitTitleInput.value.trim();
+      if (!title || !editingHabit) return;
+      const habits = editingHabit.type === "daily" ? state.dailyHabits : state.weeklyHabits;
+      const habit = habits.find((item) => item.id === editingHabit.habitId);
+      const colorClasses = ["t-peach", "t-sage", "t-butter", "t-sky", "t-lavender", "t-rose"];
+      if (habit) {
+        habit.title = title;
+        habit.sub = habitDetailInput.value.trim();
+      } else {
+        const newHabit = {
+          id: `habit-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+          title,
+          sub: habitDetailInput.value.trim()
+        };
+        if (editingHabit.type === "daily") {
+          newHabit.color = colorClasses[habits.length % colorClasses.length];
+        }
+        habits.push(newHabit);
+      }
+      saveHabitSettings();
+      if (editingHabit.type === "weekly") {
+        saveCurrentWeeklySnapshot();
+        saveWeeklyHistory();
+      }
+      habitDialog.close();
+      renderDaily();
+      renderWeekly();
+      editingHabit = null;
+    });
+
+    function removeHabit(type, habitId) {
+      if (!window.confirm("Remove this habit? Its saved progress will remain in history.")) return;
+      if (type === "daily") {
+        state.dailyHabits = state.dailyHabits.filter((habit) => habit.id !== habitId);
+        renderDaily();
+      } else {
+        state.weeklyHabits = state.weeklyHabits.filter((habit) => habit.id !== habitId);
+        saveCurrentWeeklySnapshot();
+        saveWeeklyHistory();
+        renderWeekly();
+      }
+      saveHabitSettings();
+    }
+
+    document.getElementById("cancelHabitBtn").addEventListener("click", () => habitDialog.close());
+    habitDialog.addEventListener("close", () => { editingHabit = null; });
+
+    const dailyHeading = document.getElementById("dailyHeading");
+    const weeklyHeading = document.getElementById("weeklyHeading");
+    dailyHeading.textContent = state.dailyHeading;
+    weeklyHeading.textContent = state.weeklyHeading;
+    dailyHeading.addEventListener("blur", () => {
+      state.dailyHeading = dailyHeading.textContent.trim() || "Daily Habits";
+      dailyHeading.textContent = state.dailyHeading;
+      saveHabitSettings();
+    });
+    weeklyHeading.addEventListener("blur", () => {
+      state.weeklyHeading = weeklyHeading.textContent.trim() || "Weekly Habits";
+      weeklyHeading.textContent = state.weeklyHeading;
+      saveHabitSettings();
+    });
+    document.getElementById("renameDailyHeadingBtn").addEventListener("click", () => dailyHeading.focus());
+    document.getElementById("renameWeeklyHeadingBtn").addEventListener("click", () => weeklyHeading.focus());
+    document.getElementById("addDailyHabitBtn").addEventListener("click", () => openHabitDialog("daily"));
+    document.getElementById("addWeeklyHabitBtn").addEventListener("click", () => openHabitDialog("weekly"));
+    document.getElementById("previousChecklistWeekBtn").addEventListener("click", () => {
+      viewedWeeklyStart = addDays(viewedWeeklyStart, -7);
+      renderWeekly();
+    });
+    document.getElementById("nextChecklistWeekBtn").addEventListener("click", () => {
+      const nextWeekStart = addDays(viewedWeeklyStart, 7);
+      if (nextWeekStart <= getWeekStartKey(new Date())) {
+        viewedWeeklyStart = nextWeekStart;
+        renderWeekly();
+      }
+    });
+    document.getElementById("currentChecklistWeekBtn").addEventListener("click", () => {
+      viewedWeeklyStart = getWeekStartKey(new Date());
+      renderWeekly();
+    });
+
+    function saveSpending() {
+      localStorage.setItem("reset_spending_v1", JSON.stringify(state.spending));
+      localStorage.setItem("reset_active_week_v1", String(state.activeWeek));
+    }
+
+    function formatMoney(num) {
+      return Number(num || 0).toLocaleString(undefined, {
+        style: "currency",
+        currency: "USD"
+      });
+    }
+
+    function renderSpending() {
+      const wkKey = String(state.activeWeek);
+      if (!state.spending[wkKey]) {
+        state.spending[wkKey] = { budget: 0, items: [] };
+      }
+      const wkData = state.spending[wkKey];
+
+      const tabsEl = document.getElementById("weekTabs");
+      tabsEl.innerHTML = "";
+      [1, 2, 3, 4].forEach((wk) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "week-tab" + (wk === state.activeWeek ? " active" : "");
+        btn.textContent = `Wk ${wk}`;
+        btn.addEventListener("click", () => {
+          state.activeWeek = wk;
+          saveSpending();
+          renderSpending();
+        });
+        tabsEl.appendChild(btn);
+      });
+
+      const totalSpent = wkData.items.reduce((sum, item) => sum + Number(item.amount || 0), 0);
+      document.getElementById("weekSpentLabel").textContent = `Week ${state.activeWeek} Spent`;
+      document.getElementById("weekSpentVal").textContent = formatMoney(totalSpent);
+
+      const budgetVal = Number(wkData.budget || 0);
+      const budgetInput = document.getElementById("weeklyBudgetInput");
+      budgetInput.value = budgetVal > 0 ? budgetVal : "";
+
+      const remEl = document.getElementById("weekRemainingVal");
+      if (budgetVal > 0) {
+        const rem = budgetVal - totalSpent;
+        remEl.textContent = formatMoney(rem);
+        remEl.style.color = rem < 0 ? "#a63a4e" : "#2d644b";
+      } else {
+        remEl.textContent = "No cap set";
+        remEl.style.color = "var(--muted)";
+      }
+
+      const listEl = document.getElementById("expenseList");
+      listEl.innerHTML = "";
+      if (!wkData.items.length) {
+        listEl.innerHTML = `<div class="empty-state">No expenses logged for Week ${state.activeWeek} yet.</div>`;
+      } else {
+        wkData.items.forEach((item, idx) => {
+          const row = document.createElement("div");
+          row.className = "expense-item";
+          const titleSpan = document.createElement("span");
+          titleSpan.textContent = item.desc;
+
+          const metaDiv = document.createElement("div");
+          metaDiv.className = "expense-meta";
+
+          const amtSpan = document.createElement("span");
+          amtSpan.className = "expense-amt";
+          amtSpan.textContent = formatMoney(item.amount);
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "del-btn";
+          delBtn.title = "Remove item";
+          delBtn.textContent = "✕";
+          delBtn.addEventListener("click", () => {
+            wkData.items.splice(idx, 1);
+            saveSpending();
+            renderSpending();
+          });
+
+          metaDiv.append(amtSpan, delBtn);
+          row.append(titleSpan, metaDiv);
+          listEl.appendChild(row);
+        });
+      }
+    }
+
+    document.getElementById("weeklyBudgetInput").addEventListener("input", (e) => {
+      const wkKey = String(state.activeWeek);
+      if (!state.spending[wkKey]) state.spending[wkKey] = { budget: 0, items: [] };
+      state.spending[wkKey].budget = Math.max(0, Number(e.target.value || 0));
+      saveSpending();
+      renderSpending();
+    });
+
+    document.getElementById("expenseForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const descInput = document.getElementById("expenseDesc");
+      const amtInput = document.getElementById("expenseAmount");
+      const desc = descInput.value.trim();
+      const amount = Number(amtInput.value);
+      if (!desc || !Number.isFinite(amount) || amount <= 0) return;
+
+      const wkKey = String(state.activeWeek);
+      if (!state.spending[wkKey]) state.spending[wkKey] = { budget: 0, items: [] };
+      state.spending[wkKey].items.unshift({ desc, amount });
+      saveSpending();
+
+      descInput.value = "";
+      amtInput.value = "";
+      renderSpending();
+    });
+
+    const waterAmountForm = document.getElementById("waterAmountForm");
+    const waterAmountInput = document.getElementById("waterAmountInput");
+
+    function adjustWaterAmount(direction) {
+      const amountToAdjust = Number(waterAmountInput.value);
+      if (!Number.isSafeInteger(amountToAdjust) || amountToAdjust < 1) {
+        waterAmountInput.reportValidity();
+        return;
+      }
+      const currentAmount = Number(state.waterByDate[selectedDate] || 0);
+      state.waterByDate[selectedDate] = Math.max(0, currentAmount + direction * amountToAdjust);
+      saveWaterHistory();
+      renderWater();
+    }
+
+    waterAmountForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      adjustWaterAmount(1);
+    });
+
+    document.getElementById("removeWaterBtn").addEventListener("click", () => {
+      adjustWaterAmount(-1);
+    });
+
+    document.getElementById("clearDailyBtn").addEventListener("click", () => {
+      state.dailyByDate[selectedDate] = {};
+      saveDailyHistory();
+      renderDaily();
+    });
+
+    const noteEl = document.getElementById("reflectionBox");
+    noteEl.value = state.noteByDate[selectedDate] || "";
+    noteEl.addEventListener("input", () => {
+      state.noteByDate[selectedDate] = noteEl.value;
+      saveNoteHistory();
+    });
+
+    const gratitudeEl = document.getElementById("gratitudeBox");
+    gratitudeEl.value = state.gratitudeByDate[selectedDate] || "";
+    gratitudeEl.addEventListener("input", () => {
+      state.gratitudeByDate[selectedDate] = gratitudeEl.value;
+      saveGratitudeHistory();
+    });
+
+    function switchDate(newDate) {
+      const todayKey = getLocalDateKey(now);
+      if (!newDate || newDate > todayKey) return;
+      selectedDate = newDate;
+      const date = parseLocalDate(newDate);
+      calendarMonth = new Date(date.getFullYear(), date.getMonth(), 1);
+      renderDateHeader();
+      renderDaily();
+      renderWater();
+      renderMoods();
+      noteEl.value = state.noteByDate[selectedDate] || "";
+      gratitudeEl.value = state.gratitudeByDate[selectedDate] || "";
+    }
+
+    document.getElementById("previousDayBtn").addEventListener("click", () => {
+      switchDate(addDays(selectedDate, -1));
+    });
+
+    document.getElementById("nextDayBtn").addEventListener("click", () => {
+      switchDate(addDays(selectedDate, 1));
+    });
+
+    document.getElementById("todayBtn").addEventListener("click", () => {
+      switchDate(getLocalDateKey(now));
+    });
+
+    document.getElementById("dashboardDate").addEventListener("change", (e) => {
+      switchDate(e.target.value);
+    });
+
+    const calendarPopover = document.getElementById("calendarPopover");
+    const calendarToggle = document.getElementById("calendarToggle");
+    calendarToggle.addEventListener("click", () => {
+      calendarPopover.hidden = !calendarPopover.hidden;
+      calendarToggle.setAttribute("aria-expanded", String(!calendarPopover.hidden));
+      if (!calendarPopover.hidden) renderCalendar();
+    });
+
+    document.getElementById("previousMonthBtn").addEventListener("click", () => {
+      calendarMonth.setMonth(calendarMonth.getMonth() - 1);
+      renderCalendar();
+    });
+
+    document.getElementById("nextMonthBtn").addEventListener("click", () => {
+      calendarMonth.setMonth(calendarMonth.getMonth() + 1);
+      renderCalendar();
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!document.querySelector(".calendar-wrap").contains(event.target)) {
+        calendarPopover.hidden = true;
+        calendarToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !calendarPopover.hidden) {
+        calendarPopover.hidden = true;
+        calendarToggle.setAttribute("aria-expanded", "false");
+        calendarToggle.focus();
+      }
+    });
+
+    renderDateHeader();
+    renderDaily();
+    renderWater();
+    renderMoods();
+    renderWeekly();
+    renderSpending();
+    scheduleWeeklyReset();
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) refreshWeeklyChecklist();
+    });
+  </script>
+</body>
+</html>
