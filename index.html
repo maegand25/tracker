@@ -631,6 +631,54 @@
       font-weight: 700;
     }
 
+    .sleep-scale {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .sleep-score {
+      min-width: 0;
+      aspect-ratio: 1;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .sleep-score.selected {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fffaf2;
+    }
+
+    .sleep-rating-summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .sleep-clear-btn {
+      border: 0;
+      padding: 4px 0;
+      background: transparent;
+      color: var(--accent-dark);
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .sleep-clear-btn[hidden] { display: none; }
+
     .weekly-card {
       grid-column: span 6;
     }
@@ -901,6 +949,8 @@
     }
 
     @media (max-width: 540px) {
+      .rail { justify-content: flex-start; overflow-x: auto; }
+      .rail-dot { flex: 0 0 44px; }
       .tiles-grid { grid-template-columns: 1fr; }
       .spend-form { grid-template-columns: 1fr; }
     }
@@ -913,6 +963,7 @@
       <button class="rail-dot" type="button" data-target="habitsCard" title="Daily Habits" aria-label="Jump to Daily Habits">🌿</button>
       <button class="rail-dot" type="button" data-target="waterCard" title="Drink Water" aria-label="Jump to Drink Water">💧</button>
       <button class="rail-dot" type="button" data-target="moodCard" title="How do you feel right now?" aria-label="Jump to Mood Check-In">🌤️</button>
+      <button class="rail-dot" type="button" data-target="sleepCard" title="Sleep Rating" aria-label="Jump to Sleep Rating">🌙</button>
       <button class="rail-dot" type="button" data-target="weeklyCard" title="Weekly Checklist" aria-label="Jump to Weekly Checklist">📋</button>
       <button class="rail-dot" type="button" data-target="spendingCard" title="Weekly Spending" aria-label="Jump to Weekly Spending">🧺</button>
       <button class="rail-dot" type="button" data-target="promiseCard" title="Promise For The Day" aria-label="Jump to Promise For The Day">💌</button>
@@ -994,6 +1045,17 @@
             <h2>How do you feel right now?</h2>
           </div>
           <div class="mood-row" id="moodRow"></div>
+        </section>
+
+        <section class="card" id="sleepCard">
+          <div class="card-head">
+            <h2>How did you sleep?</h2>
+          </div>
+          <div class="sleep-scale" id="sleepScale" role="group" aria-label="Sleep rating from 1 to 10"></div>
+          <div class="sleep-rating-summary">
+            <span id="sleepRatingLabel" aria-live="polite">1 = poor · 10 = restful</span>
+            <button class="sleep-clear-btn" id="clearSleepRatingBtn" type="button" hidden>Clear</button>
+          </div>
         </section>
       </div>
 
@@ -1135,6 +1197,7 @@
       template_daily_by_date_v1: "reset_daily_by_date_v1",
       template_water_ml_by_date_v1: "reset_water_ml_by_date_v1",
       template_mood_by_date_v1: "reset_mood_by_date_v1",
+      template_sleep_by_date_v1: "reset_sleep_by_date_v1",
       template_note_by_date_v1: "reset_note_by_date_v1",
       template_gratitude_by_date_v1: "reset_gratitude_by_date_v1",
       template_weekly_v1: "reset_weekly_v1",
@@ -1158,6 +1221,7 @@
       dailyByDate: JSON.parse(localStorage.getItem("reset_daily_by_date_v1") || "{}"),
       waterByDate: JSON.parse(localStorage.getItem("reset_water_ml_by_date_v1") || "{}"),
       moodByDate: JSON.parse(localStorage.getItem("reset_mood_by_date_v1") || "{}"),
+      sleepByDate: JSON.parse(localStorage.getItem("reset_sleep_by_date_v1") || "{}"),
       noteByDate: JSON.parse(localStorage.getItem("reset_note_by_date_v1") || "{}"),
       gratitudeByDate: JSON.parse(localStorage.getItem("reset_gratitude_by_date_v1") || "{}"),
       weekly: JSON.parse(localStorage.getItem("reset_weekly_v1") || "{}"),
@@ -1323,6 +1387,10 @@
 
     function saveMoodHistory() {
       localStorage.setItem("reset_mood_by_date_v1", JSON.stringify(state.moodByDate));
+    }
+
+    function saveSleepHistory() {
+      localStorage.setItem("reset_sleep_by_date_v1", JSON.stringify(state.sleepByDate));
     }
 
     function saveNoteHistory() {
@@ -1545,6 +1613,37 @@
         row.appendChild(b);
       });
     }
+
+    function renderSleepRating() {
+      const scale = document.getElementById("sleepScale");
+      const selectedRating = Number(state.sleepByDate[selectedDate]) || null;
+      scale.innerHTML = "";
+      for (let rating = 1; rating <= 10; rating += 1) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "sleep-score" + (selectedRating === rating ? " selected" : "");
+        button.textContent = String(rating);
+        button.setAttribute("aria-label", `Rate sleep ${rating} out of 10`);
+        button.setAttribute("aria-pressed", String(selectedRating === rating));
+        button.addEventListener("click", () => {
+          state.sleepByDate[selectedDate] = rating;
+          saveSleepHistory();
+          renderSleepRating();
+        });
+        scale.appendChild(button);
+      }
+
+      document.getElementById("sleepRatingLabel").textContent = selectedRating
+        ? `Sleep rating: ${selectedRating} / 10`
+        : "1 = poor · 10 = restful";
+      document.getElementById("clearSleepRatingBtn").hidden = !selectedRating;
+    }
+
+    document.getElementById("clearSleepRatingBtn").addEventListener("click", () => {
+      delete state.sleepByDate[selectedDate];
+      saveSleepHistory();
+      renderSleepRating();
+    });
 
     function renderWeekly() {
       const wrap = document.getElementById("weeklyList");
@@ -1907,6 +2006,7 @@
       renderDaily();
       renderWater();
       renderMoods();
+      renderSleepRating();
       noteEl.value = state.noteByDate[selectedDate] || "";
       gratitudeEl.value = state.gratitudeByDate[selectedDate] || "";
     }
@@ -1964,6 +2064,7 @@
     renderDaily();
     renderWater();
     renderMoods();
+    renderSleepRating();
     renderWeekly();
     renderSpending();
     scheduleWeeklyReset();
