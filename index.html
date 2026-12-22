@@ -6,19 +6,25 @@
   <title>4-Week Solo Reset Dashboard</title>
   <style>
     :root {
-      --bg: #f6f1ec;
-      --surface: #fffdf9;
-      --ink: #2f2824;
-      --muted: #766960;
-      --line: #eadfd5;
-      --peach: #f9e4d8;
-      --rose: #f8e1e8;
-      --sage: #e3efe6;
-      --sky: #e3eff9;
-      --lavender: #ebe5f8;
-      --butter: #f9f0cf;
-      --mint: #dff1ec;
-      --accent: #5b7c99;
+      --bg: #f3ece2;
+      --surface: #fffaf2;
+      --ink: #3a3028;
+      --muted: #7d6d60;
+      --line: #e7d8c7;
+      --peach: #f5dfd0;
+      --rose: #f2dfe0;
+      --sage: #e1eadc;
+      --sky: #e4ece8;
+      --lavender: #ebe4ee;
+      --butter: #f4e9cf;
+      --mint: #e2ece1;
+      --accent: #9a674f;
+      --accent-dark: #72523f;
+      --water-line: #c9d9cf;
+      --water-fill-light: #91b9aa;
+      --water-fill: #578b7c;
+      --spending-green: #657652;
+      --spending-line: #d5dfce;
     }
 
     * { box-sizing: border-box; }
@@ -51,7 +57,7 @@
       gap: 14px;
       position: sticky;
       top: 20px;
-      box-shadow: 0 8px 24px rgba(47, 40, 36, 0.04);
+      box-shadow: 0 8px 24px rgba(71, 52, 39, 0.06);
     }
 
     .rail-dot {
@@ -68,7 +74,7 @@
 
     .rail-dot.active {
       background: var(--rose);
-      border-color: #e6c2ce;
+      border-color: #d9b8b2;
     }
 
     .main-grid {
@@ -82,7 +88,7 @@
       border: 1px solid var(--line);
       border-radius: 24px;
       padding: 20px;
-      box-shadow: 0 8px 24px rgba(47, 40, 36, 0.04);
+      box-shadow: 0 8px 24px rgba(71, 52, 39, 0.06);
     }
 
     .banner {
@@ -92,8 +98,8 @@
       position: relative;
       z-index: 2;
       min-height: 175px;
-      background: linear-gradient(120deg, #222b52 0%, #4b5d8f 48%, #e5a99c 100%);
-      color: #ffffff;
+      background: linear-gradient(120deg, #493b35 0%, #806456 50%, #c78972 100%);
+      color: #fffaf2;
       display: flex;
       align-items: flex-end;
     }
@@ -103,8 +109,8 @@
       inset: 0;
       border-radius: inherit;
       background:
-        radial-gradient(circle at 82% 28%, rgba(255, 245, 214, 0.9) 0 24px, transparent 26px),
-        linear-gradient(to top, rgba(34, 46, 54, 0.78) 0 46px, transparent 47px);
+        radial-gradient(circle at 82% 28%, rgba(255, 239, 204, 0.94) 0 24px, transparent 26px),
+        linear-gradient(to top, rgba(57, 48, 41, 0.72) 0 46px, transparent 47px);
       pointer-events: none;
     }
 
@@ -153,7 +159,7 @@
     .date-nav button {
       border: 1px solid rgba(255, 255, 255, 0.32);
       background: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
+      color: #fffaf2;
       border-radius: 10px;
       height: 36px;
       min-width: 36px;
@@ -171,7 +177,7 @@
       height: 36px;
       border: 1px solid rgba(255, 255, 255, 0.32);
       background: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
+      color: #fffaf2;
       border-radius: 10px;
       padding: 0 8px;
       color-scheme: dark;
@@ -186,7 +192,7 @@
       border: 1px solid rgba(255, 255, 255, 0.32);
       border-radius: 10px;
       background: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
+      color: #fffaf2;
       font-size: 0.82rem;
       font-weight: 600;
       text-decoration: none;
@@ -215,7 +221,7 @@
       background: var(--surface);
       color: var(--ink);
       border: 1px solid var(--line);
-      box-shadow: 0 12px 30px rgba(24, 30, 48, 0.24);
+      box-shadow: 0 12px 30px rgba(57, 43, 33, 0.2);
     }
 
     .calendar-popover[hidden] { display: none; }
@@ -277,13 +283,13 @@
 
     .calendar-day:hover:not(:disabled) {
       background: var(--sky) !important;
-      border-color: #c8e0f2 !important;
+      border-color: var(--water-line) !important;
     }
 
     .calendar-day.selected {
       background: var(--accent) !important;
       border-color: var(--accent) !important;
-      color: #ffffff !important;
+      color: #fffaf2 !important;
     }
 
     .calendar-day.today:not(.selected) {
@@ -330,7 +336,7 @@
     }
 
     .habit-tile {
-      border: 1px solid rgba(47, 40, 36, 0.08);
+      border: 1px solid rgba(71, 52, 39, 0.1);
       border-radius: 18px;
       padding: 14px;
       display: flex;
@@ -369,12 +375,12 @@
       place-items: center;
       font-size: 0.78rem;
       font-weight: 700;
-      background: rgba(255, 255, 255, 0.55);
+      background: rgba(255, 250, 242, 0.72);
     }
 
     .habit-tile.done .check-badge {
       background: var(--ink);
-      color: #ffffff;
+      color: #fffaf2;
     }
 
     .habit-tile.done .tile-title {
@@ -391,7 +397,7 @@
       height: 100%;
       min-height: 135px;
       padding: 40px 14px 14px;
-      border: 1px solid rgba(47, 40, 36, 0.08);
+      border: 1px solid rgba(71, 52, 39, 0.1);
       border-radius: 18px;
       display: flex;
       flex-direction: column;
@@ -416,7 +422,7 @@
     .habit-edit-btn,
     .habit-delete-btn {
       border: 1px solid var(--line);
-      background: rgba(255, 253, 249, 0.92);
+      background: rgba(255, 250, 242, 0.96);
       color: var(--muted);
       border-radius: 8px;
       padding: 4px 7px;
@@ -456,10 +462,10 @@
       padding: 22px;
       background: var(--surface);
       color: var(--ink);
-      box-shadow: 0 20px 60px rgba(24, 30, 48, 0.3);
+      box-shadow: 0 20px 60px rgba(57, 43, 33, 0.28);
     }
 
-    .habit-dialog::backdrop { background: rgba(24, 30, 48, 0.42); }
+    .habit-dialog::backdrop { background: rgba(57, 43, 33, 0.42); }
 
     .habit-dialog h2 { margin: 0 0 16px; font-size: 1.2rem; }
 
@@ -481,7 +487,7 @@
       border: 1px solid var(--line);
       border-radius: 10px;
       padding: 10px;
-      background: #ffffff;
+      background: var(--surface);
       color: var(--ink);
       font: inherit;
     }
@@ -514,8 +520,8 @@
     }
 
     .water-card {
-      background: linear-gradient(180deg, #eef6fc 0%, #dceefa 100%);
-      border-color: #c8e0f2;
+      background: linear-gradient(180deg, #edf2eb 0%, #dce8df 100%);
+      border-color: var(--water-line);
     }
 
     .water-visual {
@@ -528,10 +534,10 @@
     .glass-box {
       width: 68px;
       height: 84px;
-      border: 2px solid #6b9ac4;
+      border: 2px solid #73978b;
       border-top: none;
       border-radius: 0 0 14px 14px;
-      background: rgba(255, 255, 255, 0.55);
+      background: rgba(255, 250, 242, 0.72);
       position: relative;
       overflow: hidden;
       flex-shrink: 0;
@@ -543,7 +549,7 @@
       right: 0;
       bottom: 0;
       height: 0%;
-      background: linear-gradient(180deg, #7cc0f0 0%, #4b96d1 100%);
+      background: linear-gradient(180deg, var(--water-fill-light) 0%, var(--water-fill) 100%);
       transition: height 0.25s ease;
     }
 
@@ -569,16 +575,16 @@
     .water-amount-input {
       width: 100px;
       padding: 9px 10px;
-      border: 1px solid #c8e0f2;
+      border: 1px solid var(--water-line);
       border-radius: 10px;
-      background: #ffffff;
+      background: var(--surface);
       color: var(--ink);
       font: inherit;
     }
 
     .btn-primary {
       background: var(--accent);
-      color: #ffffff;
+      color: #fffaf2;
       border: none;
       border-radius: 12px;
       padding: 10px 14px;
@@ -587,9 +593,9 @@
     }
 
     .btn-soft {
-      background: rgba(255, 255, 255, 0.82);
+      background: rgba(255, 250, 242, 0.9);
       color: var(--ink);
-      border: 1px solid rgba(47, 40, 36, 0.12);
+      border: 1px solid rgba(71, 52, 39, 0.14);
       border-radius: 12px;
       padding: 10px 12px;
       font-weight: 600;
@@ -620,7 +626,7 @@
     .mood-btn span:first-child { font-size: 1.3rem; }
     .mood-btn.selected {
       background: var(--butter);
-      border-color: #d9be6c;
+      border-color: #d2b778;
       color: var(--ink);
       font-weight: 700;
     }
@@ -675,7 +681,7 @@
     .weekly-item input {
       width: 17px;
       height: 17px;
-      accent-color: #7c68a6;
+      accent-color: var(--accent);
       cursor: pointer;
     }
 
@@ -696,8 +702,8 @@
 
     .spending-card {
       grid-column: span 6;
-      background: linear-gradient(180deg, #f8fcf9 0%, #eef7f1 100%);
-      border-color: #d3e7da;
+      background: linear-gradient(180deg, #f4f6ed 0%, #e9eee2 100%);
+      border-color: var(--spending-line);
     }
 
     .week-tabs {
@@ -707,8 +713,8 @@
     }
 
     .week-tab {
-      border: 1px solid #cfe2d6;
-      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid var(--spending-line);
+      background: rgba(255, 250, 242, 0.82);
       color: var(--muted);
       border-radius: 999px;
       padding: 5px 11px;
@@ -718,9 +724,9 @@
     }
 
     .week-tab.active {
-      background: #3d6b56;
-      border-color: #3d6b56;
-      color: #ffffff;
+      background: var(--spending-green);
+      border-color: var(--spending-green);
+      color: #fffaf2;
     }
 
     .spend-summary {
@@ -731,8 +737,8 @@
     }
 
     .spend-stat {
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid #d9e9df;
+      background: rgba(255, 250, 242, 0.9);
+      border: 1px solid var(--spending-line);
       border-radius: 16px;
       padding: 12px 14px;
     }
@@ -753,8 +759,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: rgba(255, 255, 255, 0.7);
-      border: 1px solid #dcebe2;
+      background: rgba(255, 250, 242, 0.84);
+      border: 1px solid var(--spending-line);
       border-radius: 14px;
       padding: 8px 12px;
       margin-bottom: 12px;
@@ -772,8 +778,8 @@
       width: 84px;
       padding: 5px 8px;
       border-radius: 10px;
-      border: 1px solid #c9ddd0;
-      background: #ffffff;
+      border: 1px solid var(--spending-line);
+      background: var(--surface);
       color: var(--ink);
       font-family: inherit;
       font-size: 0.85rem;
@@ -790,8 +796,8 @@
     .spend-form input {
       padding: 9px 11px;
       border-radius: 12px;
-      border: 1px solid #c9ddd0;
-      background: #ffffff;
+      border: 1px solid var(--spending-line);
+      background: var(--surface);
       color: var(--ink);
       font-family: inherit;
       font-size: 0.88rem;
@@ -799,8 +805,8 @@
     }
 
     .btn-mint {
-      background: #3d6b56;
-      color: #ffffff;
+      background: var(--spending-green);
+      color: #fffaf2;
       border: none;
       border-radius: 12px;
       padding: 9px 14px;
@@ -823,8 +829,8 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid #e1ede5;
+      background: rgba(255, 250, 242, 0.9);
+      border: 1px solid var(--spending-line);
       border-radius: 12px;
       padding: 8px 12px;
       font-size: 0.88rem;
@@ -864,19 +870,19 @@
 
     .note-card {
       grid-column: span 12;
-      background: var(--rose);
-      border-color: #edd0d9;
+      background: linear-gradient(180deg, #fbf0e9 0%, #f2dfe0 100%);
+      border-color: #e5cbc4;
     }
 
     textarea {
       width: 100%;
       min-height: 110px;
-      border: 1px solid #e2c2cd;
+      border: 1px solid #e1c4ba;
       border-radius: 16px;
       padding: 12px;
       font-family: inherit;
       font-size: 0.92rem;
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 250, 242, 0.9);
       color: var(--ink);
       resize: vertical;
     }
@@ -964,7 +970,7 @@
         <section class="card water-card" id="waterCard">
           <div class="card-head">
             <h2>Drink Water</h2>
-            <span class="pill" id="waterCountLabel" style="background:#fff;color:#2f2824;border-color:#c8e0f2;">0 / 2,200 ml</span>
+            <span class="pill" id="waterCountLabel" style="background:var(--surface);color:var(--ink);border-color:var(--water-line);">0 / 2,200 ml</span>
           </div>
           <div class="water-visual">
             <div class="glass-box">
@@ -1779,7 +1785,7 @@
       if (budgetVal > 0) {
         const rem = budgetVal - totalSpent;
         remEl.textContent = formatMoney(rem);
-        remEl.style.color = rem < 0 ? "#a63a4e" : "#2d644b";
+        remEl.style.color = rem < 0 ? "#a63a4e" : "#657652";
       } else {
         remEl.textContent = "No cap set";
         remEl.style.color = "var(--muted)";
