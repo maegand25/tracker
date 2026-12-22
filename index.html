@@ -178,6 +178,22 @@
       font-family: inherit;
     }
 
+    .date-nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 0 11px;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .date-nav-link:hover { background: rgba(255, 255, 255, 0.24); }
+
     .calendar-wrap {
       position: relative;
     }
@@ -925,6 +941,7 @@
                   <div class="calendar-days" id="calendarDays"></div>
                 </div>
               </div>
+              <a class="date-nav-link" id="templateModeLink" href="?template=1" target="_blank" rel="noopener">Open shareable template</a>
             </div>
           </div>
           <div class="pill" id="progressPill">0 of 6 daily habits done</div>
@@ -933,7 +950,7 @@
 
       <section class="card habits-card" id="habitsCard">
         <div class="card-head">
-          <h2 class="editable-heading" id="dailyHeading" contenteditable="true" role="textbox" aria-label="Edit daily habits section title">Daily Habits (60m Split Reset)</h2>
+          <h2 class="editable-heading" id="dailyHeading" contenteditable="true" role="textbox" aria-label="Edit daily habits section title">Daily Habits</h2>
           <div class="water-actions">
             <button class="reset-btn" id="renameDailyHeadingBtn" type="button">Rename</button>
             <button class="reset-btn" id="addDailyHabitBtn" type="button">+ Add habit</button>
@@ -977,7 +994,7 @@
       <section class="card weekly-card" id="weeklyCard">
         <div class="card-head">
           <div>
-            <h2 class="editable-heading" id="weeklyHeading" contenteditable="true" role="textbox" aria-label="Edit weekly habits section title">Weekly Reset & Self-Care</h2>
+            <h2 class="editable-heading" id="weeklyHeading" contenteditable="true" role="textbox" aria-label="Edit weekly habits section title">Weekly Checklist</h2>
             <p class="weekly-reset-note">Week runs Sunday–Saturday; checklist resets each Sunday.</p>
           </div>
           <div class="water-actions">
@@ -1060,22 +1077,40 @@
   </dialog>
 
   <script>
+    const isTemplateMode = new URLSearchParams(window.location.search).get("template") === "1";
+    const storagePrefix = isTemplateMode ? "tracker-template:" : "";
+    const localStorage = new Proxy(window.localStorage, {
+      get(target, property) {
+        if (property === "getItem") {
+          return (key) => target.getItem(`${storagePrefix}${key}`);
+        }
+        if (property === "setItem") {
+          return (key, value) => target.setItem(`${storagePrefix}${key}`, value);
+        }
+        if (property === "removeItem") {
+          return (key) => target.removeItem(`${storagePrefix}${key}`);
+        }
+        const value = Reflect.get(target, property, target);
+        return typeof value === "function" ? value.bind(target) : value;
+      }
+    });
+
     const defaultDailyHabits = [
-      { id: "daily-1", title: "Morning Face & Mobility", sub: "15m · Cleanse, SPF + 10m desk stretch", color: "t-peach" },
-      { id: "daily-2", title: "Meeting Micro-Resets", sub: "2 × 5m · Calf raises, hip stretch, breaths", color: "t-sage" },
-      { id: "daily-3", title: "Steady Fuel & Snack", sub: "Protein + fiber so energy stays even", color: "t-butter" },
-      { id: "daily-4", title: "Midday Walk / Indoor Reset", sub: "25m · 10m screen-free + 15m call/walk", color: "t-sky" },
-      { id: "daily-5", title: "5 PM 'Commute Home'", sub: "20m · 15m Pilates/yoga + 5m quiet buffer", color: "t-lavender" },
-      { id: "daily-6", title: "Evening Face & Wind-Down", sub: "10–15m · Cleanse, moisturizer, hair/nails", color: "t-rose" }
+      { id: "daily-1", title: "Morning routine", sub: "Start the day in a way that feels good", color: "t-peach" },
+      { id: "daily-2", title: "Take a movement break", sub: "Stretch, walk, or do an activity you enjoy", color: "t-sage" },
+      { id: "daily-3", title: "Eat a nourishing meal", sub: "Make time for food that helps you feel your best", color: "t-butter" },
+      { id: "daily-4", title: "Take a mindful pause", sub: "Breathe, rest your eyes, or step away for a moment", color: "t-sky" },
+      { id: "daily-5", title: "Make space for what matters", sub: "Choose one task or activity to focus on", color: "t-lavender" },
+      { id: "daily-6", title: "Wind down", sub: "Create a calming end to your day", color: "t-rose" }
     ];
 
     const defaultWeeklyHabits = [
-      { id: "weekly-1", title: "Body & KP Care (3–4x/wk): Salicylic wash + glycolic/PHA lotion on damp skin", sub: "" },
-      { id: "weekly-2", title: "Longer Outdoor or Trail Walk (1–2x/wk) in daylight", sub: "" },
-      { id: "weekly-3", title: "Low-Pressure Social Touchpoint (2x/wk): walk-and-talk or coffee/call", sub: "" },
-      { id: "weekly-4", title: "Protected Solo Rest Block (1x/wk): guilt-free quiet recharge", sub: "" },
-      { id: "weekly-5", title: "Sunday Feminine Reset (30m): hair mask/oil, nails & cuticles", sub: "" },
-      { id: "weekly-6", title: "Weekly Reset & Prep (30m): high-protein lunches & skincare check", sub: "" }
+      { id: "weekly-1", title: "Plan simple meals", sub: "Choose meals or snacks for the week ahead" },
+      { id: "weekly-2", title: "Spend time outdoors", sub: "Enjoy fresh air in a way that works for you" },
+      { id: "weekly-3", title: "Connect with someone", sub: "Reach out to a friend, family member, or community" },
+      { id: "weekly-4", title: "Make time to recharge", sub: "Set aside a little time for rest or fun" },
+      { id: "weekly-5", title: "Reset one space", sub: "Tidy or organize one area that matters to you" },
+      { id: "weekly-6", title: "Reflect and plan", sub: "Notice a win and choose a focus for next week" }
     ];
 
     const moods = [
@@ -1112,8 +1147,8 @@
     const state = {
       dailyHabits: JSON.parse(localStorage.getItem("reset_daily_habits_v1") || "null") || defaultDailyHabits,
       weeklyHabits: JSON.parse(localStorage.getItem("reset_weekly_habits_v1") || "null") || defaultWeeklyHabits,
-      dailyHeading: localStorage.getItem("reset_daily_heading_v1") || "Daily Habits (60m Split Reset)",
-      weeklyHeading: localStorage.getItem("reset_weekly_heading_v1") || "Weekly Reset & Self-Care",
+      dailyHeading: localStorage.getItem("reset_daily_heading_v1") || "Daily Habits",
+      weeklyHeading: localStorage.getItem("reset_weekly_heading_v1") || "Weekly Checklist",
       dailyByDate: JSON.parse(localStorage.getItem("reset_daily_by_date_v1") || "{}"),
       waterByDate: JSON.parse(localStorage.getItem("reset_water_ml_by_date_v1") || "{}"),
       moodByDate: JSON.parse(localStorage.getItem("reset_mood_by_date_v1") || "{}"),
@@ -1360,11 +1395,15 @@
       });
 
       document.getElementById("greeting").textContent =
-        selectedDate === todayKey
-          ? `${timeGreeting} · Life & Habit Tracker`
-          : `Life & Habit Tracker · ${dateLabel}`;
+        isTemplateMode
+          ? `Life & Habit Tracker · Template`
+          : selectedDate === todayKey
+            ? `${timeGreeting} · Life & Habit Tracker`
+            : `Life & Habit Tracker · ${dateLabel}`;
       document.getElementById("dateSubline").textContent =
-        dateLabel + " — one small promise at a time.";
+        dateLabel + (isTemplateMode
+          ? " — a reusable template; your entries stay in this browser."
+          : " — one small promise at a time.");
 
       const dateInput = document.getElementById("dashboardDate");
       dateInput.value = selectedDate;
@@ -1659,6 +1698,11 @@
     const weeklyHeading = document.getElementById("weeklyHeading");
     dailyHeading.textContent = state.dailyHeading;
     weeklyHeading.textContent = state.weeklyHeading;
+    const templateModeLink = document.getElementById("templateModeLink");
+    if (isTemplateMode) {
+      document.title = "Life & Habit Tracker · Shareable Template";
+      templateModeLink.textContent = "Open another template";
+    }
     dailyHeading.addEventListener("blur", () => {
       state.dailyHeading = dailyHeading.textContent.trim() || "Daily Habits";
       dailyHeading.textContent = state.dailyHeading;
