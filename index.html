@@ -124,7 +124,7 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: flex-end;
-      gap: 12px;
+      gap: 14px;
     }
 
     .banner h1 {
@@ -139,6 +139,13 @@
       opacity: 0.92;
     }
 
+    .banner-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
     .pill {
       background: rgba(255, 255, 255, 0.18);
       backdrop-filter: blur(6px);
@@ -147,6 +154,89 @@
       border-radius: 999px;
       font-size: 0.88rem;
       font-weight: 600;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .pill.complete {
+      background: #e1eadc;
+      border-color: #c3d5ba;
+      color: #2f3b28;
+    }
+
+    .week-strip {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(40px, 1fr));
+      gap: 6px;
+      background: rgba(57, 48, 41, 0.34);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 16px;
+      padding: 7px;
+      backdrop-filter: blur(6px);
+    }
+
+    .week-strip-day {
+      border: 1px solid transparent;
+      background: rgba(255, 250, 242, 0.12);
+      color: #fffaf2;
+      border-radius: 11px;
+      padding: 6px 5px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-family: inherit;
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .week-strip-day:hover {
+      background: rgba(255, 250, 242, 0.24);
+      transform: translateY(-1px);
+    }
+
+    .week-strip-day.selected {
+      background: #fffaf2;
+      color: #3a3028;
+      border-color: #fffaf2;
+      font-weight: 700;
+    }
+
+    .week-strip-dow {
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      opacity: 0.82;
+    }
+
+    .week-strip-num {
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .week-strip-dots {
+      display: flex;
+      gap: 2px;
+      height: 5px;
+      align-items: center;
+    }
+
+    .week-strip-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: rgba(255, 250, 242, 0.35);
+    }
+
+    .week-strip-day.selected .week-strip-dot {
+      background: rgba(58, 48, 40, 0.25);
+    }
+
+    .week-strip-dot.active {
+      background: #f4e9cf;
+    }
+
+    .week-strip-day.selected .week-strip-dot.active {
+      background: #657652;
     }
 
     .date-nav {
@@ -470,7 +560,7 @@
       display: flex;
       align-items: center;
       gap: 16px;
-      margin: 12px 0 14px;
+      margin: 12px 0 12px;
     }
 
     .glass-box {
@@ -493,6 +583,29 @@
       height: 0%;
       background: linear-gradient(180deg, var(--water-fill-light) 0%, var(--water-fill) 100%);
       transition: height 0.25s ease;
+    }
+
+    .water-presets {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .water-preset-btn {
+      border: 1px solid var(--water-line);
+      background: rgba(255, 250, 242, 0.86);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .water-preset-btn:hover {
+      background: #fffaf2;
+      border-color: #73978b;
     }
 
     .water-actions,
@@ -654,6 +767,12 @@
       font-size: 0.82rem;
     }
 
+    .sleep-avg-hint {
+      margin-top: 6px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
     .sleep-clear-btn {
       border: 0;
       padding: 4px 0;
@@ -751,7 +870,7 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .spend-stat {
@@ -763,6 +882,39 @@
 
     .spend-stat-label { font-size: 0.75rem; color: var(--muted); margin-bottom: 4px; }
     .spend-stat-val { font-size: 1.2rem; font-weight: 700; }
+
+    .spend-progress-wrap {
+      margin-bottom: 12px;
+    }
+
+    .spend-progress-track {
+      width: 100%;
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(255, 250, 242, 0.78);
+      border: 1px solid var(--spending-line);
+      overflow: hidden;
+    }
+
+    .spend-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--spending-green);
+      border-radius: 999px;
+      transition: width 0.25s ease, background-color 0.2s ease;
+    }
+
+    .spend-progress-fill.over {
+      background: #a63a4e;
+    }
+
+    .spend-progress-caption {
+      margin-top: 5px;
+      font-size: 0.75rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+    }
 
     .budget-row {
       display: flex;
@@ -882,6 +1034,17 @@
       resize: vertical;
     }
 
+    @media (max-width: 960px) {
+      .banner-right {
+        align-items: flex-start;
+        width: 100%;
+      }
+      .week-strip {
+        width: 100%;
+        grid-template-columns: repeat(7, 1fr);
+      }
+    }
+
     @media (max-width: 860px) {
       .app-shell { grid-template-columns: 1fr; }
       .rail {
@@ -948,7 +1111,10 @@
               <a class="date-nav-link" id="templateModeLink" href="?template=1" target="_blank" rel="noopener">Open shareable template</a>
             </div>
           </div>
-          <div class="pill" id="progressPill">0 of 6 daily habits done</div>
+          <div class="banner-right">
+            <div class="pill" id="progressPill">0 of 6 daily habits done</div>
+            <div class="week-strip" id="sevenDayStrip" aria-label="Last 7 days habit activity"></div>
+          </div>
         </div>
       </section>
 
@@ -978,6 +1144,11 @@
               <div style="font-weight:700;margin-bottom:4px;">Steady hydration</div>
               <div id="waterRemainingLabel" style="font-size:0.84rem;color:var(--muted);">2,200 ml to your 2.2 L goal</div>
             </div>
+          </div>
+          <div class="water-presets" aria-label="Quick water amounts">
+            <button type="button" class="water-preset-btn" data-ml="150">+150 ml</button>
+            <button type="button" class="water-preset-btn" data-ml="250">+250 ml</button>
+            <button type="button" class="water-preset-btn" data-ml="500">+500 ml</button>
           </div>
           <form class="water-amount-form" id="waterAmountForm">
             <label for="waterAmountInput">Amount (ml)</label>
@@ -1019,6 +1190,7 @@
             <span id="sleepRatingLabel" aria-live="polite">1 = poor · 10 = restful</span>
             <button class="sleep-clear-btn" id="clearSleepRatingBtn" type="button" hidden>Clear</button>
           </div>
+          <div class="sleep-avg-hint" id="sleepAvgHint"></div>
         </section>
       </div>
 
@@ -1057,6 +1229,16 @@
           <div class="spend-stat">
             <div class="spend-stat-label" id="weekRemainingLabel">Remaining</div>
             <div class="spend-stat-val" id="weekRemainingVal">—</div>
+          </div>
+        </div>
+
+        <div class="spend-progress-wrap" id="spendProgressWrap">
+          <div class="spend-progress-track">
+            <div class="spend-progress-fill" id="spendProgressFill"></div>
+          </div>
+          <div class="spend-progress-caption">
+            <span id="spendProgressText">Set a weekly cap to track budget usage</span>
+            <span id="spendProgressPct"></span>
           </div>
         </div>
 
@@ -1160,6 +1342,12 @@
       9: "Great",
       10: "Restful"
     };
+
+    function getSleepEmoji(score) {
+      if (score <= 3) return "😴";
+      if (score <= 7) return "🙂";
+      return "🌟";
+    }
 
     const renamedStorageKeys = {
       template_daily_habits_v1: "reset_daily_habits_v1",
@@ -1377,6 +1565,49 @@
       return state.dailyByDate[selectedDate] || {};
     }
 
+    function renderSevenDayStrip() {
+      const strip = document.getElementById("sevenDayStrip");
+      if (!strip) return;
+      strip.innerHTML = "";
+      const todayKey = getLocalDateKey(now);
+      const totalHabits = Math.max(1, state.dailyHabits.length);
+
+      for (let offset = -6; offset <= 0; offset += 1) {
+        const key = addDays(todayKey, offset);
+        const dateObj = parseLocalDate(key);
+        const dayEntries = state.dailyByDate[key] || {};
+        const doneCount = state.dailyHabits.filter((h) => dayEntries[h.id]).length;
+        const litDots = doneCount === 0 ? 0 : Math.min(3, Math.max(1, Math.ceil((doneCount / totalHabits) * 3)));
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "week-strip-day" + (key === selectedDate ? " selected" : "");
+        btn.title = `${dateObj.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })} · ${doneCount}/${state.dailyHabits.length} habits`;
+        btn.setAttribute("aria-label", btn.title);
+        btn.setAttribute("aria-pressed", String(key === selectedDate));
+
+        const dow = document.createElement("span");
+        dow.className = "week-strip-dow";
+        dow.textContent = dateObj.toLocaleDateString(undefined, { weekday: "short" }).slice(0, 2);
+
+        const num = document.createElement("span");
+        num.className = "week-strip-num";
+        num.textContent = String(dateObj.getDate());
+
+        const dots = document.createElement("span");
+        dots.className = "week-strip-dots";
+        for (let d = 0; d < 3; d += 1) {
+          const dot = document.createElement("span");
+          dot.className = "week-strip-dot" + (d < litDots ? " active" : "");
+          dots.appendChild(dot);
+        }
+
+        btn.append(dow, num, dots);
+        btn.addEventListener("click", () => switchDate(key));
+        strip.appendChild(btn);
+      }
+    }
+
     function renderCalendar() {
       const monthLabel = document.getElementById("calendarMonthLabel");
       const daysEl = document.getElementById("calendarDays");
@@ -1457,6 +1688,7 @@
       document.getElementById("nextDayBtn").disabled = selectedDate >= todayKey;
       document.getElementById("todayBtn").disabled = selectedDate === todayKey;
       renderCalendar();
+      renderSevenDayStrip();
     }
 
     const railButtons = Array.from(document.querySelectorAll(".rail-dot[data-target]"));
@@ -1492,9 +1724,15 @@
 
     function updateProgressPill() {
       const daily = getDaily();
+      const total = state.dailyHabits.length;
       const doneCount = state.dailyHabits.filter((habit) => daily[habit.id]).length;
-      document.getElementById("progressPill").textContent =
-        `${doneCount} of ${state.dailyHabits.length} daily habits done`;
+      const pill = document.getElementById("progressPill");
+      const allDone = total > 0 && doneCount === total;
+      pill.textContent = allDone
+        ? `All ${total} daily habits done ✨`
+        : `${doneCount} of ${total} daily habits done`;
+      pill.classList.toggle("complete", allDone);
+      renderSevenDayStrip();
     }
 
     function renderDaily() {
@@ -1586,6 +1824,23 @@
       });
     }
 
+    function renderSleepAverageHint() {
+      const hintEl = document.getElementById("sleepAvgHint");
+      if (!hintEl) return;
+      const scores = [];
+      for (let i = -6; i <= 0; i += 1) {
+        const k = addDays(selectedDate, i);
+        const val = Number(state.sleepByDate?.[k] || 0);
+        if (val >= 1 && val <= 10) scores.push(val);
+      }
+      if (!scores.length) {
+        hintEl.textContent = "";
+        return;
+      }
+      const avg = (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(1);
+      hintEl.textContent = `7-day window avg: ${avg} / 10 across ${scores.length} logged ${scores.length === 1 ? "night" : "nights"}`;
+    }
+
     function updateSleepVisuals(score) {
       const slider = document.getElementById("sleepSlider");
       const labelEl = document.getElementById("sleepRatingLabel");
@@ -1596,7 +1851,7 @@
         const pct = ((score - 1) / 9) * 100;
         slider.value = String(score);
         slider.style.setProperty("--sleep-pct", `${pct}%`);
-        labelEl.innerHTML = `<span class="sleep-rating-badge">${score} / 10</span> ${sleepLabels[score] || ""}`;
+        labelEl.innerHTML = `<span class="sleep-rating-badge">${getSleepEmoji(score)} ${score} / 10</span> ${sleepLabels[score] || ""}`;
         clearBtn.hidden = false;
       } else {
         slider.value = "5";
@@ -1604,6 +1859,7 @@
         labelEl.textContent = "1 = poor · 10 = restful";
         clearBtn.hidden = true;
       }
+      renderSleepAverageHint();
     }
 
     function renderSleepRating() {
@@ -1878,13 +2134,32 @@
       budgetInput.value = budgetVal > 0 ? budgetVal : "";
 
       const remEl = document.getElementById("weekRemainingVal");
+      const progFill = document.getElementById("spendProgressFill");
+      const progText = document.getElementById("spendProgressText");
+      const progPct = document.getElementById("spendProgressPct");
+
       if (budgetVal > 0) {
         const rem = budgetVal - totalSpent;
+        const pctRaw = (totalSpent / budgetVal) * 100;
+        const pctClamped = Math.min(100, Math.max(0, pctRaw));
+        const isOver = rem < 0;
+
         remEl.textContent = formatMoney(rem);
-        remEl.style.color = rem < 0 ? "#a63a4e" : "#657652";
+        remEl.style.color = isOver ? "#a63a4e" : "#657652";
+
+        progFill.style.width = `${pctClamped}%`;
+        progFill.classList.toggle("over", isOver);
+        progText.textContent = isOver
+          ? `Over cap by ${formatMoney(Math.abs(rem))}`
+          : `${formatMoney(rem)} left of ${formatMoney(budgetVal)} cap`;
+        progPct.textContent = `${Math.round(pctRaw)}%`;
       } else {
         remEl.textContent = "No cap set";
         remEl.style.color = "var(--muted)";
+        progFill.style.width = "0%";
+        progFill.classList.remove("over");
+        progText.textContent = "Set a weekly cap to track budget usage";
+        progPct.textContent = "";
       }
 
       const listEl = document.getElementById("expenseList");
@@ -1952,6 +2227,15 @@
     const waterAmountForm = document.getElementById("waterAmountForm");
     const waterAmountInput = document.getElementById("waterAmountInput");
 
+    function addWaterAmount(ml) {
+      const safeMl = Number(ml);
+      if (!Number.isSafeInteger(safeMl) || safeMl < 1) return;
+      const currentAmount = Number(state.waterByDate[selectedDate] || 0);
+      state.waterByDate[selectedDate] = Math.max(0, currentAmount + safeMl);
+      saveWaterHistory();
+      renderWater();
+    }
+
     function adjustWaterAmount(direction) {
       const amountToAdjust = Number(waterAmountInput.value);
       if (!Number.isSafeInteger(amountToAdjust) || amountToAdjust < 1) {
@@ -1963,6 +2247,10 @@
       saveWaterHistory();
       renderWater();
     }
+
+    document.querySelectorAll(".water-preset-btn[data-ml]").forEach((btn) => {
+      btn.addEventListener("click", () => addWaterAmount(Number(btn.dataset.ml)));
+    });
 
     waterAmountForm.addEventListener("submit", (event) => {
       event.preventDefault();
