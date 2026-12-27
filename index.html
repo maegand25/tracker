@@ -124,7 +124,7 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: flex-end;
-      gap: 12px;
+      gap: 14px;
     }
 
     .banner h1 {
@@ -139,6 +139,13 @@
       opacity: 0.92;
     }
 
+    .banner-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
     .pill {
       background: rgba(255, 255, 255, 0.18);
       backdrop-filter: blur(6px);
@@ -147,6 +154,89 @@
       border-radius: 999px;
       font-size: 0.88rem;
       font-weight: 600;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .pill.complete {
+      background: #e1eadc;
+      border-color: #c3d5ba;
+      color: #2f3b28;
+    }
+
+    .week-strip {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(40px, 1fr));
+      gap: 6px;
+      background: rgba(57, 48, 41, 0.34);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 16px;
+      padding: 7px;
+      backdrop-filter: blur(6px);
+    }
+
+    .week-strip-day {
+      border: 1px solid transparent;
+      background: rgba(255, 250, 242, 0.12);
+      color: #fffaf2;
+      border-radius: 11px;
+      padding: 6px 5px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-family: inherit;
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .week-strip-day:hover {
+      background: rgba(255, 250, 242, 0.24);
+      transform: translateY(-1px);
+    }
+
+    .week-strip-day.selected {
+      background: #fffaf2;
+      color: #3a3028;
+      border-color: #fffaf2;
+      font-weight: 700;
+    }
+
+    .week-strip-dow {
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      opacity: 0.82;
+    }
+
+    .week-strip-num {
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .week-strip-dots {
+      display: flex;
+      gap: 2px;
+      height: 5px;
+      align-items: center;
+    }
+
+    .week-strip-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: rgba(255, 250, 242, 0.35);
+    }
+
+    .week-strip-day.selected .week-strip-dot {
+      background: rgba(58, 48, 40, 0.25);
+    }
+
+    .week-strip-dot.active {
+      background: #f4e9cf;
+    }
+
+    .week-strip-day.selected .week-strip-dot.active {
+      background: #657652;
     }
 
     .date-nav {
@@ -480,7 +570,7 @@
       display: flex;
       align-items: center;
       gap: 16px;
-      margin: 12px 0 14px;
+      margin: 12px 0 12px;
     }
 
     .glass-box {
@@ -503,6 +593,29 @@
       height: 0%;
       background: linear-gradient(180deg, var(--water-fill-light) 0%, var(--water-fill) 100%);
       transition: height 0.25s ease;
+    }
+
+    .water-presets {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .water-preset-btn {
+      border: 1px solid var(--water-line);
+      background: rgba(255, 250, 242, 0.86);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .water-preset-btn:hover {
+      background: #fffaf2;
+      border-color: #73978b;
     }
 
     .water-actions,
@@ -664,6 +777,12 @@
       font-size: 0.82rem;
     }
 
+    .sleep-avg-hint {
+      margin-top: 6px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
     .sleep-clear-btn {
       border: 0;
       padding: 4px 0;
@@ -732,11 +851,16 @@
 
     .weekly-item .habit-actions { top: 50%; transform: translateY(-50%); }
 
-    /* Daily To Do Card (#1) */
-    .day-todo-card {
-      grid-column: span 12;
+    /* To Do Cards (#1 Daily + #2 General) */
+    .todo-card {
+      grid-column: span 6;
       background: linear-gradient(180deg, #faf3e8 0%, #f3e7d7 100%);
       border-color: #e4d2bc;
+    }
+
+    .general-todo-card {
+      background: linear-gradient(180deg, #f3eef6 0%, #e7dfec 100%);
+      border-color: #d7cde0;
     }
 
     .todo-meta-row {
@@ -748,6 +872,29 @@
       margin-bottom: 12px;
       font-size: 0.84rem;
       color: var(--muted);
+    }
+
+    .todo-filter-tabs {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .todo-filter-btn {
+      border: 1px solid #d4c9de;
+      background: rgba(255, 250, 242, 0.82);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .todo-filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fffaf2;
     }
 
     .todo-add-form {
@@ -768,7 +915,13 @@
       min-width: 0;
     }
 
+    .general-todo-card .todo-add-form input {
+      border-color: #d5cbe0;
+    }
+
     .todo-list {
+      max-height: 260px;
+      overflow-y: auto;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -778,13 +931,17 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       padding: 10px 12px;
       border-radius: 14px;
       background: rgba(255, 250, 242, 0.92);
       border: 1px solid #e5d6c3;
       cursor: pointer;
       font-size: 0.92rem;
+    }
+
+    .general-todo-card .todo-row {
+      border-color: #dcd3e6;
     }
 
     .todo-row-left {
@@ -811,6 +968,28 @@
     .todo-row.done .todo-text {
       text-decoration: line-through;
       color: var(--muted);
+    }
+
+    .todo-row-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .todo-move-btn {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--accent-dark);
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .todo-move-btn:hover {
+      background: var(--butter);
     }
 
     .spending-card {
@@ -842,7 +1021,7 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .spend-stat {
@@ -854,6 +1033,39 @@
 
     .spend-stat-label { font-size: 0.75rem; color: var(--muted); margin-bottom: 4px; }
     .spend-stat-val { font-size: 1.2rem; font-weight: 700; }
+
+    .spend-progress-wrap {
+      margin-bottom: 12px;
+    }
+
+    .spend-progress-track {
+      width: 100%;
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(255, 250, 242, 0.78);
+      border: 1px solid var(--spending-line);
+      overflow: hidden;
+    }
+
+    .spend-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--spending-green);
+      border-radius: 999px;
+      transition: width 0.25s ease, background-color 0.2s ease;
+    }
+
+    .spend-progress-fill.over {
+      background: #a63a4e;
+    }
+
+    .spend-progress-caption {
+      margin-top: 5px;
+      font-size: 0.75rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+    }
 
     .budget-row {
       display: flex;
@@ -973,6 +1185,17 @@
       resize: vertical;
     }
 
+    @media (max-width: 960px) {
+      .banner-right {
+        align-items: flex-start;
+        width: 100%;
+      }
+      .week-strip {
+        width: 100%;
+        grid-template-columns: repeat(7, 1fr);
+      }
+    }
+
     @media (max-width: 860px) {
       .app-shell { grid-template-columns: 1fr; }
       .rail {
@@ -981,7 +1204,7 @@
         justify-content: center;
         padding: 10px;
       }
-      .habits-card, .right-stack, .weekly-card, .spending-card, .day-todo-card, .note-card {
+      .habits-card, .right-stack, .weekly-card, .spending-card, .todo-card, .note-card {
         grid-column: span 12;
       }
     }
@@ -1005,6 +1228,7 @@
       <button class="rail-dot" type="button" data-target="weeklyCard" title="Weekly Checklist" aria-label="Jump to Weekly Checklist">📋</button>
       <button class="rail-dot" type="button" data-target="spendingCard" title="Weekly Spending" aria-label="Jump to Weekly Spending">🧺</button>
       <button class="rail-dot" type="button" data-target="dayTodoCard" title="Daily To Do" aria-label="Jump to Daily To Do">✅</button>
+      <button class="rail-dot" type="button" data-target="generalTodoCard" title="General To Do List" aria-label="Jump to General To Do List">📌</button>
       <button class="rail-dot" type="button" data-target="promiseCard" title="Promise For The Day" aria-label="Jump to Promise For The Day">💌</button>
       <button class="rail-dot" type="button" data-target="gratitudeCard" title="One Thing I'm Grateful/Happy/Lucky For" aria-label="Jump to Gratitude & Joy">🌷</button>
     </nav>
@@ -1040,7 +1264,10 @@
               <a class="date-nav-link" id="templateModeLink" href="?template=1" target="_blank" rel="noopener">Open shareable template</a>
             </div>
           </div>
-          <div class="pill" id="progressPill">0 of 6 daily habits done</div>
+          <div class="banner-right">
+            <div class="pill" id="progressPill">0 of 6 daily habits done</div>
+            <div class="week-strip" id="sevenDayStrip" aria-label="Last 7 days habit activity"></div>
+          </div>
         </div>
       </section>
 
@@ -1070,6 +1297,11 @@
               <div style="font-weight:700;margin-bottom:4px;">Steady hydration</div>
               <div id="waterRemainingLabel" style="font-size:0.84rem;color:var(--muted);">2,200 ml to your 2.2 L goal</div>
             </div>
+          </div>
+          <div class="water-presets" aria-label="Quick water amounts">
+            <button type="button" class="water-preset-btn" data-ml="150">+150 ml</button>
+            <button type="button" class="water-preset-btn" data-ml="250">+250 ml</button>
+            <button type="button" class="water-preset-btn" data-ml="500">+500 ml</button>
           </div>
           <form class="water-amount-form" id="waterAmountForm">
             <label for="waterAmountInput">Amount (ml)</label>
@@ -1111,6 +1343,7 @@
             <span id="sleepRatingLabel" aria-live="polite">1 = poor · 10 = restful</span>
             <button class="sleep-clear-btn" id="clearSleepRatingBtn" type="button" hidden>Clear</button>
           </div>
+          <div class="sleep-avg-hint" id="sleepAvgHint"></div>
         </section>
       </div>
 
@@ -1152,6 +1385,16 @@
           </div>
         </div>
 
+        <div class="spend-progress-wrap" id="spendProgressWrap">
+          <div class="spend-progress-track">
+            <div class="spend-progress-fill" id="spendProgressFill"></div>
+          </div>
+          <div class="spend-progress-caption">
+            <span id="spendProgressText">Set a weekly cap to track budget usage</span>
+            <span id="spendProgressPct"></span>
+          </div>
+        </div>
+
         <div class="budget-row">
           <span>Weekly cap (optional)</span>
           <div class="budget-input-wrap">
@@ -1169,7 +1412,7 @@
         <div class="expense-list" id="expenseList"></div>
       </section>
 
-      <section class="card day-todo-card" id="dayTodoCard">
+      <section class="card todo-card" id="dayTodoCard">
         <div class="card-head">
           <h2 id="dayTodoHeading">To Do for the Day</h2>
           <div class="water-actions">
@@ -1186,6 +1429,28 @@
           <button type="submit" class="btn-primary">+ Add task</button>
         </form>
         <div class="todo-list" id="dayTodoList"></div>
+      </section>
+
+      <section class="card todo-card general-todo-card" id="generalTodoCard">
+        <div class="card-head">
+          <h2 id="generalTodoHeading">General To Do List</h2>
+          <div class="water-actions">
+            <button class="reset-btn" id="clearCompletedGeneralTodoBtn" type="button">Clear done</button>
+          </div>
+        </div>
+        <div class="todo-meta-row">
+          <div class="todo-filter-tabs" role="group" aria-label="Filter general to-do items">
+            <button type="button" class="todo-filter-btn active" data-filter="all">All</button>
+            <button type="button" class="todo-filter-btn" data-filter="active">Active</button>
+            <button type="button" class="todo-filter-btn" data-filter="done">Done</button>
+          </div>
+          <span id="generalTodoCountLabel" aria-live="polite">0 active</span>
+        </div>
+        <form class="todo-add-form" id="generalTodoForm">
+          <input type="text" id="generalTodoInput" placeholder="Add an undated task or backlog item..." maxlength="180" required />
+          <button type="submit" class="btn-primary">+ Add</button>
+        </form>
+        <div class="todo-list" id="generalTodoList"></div>
       </section>
 
       <section class="card note-card" id="promiseCard">
@@ -1272,6 +1537,12 @@
       10: "Restful"
     };
 
+    function getSleepEmoji(score) {
+      if (score <= 3) return "😴";
+      if (score <= 7) return "🙂";
+      return "🌟";
+    }
+
     const renamedStorageKeys = {
       template_daily_habits_v1: "reset_daily_habits_v1",
       template_weekly_habits_v1: "reset_weekly_habits_v1",
@@ -1284,6 +1555,7 @@
       template_note_by_date_v1: "reset_note_by_date_v1",
       template_gratitude_by_date_v1: "reset_gratitude_by_date_v1",
       template_day_todos_v1: "reset_day_todos_v1",
+      template_general_todos_v1: "reset_general_todos_v1",
       template_weekly_v1: "reset_weekly_v1",
       template_weekly_start_v1: "reset_weekly_start_v1",
       template_weekly_history_v1: "reset_weekly_history_v1",
@@ -1309,6 +1581,7 @@
       noteByDate: JSON.parse(storage.getItem("reset_note_by_date_v1") || "{}"),
       gratitudeByDate: JSON.parse(storage.getItem("reset_gratitude_by_date_v1") || "{}"),
       dayTodosByDate: JSON.parse(storage.getItem("reset_day_todos_v1") || "{}"),
+      generalTodos: JSON.parse(storage.getItem("reset_general_todos_v1") || "[]"),
       weekly: JSON.parse(storage.getItem("reset_weekly_v1") || "{}"),
       weeklyHistoryByStart: JSON.parse(storage.getItem("reset_weekly_history_v1") || "{}"),
       activeWeek: Number(storage.getItem("reset_active_week_v1") || "1"),
@@ -1317,6 +1590,8 @@
         '{"1":{"budget":0,"items":[]},"2":{"budget":0,"items":[]},"3":{"budget":0,"items":[]},"4":{"budget":0,"items":[]}}'
       )
     };
+
+    let generalTodoFilter = "all";
 
     function saveHabitSettings() {
       storage.setItem("reset_daily_habits_v1", JSON.stringify(state.dailyHabits));
@@ -1490,6 +1765,10 @@
       storage.setItem("reset_day_todos_v1", JSON.stringify(state.dayTodosByDate));
     }
 
+    function saveGeneralTodos() {
+      storage.setItem("reset_general_todos_v1", JSON.stringify(state.generalTodos));
+    }
+
     function getDayTodos(dateKey = selectedDate) {
       if (!Array.isArray(state.dayTodosByDate[dateKey])) {
         state.dayTodosByDate[dateKey] = [];
@@ -1619,6 +1898,113 @@
       });
     }
 
+    function renderGeneralTodos() {
+      if (!Array.isArray(state.generalTodos)) state.generalTodos = [];
+      const listEl = document.getElementById("generalTodoList");
+      const countEl = document.getElementById("generalTodoCountLabel");
+      const clearDoneBtn = document.getElementById("clearCompletedGeneralTodoBtn");
+
+      const activeCount = state.generalTodos.filter((t) => !t.done).length;
+      const doneCount = state.generalTodos.length - activeCount;
+      countEl.textContent = `${activeCount} active · ${doneCount} done`;
+      clearDoneBtn.disabled = doneCount === 0;
+
+      document.querySelectorAll(".todo-filter-btn[data-filter]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.filter === generalTodoFilter);
+      });
+
+      const filtered = state.generalTodos.filter((t) => {
+        if (generalTodoFilter === "active") return !t.done;
+        if (generalTodoFilter === "done") return !!t.done;
+        return true;
+      });
+
+      listEl.innerHTML = "";
+      if (!filtered.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = generalTodoFilter === "all"
+          ? "No general tasks yet. Add ongoing errands, projects, or ideas above."
+          : `No ${generalTodoFilter} general tasks.`;
+        listEl.appendChild(empty);
+        return;
+      }
+
+      filtered.forEach((todo) => {
+        const row = document.createElement("div");
+        row.className = "todo-row" + (todo.done ? " done" : "");
+
+        const left = document.createElement("div");
+        left.className = "todo-row-left";
+
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = !!todo.done;
+        cb.setAttribute("aria-label", `Mark "${todo.text}" as ${todo.done ? "incomplete" : "complete"}`);
+
+        const textSpan = document.createElement("span");
+        textSpan.className = "todo-text";
+        textSpan.textContent = todo.text;
+
+        const toggleTodo = () => {
+          todo.done = !todo.done;
+          saveGeneralTodos();
+          renderGeneralTodos();
+        };
+
+        cb.addEventListener("change", toggleTodo);
+        row.addEventListener("click", (e) => {
+          if (e.target === cb || e.target.closest(".todo-row-actions")) return;
+          toggleTodo();
+        });
+
+        const actions = document.createElement("div");
+        actions.className = "todo-row-actions";
+
+        if (!todo.done) {
+          const moveBtn = document.createElement("button");
+          moveBtn.type = "button";
+          moveBtn.className = "todo-move-btn";
+          moveBtn.textContent = "→ Day";
+          moveBtn.title = "Copy task to selected day's To Do list";
+          moveBtn.setAttribute("aria-label", `Send "${todo.text}" to selected day`);
+          moveBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const dayList = getDayTodos(selectedDate);
+            const exists = dayList.some((item) => item.text.trim().toLowerCase() === todo.text.trim().toLowerCase());
+            if (!exists) {
+              dayList.push({
+                id: `todo-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+                text: todo.text,
+                done: false
+              });
+              saveDayTodos();
+              renderDayTodos();
+            }
+          });
+          actions.appendChild(moveBtn);
+        }
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "del-btn";
+        delBtn.title = "Delete task";
+        delBtn.setAttribute("aria-label", `Delete general task "${todo.text}"`);
+        delBtn.textContent = "✕";
+        delBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          state.generalTodos = state.generalTodos.filter((t) => t.id !== todo.id);
+          saveGeneralTodos();
+          renderGeneralTodos();
+        });
+
+        actions.appendChild(delBtn);
+        left.append(cb, textSpan);
+        row.append(left, actions);
+        listEl.appendChild(row);
+      });
+    }
+
     document.getElementById("dayTodoForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const input = document.getElementById("dayTodoInput");
@@ -1642,8 +2028,80 @@
       renderDayTodos();
     });
 
+    document.getElementById("generalTodoForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("generalTodoInput");
+      const text = input.value.trim();
+      if (!text) return;
+
+      state.generalTodos.push({
+        id: `gtodo-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        text,
+        done: false
+      });
+      saveGeneralTodos();
+      input.value = "";
+      renderGeneralTodos();
+    });
+
+    document.getElementById("clearCompletedGeneralTodoBtn").addEventListener("click", () => {
+      state.generalTodos = state.generalTodos.filter((t) => !t.done);
+      saveGeneralTodos();
+      renderGeneralTodos();
+    });
+
+    document.querySelectorAll(".todo-filter-btn[data-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        generalTodoFilter = btn.dataset.filter;
+        renderGeneralTodos();
+      });
+    });
+
     function getDaily() {
       return state.dailyByDate[selectedDate] || {};
+    }
+
+    function renderSevenDayStrip() {
+      const strip = document.getElementById("sevenDayStrip");
+      if (!strip) return;
+      strip.innerHTML = "";
+      const todayKey = getLocalDateKey(now);
+      const totalHabits = Math.max(1, state.dailyHabits.length);
+
+      for (let offset = -6; offset <= 0; offset += 1) {
+        const key = addDays(todayKey, offset);
+        const dateObj = parseLocalDate(key);
+        const dayEntries = state.dailyByDate[key] || {};
+        const doneCount = state.dailyHabits.filter((h) => dayEntries[h.id]).length;
+        const litDots = doneCount === 0 ? 0 : Math.min(3, Math.max(1, Math.ceil((doneCount / totalHabits) * 3)));
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "week-strip-day" + (key === selectedDate ? " selected" : "");
+        btn.title = `${dateObj.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })} · ${doneCount}/${state.dailyHabits.length} habits`;
+        btn.setAttribute("aria-label", btn.title);
+        btn.setAttribute("aria-pressed", String(key === selectedDate));
+
+        const dow = document.createElement("span");
+        dow.className = "week-strip-dow";
+        dow.textContent = dateObj.toLocaleDateString(undefined, { weekday: "short" }).slice(0, 2);
+
+        const num = document.createElement("span");
+        num.className = "week-strip-num";
+        num.textContent = String(dateObj.getDate());
+
+        const dots = document.createElement("span");
+        dots.className = "week-strip-dots";
+        for (let d = 0; d < 3; d += 1) {
+          const dot = document.createElement("span");
+          dot.className = "week-strip-dot" + (d < litDots ? " active" : "");
+          dots.appendChild(dot);
+        }
+
+        btn.append(dow, num, dots);
+        btn.addEventListener("click", () => switchDate(key));
+        strip.appendChild(btn);
+      }
     }
 
     function renderCalendar() {
@@ -1726,6 +2184,7 @@
       document.getElementById("nextDayBtn").disabled = selectedDate >= todayKey;
       document.getElementById("todayBtn").disabled = selectedDate === todayKey;
       renderCalendar();
+      renderSevenDayStrip();
     }
 
     const railButtons = Array.from(document.querySelectorAll(".rail-dot[data-target]"));
@@ -1761,9 +2220,15 @@
 
     function updateProgressPill() {
       const daily = getDaily();
+      const total = state.dailyHabits.length;
       const doneCount = state.dailyHabits.filter((habit) => daily[habit.id]).length;
-      document.getElementById("progressPill").textContent =
-        `${doneCount} of ${state.dailyHabits.length} daily habits done`;
+      const pill = document.getElementById("progressPill");
+      const allDone = total > 0 && doneCount === total;
+      pill.textContent = allDone
+        ? `All ${total} daily habits done ✨`
+        : `${doneCount} of ${total} daily habits done`;
+      pill.classList.toggle("complete", allDone);
+      renderSevenDayStrip();
     }
 
     function renderDaily() {
@@ -1855,6 +2320,23 @@
       });
     }
 
+    function renderSleepAverageHint() {
+      const hintEl = document.getElementById("sleepAvgHint");
+      if (!hintEl) return;
+      const scores = [];
+      for (let i = -6; i <= 0; i += 1) {
+        const k = addDays(selectedDate, i);
+        const val = Number(state.sleepByDate?.[k] || 0);
+        if (val >= 1 && val <= 10) scores.push(val);
+      }
+      if (!scores.length) {
+        hintEl.textContent = "";
+        return;
+      }
+      const avg = (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(1);
+      hintEl.textContent = `7-day window avg: ${avg} / 10 across ${scores.length} logged ${scores.length === 1 ? "night" : "nights"}`;
+    }
+
     function updateSleepVisuals(score) {
       const slider = document.getElementById("sleepSlider");
       const labelEl = document.getElementById("sleepRatingLabel");
@@ -1865,7 +2347,7 @@
         const pct = ((score - 1) / 9) * 100;
         slider.value = String(score);
         slider.style.setProperty("--sleep-pct", `${pct}%`);
-        labelEl.innerHTML = `<span class="sleep-rating-badge">${score} / 10</span> ${sleepLabels[score] || ""}`;
+        labelEl.innerHTML = `<span class="sleep-rating-badge">${getSleepEmoji(score)} ${score} / 10</span> ${sleepLabels[score] || ""}`;
         clearBtn.hidden = false;
       } else {
         slider.value = "5";
@@ -1873,6 +2355,7 @@
         labelEl.textContent = "1 = poor · 10 = restful";
         clearBtn.hidden = true;
       }
+      renderSleepAverageHint();
     }
 
     function renderSleepRating() {
@@ -2147,13 +2630,32 @@
       budgetInput.value = budgetVal > 0 ? budgetVal : "";
 
       const remEl = document.getElementById("weekRemainingVal");
+      const progFill = document.getElementById("spendProgressFill");
+      const progText = document.getElementById("spendProgressText");
+      const progPct = document.getElementById("spendProgressPct");
+
       if (budgetVal > 0) {
         const rem = budgetVal - totalSpent;
+        const pctRaw = (totalSpent / budgetVal) * 100;
+        const pctClamped = Math.min(100, Math.max(0, pctRaw));
+        const isOver = rem < 0;
+
         remEl.textContent = formatMoney(rem);
-        remEl.style.color = rem < 0 ? "#a63a4e" : "#657652";
+        remEl.style.color = isOver ? "#a63a4e" : "#657652";
+
+        progFill.style.width = `${pctClamped}%`;
+        progFill.classList.toggle("over", isOver);
+        progText.textContent = isOver
+          ? `Over cap by ${formatMoney(Math.abs(rem))}`
+          : `${formatMoney(rem)} left of ${formatMoney(budgetVal)} cap`;
+        progPct.textContent = `${Math.round(pctRaw)}%`;
       } else {
         remEl.textContent = "No cap set";
         remEl.style.color = "var(--muted)";
+        progFill.style.width = "0%";
+        progFill.classList.remove("over");
+        progText.textContent = "Set a weekly cap to track budget usage";
+        progPct.textContent = "";
       }
 
       const listEl = document.getElementById("expenseList");
@@ -2221,6 +2723,15 @@
     const waterAmountForm = document.getElementById("waterAmountForm");
     const waterAmountInput = document.getElementById("waterAmountInput");
 
+    function addWaterAmount(ml) {
+      const safeMl = Number(ml);
+      if (!Number.isSafeInteger(safeMl) || safeMl < 1) return;
+      const currentAmount = Number(state.waterByDate[selectedDate] || 0);
+      state.waterByDate[selectedDate] = Math.max(0, currentAmount + safeMl);
+      saveWaterHistory();
+      renderWater();
+    }
+
     function adjustWaterAmount(direction) {
       const amountToAdjust = Number(waterAmountInput.value);
       if (!Number.isSafeInteger(amountToAdjust) || amountToAdjust < 1) {
@@ -2232,6 +2743,10 @@
       saveWaterHistory();
       renderWater();
     }
+
+    document.querySelectorAll(".water-preset-btn[data-ml]").forEach((btn) => {
+      btn.addEventListener("click", () => addWaterAmount(Number(btn.dataset.ml)));
+    });
 
     waterAmountForm.addEventListener("submit", (event) => {
       event.preventDefault();
@@ -2335,6 +2850,7 @@
     renderWeekly();
     renderSpending();
     renderDayTodos();
+    renderGeneralTodos();
     syncActiveRailOnScroll();
     scheduleWeeklyReset();
     document.addEventListener("visibilitychange", () => {
