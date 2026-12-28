@@ -719,7 +719,6 @@
       font-weight: 700;
     }
 
-    /* Interactive Sleep Slider */
     .sleep-slider-wrap {
       margin-top: 12px;
       padding: 6px 2px 2px;
@@ -879,7 +878,6 @@
 
     .weekly-item .habit-actions { top: 50%; transform: translateY(-50%); }
 
-    /* To Do Cards (#1 Daily + #2 General) */
     .todo-card {
       grid-column: span 6;
       background: linear-gradient(180deg, #faf3e8 0%, #f3e7d7 100%);
@@ -1020,7 +1018,6 @@
       background: var(--butter);
     }
 
-    /* Meal Guide Card (#3) */
     .meal-guide-card {
       grid-column: span 12;
       background: linear-gradient(180deg, #f8f1e5 0%, #efe3cf 100%);
@@ -1962,7 +1959,6 @@
 
     let viewedWeeklyStart = getWeekStartKey(new Date());
 
-    // Preserve entries saved before date history was added.
     const legacyDaily = JSON.parse(storage.getItem("reset_daily_v1") || "{}");
     const legacyWater = Number(storage.getItem("reset_water_v1") || "0");
     if (storage.getItem("reset_water_ml_by_date_v1") === null) {
@@ -2147,7 +2143,7 @@
         empty.style.gridColumn = "1 / -1";
         empty.textContent = state.mealGuide.length
           ? "No recipes match your current search or filter."
-          : "No recipes saved yet. Click \"+ Add recipe\" to save meals from your notes, websites, Instagram, or TikTok.";
+          : 'No recipes saved yet. Click "+ Add recipe" to save meals from your notes, websites, Instagram, or TikTok.';
         gridEl.appendChild(empty);
         return;
       }
@@ -2221,4 +2217,1290 @@
         card.addEventListener("click", () => openRecipeView(recipe.id));
         card.addEventListener("keydown", (e) => {
           if (e.key === "Enter" || e.key === " ") {
-            e.
+            e.preventDefault();
+            openRecipeView(recipe.id);
+          }
+        });
+        gridEl.appendChild(card);
+      });
+    }
+
+    const recipeFormDialog = document.getElementById("recipeFormDialog");
+    const recipeForm = document.getElementById("recipeForm");
+    const recipeTitleInput = document.getElementById("recipeTitleInput");
+    const recipeTagSelect = document.getElementById("recipeTagSelect");
+    const recipeUrlInput = document.getElementById("recipeUrlInput");
+    const recipeIngredientsInput = document.getElementById("recipeIngredientsInput");
+    const recipeNotesInput = document.getElementById("recipeNotesInput");
+    const recipeLinkPreview = document.getElementById("recipeLinkPreview");
+    const recipeSourceBadge = document.getElementById("recipeSourceBadge");
+    const recipePreviewLink = document.getElementById("recipePreviewLink");
+
+    function updateRecipeLinkPreview() {
+      const safe = sanitizeHttpUrl(recipeUrlInput.value);
+      if (!safe) {
+        recipeLinkPreview.hidden = true;
+        return;
+      }
+      const detected = detectSourceType(safe) || "Website";
+      recipeSourceBadge.textContent = detected;
+      recipeSourceBadge.className = `recipe-source-badge ${detected.toLowerCase()}`;
+      recipePreviewLink.href = safe;
+      recipeLinkPreview.hidden = false;
+    }
+
+    recipeUrlInput.addEventListener("input", updateRecipeLinkPreview);
+
+    function openRecipeFormDialog(recipeId = null) {
+      editingRecipeId = recipeId;
+      const existing = recipeId ? state.mealGuide.find((r) => r.id === recipeId) : null;
+      document.getElementById("recipeFormDialogTitle").textContent = existing ? "Edit recipe" : "Add recipe";
+      recipeTitleInput.value = existing?.title || "";
+      recipeTagSelect.value = existing?.tag || "Quick Dinner";
+      recipeUrlInput.value = existing?.url || "";
+      recipeIngredientsInput.value = existing?.ingredients || "";
+      recipeNotesInput.value = existing?.notes || "";
+      updateRecipeLinkPreview();
+      recipeFormDialog.showModal();
+      recipeTitleInput.focus();
+    }
+
+    recipeForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const title = recipeTitleInput.value.trim();
+      if (!title) return;
+      const url = sanitizeHttpUrl(recipeUrlInput.value);
+      const sourceType = detectSourceType(url);
+      const tag = recipeTagSelect.value || "Other";
+      const ingredients = recipeIngredientsInput.value.trim();
+      const notes = recipeNotesInput.value.trim();
+
+      if (editingRecipeId) {
+        const idx = state.mealGuide.findIndex((r) => r.id === editingRecipeId);
+        if (idx !== -1) {
+          state.mealGuide[idx] = {
+            ...state.mealGuide[idx],
+            title,
+            url,
+            sourceType,
+            tag,
+            ingredients,
+            notes
+          };
+        }
+      } else {
+        state.mealGuide.unshift({
+          id: `recipe-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          title,
+          url,
+          sourceType,
+          tag,
+          ingredients,
+          notes
+        });
+      }
+
+      saveMealGuide();
+      recipeFormDialog.close();
+      editingRecipeId = null;
+      renderMealGuide();
+    });
+
+    document.getElementById("openAddRecipeBtn").addEventListener("click", () => openRecipeFormDialog(null));
+    document.getElementById("cancelRecipeBtn").addEventListener("click", () => recipeFormDialog.close());
+
+    const recipeViewDialog = document.getElementById("recipeViewDialog");
+
+    function openRecipeView(recipeId) {
+      const recipe = state.mealGuide.find((r) => r.id === recipeId);
+      if (!recipe) return;
+      viewingRecipeId = recipe.id;
+
+      document.getElementById("recipeViewTitle").textContent = recipe.title;
+      const metaEl = document.getElementById("recipeViewMeta");
+      metaEl.innerHTML = "";
+      const tagSpan = document.createElement("span");
+      tagSpan.className = "recipe-badge";
+      tagSpan.textContent = recipe.tag || "Other";
+      metaEl.appendChild(tagSpan);
+
+      if (recipe.sourceType) {
+        const srcSpan = document.createElement("span");
+        srcSpan.className = `recipe-source-badge ${recipe.sourceType.toLowerCase()}`;
+        srcSpan.textContent = recipe.sourceType;
+        metaEl.appendChild(srcSpan);
+      }
+
+      const linkWrap = document.getElementById("recipeViewLinkWrap");
+      const linkEl = document.getElementById("recipeViewLink");
+      if (recipe.url) {
+        linkWrap.hidden = false;
+        linkEl.href = recipe.url;
+        linkEl.textContent = `${recipe.url} ↗`;
+      } else {
+        linkWrap.hidden = true;
+      }
+
+      const ingWrap = document.getElementById("recipeViewIngredientsWrap");
+      const ingBox = document.getElementById("recipeViewIngredients");
+      const copyBtn = document.getElementById("copyIngredientsToTodoBtn");
+      if ((recipe.ingredients || "").trim()) {
+        ingWrap.hidden = false;
+        ingBox.textContent = recipe.ingredients.trim();
+        copyBtn.hidden = false;
+      } else {
+        ingWrap.hidden = true;
+        copyBtn.hidden = true;
+      }
+
+      const notesWrap = document.getElementById("recipeViewNotesWrap");
+      const notesBox = document.getElementById("recipeViewNotes");
+      if ((recipe.notes || "").trim()) {
+        notesWrap.hidden = false;
+        notesBox.textContent = recipe.notes.trim();
+      } else {
+        notesWrap.hidden = true;
+      }
+
+      recipeViewDialog.showModal();
+    }
+
+    document.getElementById("closeRecipeViewBtn").addEventListener("click", () => recipeViewDialog.close());
+
+    document.getElementById("editRecipeFromViewBtn").addEventListener("click", () => {
+      const id = viewingRecipeId;
+      recipeViewDialog.close();
+      if (id) openRecipeFormDialog(id);
+    });
+
+    document.getElementById("deleteRecipeFromViewBtn").addEventListener("click", () => {
+      if (!viewingRecipeId) return;
+      if (!window.confirm("Delete this recipe from your Meal Guide?")) return;
+      state.mealGuide = state.mealGuide.filter((r) => r.id !== viewingRecipeId);
+      saveMealGuide();
+      viewingRecipeId = null;
+      recipeViewDialog.close();
+      renderMealGuide();
+    });
+
+    document.getElementById("copyIngredientsToTodoBtn").addEventListener("click", () => {
+      const recipe = state.mealGuide.find((r) => r.id === viewingRecipeId);
+      if (!recipe) return;
+      const lines = (recipe.ingredients || "")
+        .split(/\r?\n/)
+        .map((line) => line.replace(/^[-*•]\s*/, "").trim())
+        .filter(Boolean);
+      let added = 0;
+      lines.forEach((line) => {
+        if (addGeneralTodoItem(`${line} (${recipe.title})`)) added += 1;
+      });
+      renderGeneralTodos();
+      const btn = document.getElementById("copyIngredientsToTodoBtn");
+      const prevLabel = btn.textContent;
+      btn.textContent = added > 0 ? `Added ${added} to General To Do ✓` : "Already on General To Do";
+      window.setTimeout(() => { btn.textContent = prevLabel; }, 1600);
+    });
+
+    document.querySelectorAll("#mealTagTabs .meal-tag-btn[data-tag]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeMealTag = btn.dataset.tag;
+        renderMealGuide();
+      });
+    });
+
+    document.getElementById("mealSearchInput").addEventListener("input", (e) => {
+      mealSearchQuery = e.target.value;
+      renderMealGuide();
+    });
+
+    function getDayTodos(dateKey = selectedDate) {
+      if (!Array.isArray(state.dayTodosByDate[dateKey])) {
+        state.dayTodosByDate[dateKey] = [];
+      }
+      return state.dayTodosByDate[dateKey];
+    }
+
+    function findPreviousUnfinishedSource() {
+      const priorDates = Object.keys(state.dayTodosByDate)
+        .filter((key) => key < selectedDate)
+        .sort()
+        .reverse();
+
+      for (const dateKey of priorDates) {
+        const items = Array.isArray(state.dayTodosByDate[dateKey]) ? state.dayTodosByDate[dateKey] : [];
+        const unfinished = items.filter((item) => !item.done);
+        if (unfinished.length) {
+          return { sourceDate: dateKey, unfinished };
+        }
+      }
+      return null;
+    }
+
+    function renderDayTodos() {
+      const listEl = document.getElementById("dayTodoList");
+      const dateLabelEl = document.getElementById("dayTodoDateLabel");
+      const countLabelEl = document.getElementById("dayTodoCountLabel");
+      const clearDoneBtn = document.getElementById("clearCompletedTodoBtn");
+      const pullBtn = document.getElementById("pullUnfinishedTodoBtn");
+
+      const todos = getDayTodos(selectedDate);
+      const doneCount = todos.filter((t) => t.done).length;
+      const dateObj = parseLocalDate(selectedDate);
+      const todayKey = getLocalDateKey(now);
+
+      dateLabelEl.textContent = selectedDate === todayKey
+        ? `Today · ${dateObj.toLocaleDateString(undefined, { month: "short", day: "numeric" })}`
+        : dateObj.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+
+      countLabelEl.textContent = `${doneCount} of ${todos.length} done`;
+      clearDoneBtn.disabled = doneCount === 0;
+
+      const prevSource = findPreviousUnfinishedSource();
+      if (prevSource) {
+        const srcLabel = parseLocalDate(prevSource.sourceDate).toLocaleDateString(undefined, {
+          month: "short",
+          day: "numeric"
+        });
+        pullBtn.hidden = false;
+        pullBtn.textContent = `Pull ${prevSource.unfinished.length} unfinished from ${srcLabel}`;
+        pullBtn.onclick = () => {
+          const current = getDayTodos(selectedDate);
+          const existingTexts = new Set(current.map((t) => t.text.trim().toLowerCase()));
+          prevSource.unfinished.forEach((item) => {
+            if (!existingTexts.has(item.text.trim().toLowerCase())) {
+              current.push({
+                id: `todo-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+                text: item.text,
+                done: false
+              });
+            }
+          });
+          state.dayTodosByDate[prevSource.sourceDate] = state.dayTodosByDate[prevSource.sourceDate].filter(
+            (item) => item.done
+          );
+          saveDayTodos();
+          renderDayTodos();
+        };
+      } else {
+        pullBtn.hidden = true;
+        pullBtn.onclick = null;
+      }
+
+      listEl.innerHTML = "";
+      if (!todos.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = "No tasks for this day yet. Add one above.";
+        listEl.appendChild(empty);
+        return;
+      }
+
+      todos.forEach((todo) => {
+        const row = document.createElement("div");
+        row.className = "todo-row" + (todo.done ? " done" : "");
+
+        const left = document.createElement("div");
+        left.className = "todo-row-left";
+
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = !!todo.done;
+        cb.setAttribute("aria-label", `Mark "${todo.text}" as ${todo.done ? "incomplete" : "complete"}`);
+
+        const textSpan = document.createElement("span");
+        textSpan.className = "todo-text";
+        textSpan.textContent = todo.text;
+
+        const toggleTodo = () => {
+          todo.done = !todo.done;
+          saveDayTodos();
+          renderDayTodos();
+        };
+
+        cb.addEventListener("change", toggleTodo);
+        row.addEventListener("click", (e) => {
+          if (e.target === cb || e.target.closest(".del-btn")) return;
+          toggleTodo();
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "del-btn";
+        delBtn.title = "Delete task";
+        delBtn.setAttribute("aria-label", `Delete task "${todo.text}"`);
+        delBtn.textContent = "✕";
+        delBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          state.dayTodosByDate[selectedDate] = getDayTodos(selectedDate).filter((t) => t.id !== todo.id);
+          saveDayTodos();
+          renderDayTodos();
+        });
+
+        left.append(cb, textSpan);
+        row.append(left, delBtn);
+        listEl.appendChild(row);
+      });
+    }
+
+    function renderGeneralTodos() {
+      if (!Array.isArray(state.generalTodos)) state.generalTodos = [];
+      const listEl = document.getElementById("generalTodoList");
+      const countEl = document.getElementById("generalTodoCountLabel");
+      const clearDoneBtn = document.getElementById("clearCompletedGeneralTodoBtn");
+
+      const activeCount = state.generalTodos.filter((t) => !t.done).length;
+      const doneCount = state.generalTodos.length - activeCount;
+      countEl.textContent = `${activeCount} active · ${doneCount} done`;
+      clearDoneBtn.disabled = doneCount === 0;
+
+      document.querySelectorAll(".todo-filter-btn[data-filter]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.filter === generalTodoFilter);
+      });
+
+      const filtered = state.generalTodos.filter((t) => {
+        if (generalTodoFilter === "active") return !t.done;
+        if (generalTodoFilter === "done") return !!t.done;
+        return true;
+      });
+
+      listEl.innerHTML = "";
+      if (!filtered.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = generalTodoFilter === "all"
+          ? "No general tasks yet. Add ongoing errands, projects, or ideas above."
+          : `No ${generalTodoFilter} general tasks.`;
+        listEl.appendChild(empty);
+        return;
+      }
+
+      filtered.forEach((todo) => {
+        const row = document.createElement("div");
+        row.className = "todo-row" + (todo.done ? " done" : "");
+
+        const left = document.createElement("div");
+        left.className = "todo-row-left";
+
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = !!todo.done;
+        cb.setAttribute("aria-label", `Mark "${todo.text}" as ${todo.done ? "incomplete" : "complete"}`);
+
+        const textSpan = document.createElement("span");
+        textSpan.className = "todo-text";
+        textSpan.textContent = todo.text;
+
+        const toggleTodo = () => {
+          todo.done = !todo.done;
+          saveGeneralTodos();
+          renderGeneralTodos();
+        };
+
+        cb.addEventListener("change", toggleTodo);
+        row.addEventListener("click", (e) => {
+          if (e.target === cb || e.target.closest(".todo-row-actions")) return;
+          toggleTodo();
+        });
+
+        const actions = document.createElement("div");
+        actions.className = "todo-row-actions";
+
+        if (!todo.done) {
+          const moveBtn = document.createElement("button");
+          moveBtn.type = "button";
+          moveBtn.className = "todo-move-btn";
+          moveBtn.textContent = "→ Day";
+          moveBtn.title = "Copy task to selected day's To Do list";
+          moveBtn.setAttribute("aria-label", `Send "${todo.text}" to selected day`);
+          moveBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const dayList = getDayTodos(selectedDate);
+            const exists = dayList.some((item) => item.text.trim().toLowerCase() === todo.text.trim().toLowerCase());
+            if (!exists) {
+              dayList.push({
+                id: `todo-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+                text: todo.text,
+                done: false
+              });
+              saveDayTodos();
+              renderDayTodos();
+            }
+          });
+          actions.appendChild(moveBtn);
+        }
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "del-btn";
+        delBtn.title = "Delete task";
+        delBtn.setAttribute("aria-label", `Delete general task "${todo.text}"`);
+        delBtn.textContent = "✕";
+        delBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          state.generalTodos = state.generalTodos.filter((t) => t.id !== todo.id);
+          saveGeneralTodos();
+          renderGeneralTodos();
+        });
+
+        actions.appendChild(delBtn);
+        left.append(cb, textSpan);
+        row.append(left, actions);
+        listEl.appendChild(row);
+      });
+    }
+
+    document.getElementById("dayTodoForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("dayTodoInput");
+      const text = input.value.trim();
+      if (!text) return;
+
+      const list = getDayTodos(selectedDate);
+      list.push({
+        id: `todo-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        text,
+        done: false
+      });
+      saveDayTodos();
+      input.value = "";
+      renderDayTodos();
+    });
+
+    document.getElementById("clearCompletedTodoBtn").addEventListener("click", () => {
+      state.dayTodosByDate[selectedDate] = getDayTodos(selectedDate).filter((t) => !t.done);
+      saveDayTodos();
+      renderDayTodos();
+    });
+
+    document.getElementById("generalTodoForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("generalTodoInput");
+      const text = input.value.trim();
+      if (!text) return;
+
+      state.generalTodos.push({
+        id: `gtodo-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        text,
+        done: false
+      });
+      saveGeneralTodos();
+      input.value = "";
+      renderGeneralTodos();
+    });
+
+    document.getElementById("clearCompletedGeneralTodoBtn").addEventListener("click", () => {
+      state.generalTodos = state.generalTodos.filter((t) => !t.done);
+      saveGeneralTodos();
+      renderGeneralTodos();
+    });
+
+    document.querySelectorAll(".todo-filter-btn[data-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        generalTodoFilter = btn.dataset.filter;
+        renderGeneralTodos();
+      });
+    });
+
+    function getDaily() {
+      return state.dailyByDate[selectedDate] || {};
+    }
+
+    function renderSevenDayStrip() {
+      const strip = document.getElementById("sevenDayStrip");
+      if (!strip) return;
+      strip.innerHTML = "";
+      const todayKey = getLocalDateKey(now);
+      const totalHabits = Math.max(1, state.dailyHabits.length);
+
+      for (let offset = -6; offset <= 0; offset += 1) {
+        const key = addDays(todayKey, offset);
+        const dateObj = parseLocalDate(key);
+        const dayEntries = state.dailyByDate[key] || {};
+        const doneCount = state.dailyHabits.filter((h) => dayEntries[h.id]).length;
+        const litDots = doneCount === 0 ? 0 : Math.min(3, Math.max(1, Math.ceil((doneCount / totalHabits) * 3)));
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "week-strip-day" + (key === selectedDate ? " selected" : "");
+        btn.title = `${dateObj.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })} · ${doneCount}/${state.dailyHabits.length} habits`;
+        btn.setAttribute("aria-label", btn.title);
+        btn.setAttribute("aria-pressed", String(key === selectedDate));
+
+        const dow = document.createElement("span");
+        dow.className = "week-strip-dow";
+        dow.textContent = dateObj.toLocaleDateString(undefined, { weekday: "short" }).slice(0, 2);
+
+        const num = document.createElement("span");
+        num.className = "week-strip-num";
+        num.textContent = String(dateObj.getDate());
+
+        const dots = document.createElement("span");
+        dots.className = "week-strip-dots";
+        for (let d = 0; d < 3; d += 1) {
+          const dot = document.createElement("span");
+          dot.className = "week-strip-dot" + (d < litDots ? " active" : "");
+          dots.appendChild(dot);
+        }
+
+        btn.append(dow, num, dots);
+        btn.addEventListener("click", () => switchDate(key));
+        strip.appendChild(btn);
+      }
+    }
+
+    function renderCalendar() {
+      const monthLabel = document.getElementById("calendarMonthLabel");
+      const daysEl = document.getElementById("calendarDays");
+      const year = calendarMonth.getFullYear();
+      const month = calendarMonth.getMonth();
+      const todayKey = getLocalDateKey(now);
+      const currentMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+
+      monthLabel.textContent = calendarMonth.toLocaleDateString(undefined, {
+        month: "long",
+        year: "numeric"
+      });
+      document.getElementById("nextMonthBtn").disabled =
+        calendarMonth.getTime() >= currentMonth.getTime();
+
+      daysEl.innerHTML = "";
+      const firstWeekday = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+      for (let blank = 0; blank < firstWeekday; blank += 1) {
+        const empty = document.createElement("span");
+        empty.className = "calendar-empty";
+        empty.setAttribute("aria-hidden", "true");
+        daysEl.appendChild(empty);
+      }
+
+      for (let day = 1; day <= daysInMonth; day += 1) {
+        const date = new Date(year, month, day);
+        const dateKey = getLocalDateKey(date);
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "calendar-day";
+        if (dateKey === selectedDate) button.classList.add("selected");
+        if (dateKey === todayKey) button.classList.add("today");
+        button.textContent = String(day);
+        button.setAttribute("aria-label", date.toLocaleDateString(undefined, {
+          month: "long",
+          day: "numeric",
+          year: "numeric"
+        }));
+        button.setAttribute("aria-pressed", String(dateKey === selectedDate));
+        button.disabled = dateKey > todayKey;
+        button.addEventListener("click", () => {
+          switchDate(dateKey);
+          document.getElementById("calendarPopover").hidden = true;
+          document.getElementById("calendarToggle").setAttribute("aria-expanded", "false");
+        });
+        daysEl.appendChild(button);
+      }
+    }
+
+    function renderDateHeader() {
+      const date = parseLocalDate(selectedDate);
+      const todayKey = getLocalDateKey(now);
+      const hour = now.getHours();
+      const timeGreeting = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+      const dateLabel = date.toLocaleDateString(undefined, {
+        weekday: "long",
+        month: "long",
+        day: "numeric",
+        year: "numeric"
+      });
+
+      document.getElementById("greeting").textContent =
+        isTemplateMode
+          ? "Life & Habit Tracker · Template"
+          : selectedDate === todayKey
+            ? `${timeGreeting} · Life & Habit Tracker`
+            : `Life & Habit Tracker · ${dateLabel}`;
+      document.getElementById("dateSubline").textContent =
+        dateLabel + (isTemplateMode
+          ? " — a reusable template; your entries stay in this browser."
+          : " — one small promise at a time.");
+
+      const dateInput = document.getElementById("dashboardDate");
+      dateInput.value = selectedDate;
+      dateInput.max = todayKey;
+      document.getElementById("nextDayBtn").disabled = selectedDate >= todayKey;
+      document.getElementById("todayBtn").disabled = selectedDate === todayKey;
+      renderCalendar();
+      renderSevenDayStrip();
+    }
+
+    const railButtons = Array.from(document.querySelectorAll(".rail-dot[data-target]"));
+
+    function setActiveRailButton(targetId) {
+      railButtons.forEach((button) => {
+        button.classList.toggle("active", button.dataset.target === targetId);
+      });
+    }
+
+    function scrollToCard(id) {
+      setActiveRailButton(id);
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    railButtons.forEach((button) => {
+      button.addEventListener("click", () => scrollToCard(button.dataset.target));
+    });
+
+    function syncActiveRailOnScroll() {
+      const offset = 110;
+      let currentId = railButtons[0]?.dataset.target || "topBanner";
+      railButtons.forEach((button) => {
+        const section = document.getElementById(button.dataset.target);
+        if (section && section.getBoundingClientRect().top <= offset) {
+          currentId = button.dataset.target;
+        }
+      });
+      setActiveRailButton(currentId);
+    }
+
+    window.addEventListener("scroll", syncActiveRailOnScroll, { passive: true });
+
+    function updateProgressPill() {
+      const daily = getDaily();
+      const total = state.dailyHabits.length;
+      const doneCount = state.dailyHabits.filter((habit) => daily[habit.id]).length;
+      const pill = document.getElementById("progressPill");
+      const allDone = total > 0 && doneCount === total;
+      pill.textContent = allDone
+        ? `All ${total} daily habits done ✨`
+        : `${doneCount} of ${total} daily habits done`;
+      pill.classList.toggle("complete", allDone);
+      renderSevenDayStrip();
+    }
+
+    function renderDaily() {
+      const grid = document.getElementById("tilesGrid");
+      grid.innerHTML = "";
+      const daily = getDaily();
+      if (!state.dailyHabits.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = "No daily habits yet. Add one to get started.";
+        grid.appendChild(empty);
+      }
+      state.dailyHabits.forEach((habit, idx) => {
+        const isDone = !!daily[habit.id];
+        const wrap = document.createElement("div");
+        wrap.className = "habit-tile-wrap";
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `habit-tile ${habit.color || "t-peach"}` + (isDone ? " done" : "");
+        btn.setAttribute("aria-pressed", String(isDone));
+        const top = document.createElement("div");
+        top.className = "tile-top";
+        const label = document.createElement("span");
+        label.textContent = `HABIT ${String(idx + 1).padStart(2, "0")}`;
+        const badge = document.createElement("span");
+        badge.className = "check-badge";
+        badge.textContent = isDone ? "✓" : "";
+        top.append(label, badge);
+        const content = document.createElement("div");
+        const title = document.createElement("div");
+        title.className = "tile-title";
+        title.textContent = habit.title;
+        content.appendChild(title);
+        if (habit.sub) {
+          const sub = document.createElement("div");
+          sub.className = "tile-sub";
+          sub.textContent = habit.sub;
+          content.appendChild(sub);
+        }
+        btn.append(top, content);
+        btn.addEventListener("click", () => {
+          const dailyForDate = getDaily();
+          dailyForDate[habit.id] = !dailyForDate[habit.id];
+          state.dailyByDate[selectedDate] = dailyForDate;
+          saveDailyHistory();
+          renderDaily();
+          updateProgressPill();
+        });
+        const actions = document.createElement("div");
+        actions.className = "habit-actions";
+        actions.append(
+          createHabitAction("Edit", "Edit habit", () => openHabitDialog("daily", habit.id), "habit-edit-btn"),
+          createHabitAction("×", "Remove habit", () => removeHabit("daily", habit.id), "habit-delete-btn")
+        );
+        wrap.append(btn, actions);
+        grid.appendChild(wrap);
+      });
+      updateProgressPill();
+    }
+
+    function renderWater() {
+      const amount = Math.max(0, Number(state.waterByDate[selectedDate] || 0));
+      state.waterByDate[selectedDate] = amount;
+      saveWaterHistory();
+      document.getElementById("waterCountLabel").textContent =
+        `${amount.toLocaleString()} / 2,200 ml`;
+      document.getElementById("waterRemainingLabel").textContent =
+        amount >= 2200
+          ? `Goal reached! ${amount.toLocaleString()} ml (${(amount / 1000).toFixed(2)} L)`
+          : `${(2200 - amount).toLocaleString()} ml to your 2.2 L goal`;
+      document.getElementById("glassFill").style.height = `${Math.min(100, (amount / 2200) * 100)}%`;
+    }
+
+    function renderMoods() {
+      const row = document.getElementById("moodRow");
+      row.innerHTML = "";
+      const selectedMood = state.moodByDate[selectedDate] || "";
+      moods.forEach((m) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "mood-btn" + (selectedMood === m.label ? " selected" : "");
+        b.innerHTML = `<span>${m.emoji}</span><span>${m.label}</span>`;
+        b.addEventListener("click", () => {
+          state.moodByDate[selectedDate] = m.label;
+          saveMoodHistory();
+          renderMoods();
+        });
+        row.appendChild(b);
+      });
+    }
+
+    function renderSleepAverageHint() {
+      const hintEl = document.getElementById("sleepAvgHint");
+      if (!hintEl) return;
+      const scores = [];
+      for (let i = -6; i <= 0; i += 1) {
+        const k = addDays(selectedDate, i);
+        const val = Number(state.sleepByDate?.[k] || 0);
+        if (val >= 1 && val <= 10) scores.push(val);
+      }
+      if (!scores.length) {
+        hintEl.textContent = "";
+        return;
+      }
+      const avg = (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(1);
+      hintEl.textContent = `7-day window avg: ${avg} / 10 across ${scores.length} logged ${scores.length === 1 ? "night" : "nights"}`;
+    }
+
+    function updateSleepVisuals(score) {
+      const slider = document.getElementById("sleepSlider");
+      const labelEl = document.getElementById("sleepRatingLabel");
+      const clearBtn = document.getElementById("clearSleepRatingBtn");
+      if (!slider || !labelEl || !clearBtn) return;
+
+      if (score >= 1 && score <= 10) {
+        const pct = ((score - 1) / 9) * 100;
+        slider.value = String(score);
+        slider.style.setProperty("--sleep-pct", `${pct}%`);
+        labelEl.innerHTML = `<span class="sleep-rating-badge">${getSleepEmoji(score)} ${score} / 10</span> ${sleepLabels[score] || ""}`;
+        clearBtn.hidden = false;
+      } else {
+        slider.value = "5";
+        slider.style.setProperty("--sleep-pct", "0%");
+        labelEl.textContent = "1 = poor · 10 = restful";
+        clearBtn.hidden = true;
+      }
+      renderSleepAverageHint();
+    }
+
+    function renderSleepRating() {
+      const saved = Number(state.sleepByDate?.[selectedDate] || 0);
+      updateSleepVisuals(saved);
+    }
+
+    const sleepSliderEl = document.getElementById("sleepSlider");
+    if (sleepSliderEl) {
+      sleepSliderEl.addEventListener("input", () => {
+        const val = Number(sleepSliderEl.value);
+        if (!state.sleepByDate) state.sleepByDate = {};
+        state.sleepByDate[selectedDate] = val;
+        updateSleepVisuals(val);
+      });
+
+      sleepSliderEl.addEventListener("change", () => {
+        saveSleepHistory();
+      });
+    }
+
+    document.getElementById("clearSleepRatingBtn").addEventListener("click", () => {
+      if (state.sleepByDate) {
+        delete state.sleepByDate[selectedDate];
+        saveSleepHistory();
+      }
+      updateSleepVisuals(0);
+    });
+
+    function renderWeekly() {
+      const wrap = document.getElementById("weeklyList");
+      wrap.innerHTML = "";
+      const currentWeekStart = getWeekStartKey(new Date());
+      const isCurrentWeek = viewedWeeklyStart === currentWeekStart;
+      const snapshot = isCurrentWeek
+        ? createWeeklySnapshot(state.weekly, state.weeklyHabits)
+        : state.weeklyHistoryByStart[viewedWeeklyStart];
+      const periodStart = parseLocalDate(viewedWeeklyStart);
+      const periodEnd = parseLocalDate(addDays(viewedWeeklyStart, 6));
+      const startLabel = periodStart.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+      const endLabel = periodEnd.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+      document.getElementById("weeklyPeriodLabel").textContent = `${startLabel} – ${endLabel}`;
+      document.getElementById("nextChecklistWeekBtn").disabled = viewedWeeklyStart >= currentWeekStart;
+      document.getElementById("currentChecklistWeekBtn").disabled = isCurrentWeek;
+      document.getElementById("addWeeklyHabitBtn").disabled = !isCurrentWeek;
+
+      if (!snapshot) {
+        document.getElementById("weeklyCompletionCount").textContent = "No saved checklist data for this week.";
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = "Weekly history starts being saved from this week onward.";
+        wrap.appendChild(empty);
+        return;
+      }
+      const checkedCount = snapshot.habits.filter((habit) => snapshot.checked[habit.id]).length;
+      document.getElementById("weeklyCompletionCount").textContent =
+        `${checkedCount} of ${snapshot.habits.length} items checked${isCurrentWeek ? "" : " · Past week"}`;
+
+      if (!snapshot.habits.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = "No weekly habits for this week.";
+        wrap.appendChild(empty);
+      }
+      snapshot.habits.forEach((habit) => {
+        const isDone = !!snapshot.checked[habit.id];
+        const row = document.createElement("div");
+        row.className = "weekly-item" + (isDone ? " done" : "");
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = isDone;
+        cb.disabled = !isCurrentWeek;
+        cb.setAttribute("aria-label", `Mark ${habit.title} complete`);
+        cb.addEventListener("change", () => {
+          state.weekly[habit.id] = cb.checked;
+          storage.setItem("reset_weekly_v1", JSON.stringify(state.weekly));
+          saveCurrentWeeklySnapshot();
+          saveWeeklyHistory();
+          renderWeekly();
+        });
+        const content = document.createElement("div");
+        content.className = "weekly-item-content";
+        const title = document.createElement("div");
+        title.className = "weekly-item-title";
+        title.textContent = habit.title;
+        content.appendChild(title);
+        if (habit.sub) {
+          const sub = document.createElement("div");
+          sub.className = "weekly-item-sub";
+          sub.textContent = habit.sub;
+          content.appendChild(sub);
+        }
+        const actions = document.createElement("div");
+        actions.className = "habit-actions";
+        if (isCurrentWeek) {
+          actions.append(
+            createHabitAction("Edit", "Edit habit", () => openHabitDialog("weekly", habit.id), "habit-edit-btn"),
+            createHabitAction("×", "Remove habit", () => removeHabit("weekly", habit.id), "habit-delete-btn")
+          );
+        }
+        row.append(cb, content);
+        if (isCurrentWeek) row.appendChild(actions);
+        wrap.appendChild(row);
+      });
+    }
+
+    function createHabitAction(text, label, action, className) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = className;
+      button.textContent = text;
+      button.setAttribute("aria-label", label);
+      button.addEventListener("click", (event) => {
+        event.stopPropagation();
+        action();
+      });
+      return button;
+    }
+
+    let editingHabit = null;
+    const habitDialog = document.getElementById("habitDialog");
+    const habitForm = document.getElementById("habitForm");
+    const habitTitleInput = document.getElementById("habitTitleInput");
+    const habitDetailInput = document.getElementById("habitDetailInput");
+
+    function openHabitDialog(type, habitId = null) {
+      const habits = type === "daily" ? state.dailyHabits : state.weeklyHabits;
+      const habit = habits.find((item) => item.id === habitId);
+      editingHabit = { type, habitId };
+      document.getElementById("habitDialogTitle").textContent =
+        `${habit ? "Edit" : "Add"} ${type} habit`;
+      habitTitleInput.value = habit?.title || "";
+      habitDetailInput.value = habit?.sub || "";
+      habitDialog.showModal();
+      habitTitleInput.focus();
+    }
+
+    habitForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const title = habitTitleInput.value.trim();
+      if (!title || !editingHabit) return;
+      const habits = editingHabit.type === "daily" ? state.dailyHabits : state.weeklyHabits;
+      const habit = habits.find((item) => item.id === editingHabit.habitId);
+      const colorClasses = ["t-peach", "t-sage", "t-butter", "t-sky", "t-lavender", "t-rose"];
+      if (habit) {
+        habit.title = title;
+        habit.sub = habitDetailInput.value.trim();
+      } else {
+        const newHabit = {
+          id: `habit-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+          title,
+          sub: habitDetailInput.value.trim()
+        };
+        if (editingHabit.type === "daily") {
+          newHabit.color = colorClasses[habits.length % colorClasses.length];
+        }
+        habits.push(newHabit);
+      }
+      saveHabitSettings();
+      if (editingHabit.type === "weekly") {
+        saveCurrentWeeklySnapshot();
+        saveWeeklyHistory();
+      }
+      habitDialog.close();
+      renderDaily();
+      renderWeekly();
+      editingHabit = null;
+    });
+
+    function removeHabit(type, habitId) {
+      if (!window.confirm("Remove this habit? Its saved progress will remain in history.")) return;
+      if (type === "daily") {
+        state.dailyHabits = state.dailyHabits.filter((habit) => habit.id !== habitId);
+        renderDaily();
+      } else {
+        state.weeklyHabits = state.weeklyHabits.filter((habit) => habit.id !== habitId);
+        delete state.weekly[habitId];
+        storage.setItem("reset_weekly_v1", JSON.stringify(state.weekly));
+        saveCurrentWeeklySnapshot();
+        saveWeeklyHistory();
+        renderWeekly();
+      }
+      saveHabitSettings();
+    }
+
+    document.getElementById("cancelHabitBtn").addEventListener("click", () => habitDialog.close());
+    habitDialog.addEventListener("close", () => { editingHabit = null; });
+
+    const dailyHeading = document.getElementById("dailyHeading");
+    const weeklyHeading = document.getElementById("weeklyHeading");
+    dailyHeading.textContent = state.dailyHeading;
+    weeklyHeading.textContent = state.weeklyHeading;
+
+    const templateModeLink = document.getElementById("templateModeLink");
+    if (isTemplateMode && templateModeLink) {
+      document.title = "Life & Habit Tracker · Shareable Template";
+      templateModeLink.textContent = "Back to personal dashboard";
+      templateModeLink.href = window.location.pathname;
+      templateModeLink.removeAttribute("target");
+    }
+
+    dailyHeading.addEventListener("blur", () => {
+      state.dailyHeading = dailyHeading.textContent.trim() || "Daily Habits";
+      dailyHeading.textContent = state.dailyHeading;
+      saveHabitSettings();
+    });
+    weeklyHeading.addEventListener("blur", () => {
+      state.weeklyHeading = weeklyHeading.textContent.trim() || "Weekly Checklist";
+      weeklyHeading.textContent = state.weeklyHeading;
+      saveHabitSettings();
+    });
+    document.getElementById("renameDailyHeadingBtn").addEventListener("click", () => dailyHeading.focus());
+    document.getElementById("renameWeeklyHeadingBtn").addEventListener("click", () => weeklyHeading.focus());
+    document.getElementById("addDailyHabitBtn").addEventListener("click", () => openHabitDialog("daily"));
+    document.getElementById("addWeeklyHabitBtn").addEventListener("click", () => openHabitDialog("weekly"));
+    document.getElementById("previousChecklistWeekBtn").addEventListener("click", () => {
+      viewedWeeklyStart = addDays(viewedWeeklyStart, -7);
+      renderWeekly();
+    });
+    document.getElementById("nextChecklistWeekBtn").addEventListener("click", () => {
+      const nextWeekStart = addDays(viewedWeeklyStart, 7);
+      if (nextWeekStart <= getWeekStartKey(new Date())) {
+        viewedWeeklyStart = nextWeekStart;
+        renderWeekly();
+      }
+    });
+    document.getElementById("currentChecklistWeekBtn").addEventListener("click", () => {
+      viewedWeeklyStart = getWeekStartKey(new Date());
+      renderWeekly();
+    });
+
+    function saveSpending() {
+      storage.setItem("reset_spending_v1", JSON.stringify(state.spending));
+      storage.setItem("reset_active_week_v1", String(state.activeWeek));
+    }
+
+    function formatMoney(num) {
+      return Number(num || 0).toLocaleString(undefined, {
+        style: "currency",
+        currency: "USD"
+      });
+    }
+
+    function renderSpending() {
+      const wkKey = String(state.activeWeek);
+      if (!state.spending[wkKey]) {
+        state.spending[wkKey] = { budget: 0, items: [] };
+      }
+      const wkData = state.spending[wkKey];
+
+      const tabsEl = document.getElementById("weekTabs");
+      tabsEl.innerHTML = "";
+      [1, 2, 3, 4].forEach((wk) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "week-tab" + (wk === state.activeWeek ? " active" : "");
+        btn.textContent = `Wk ${wk}`;
+        btn.addEventListener("click", () => {
+          state.activeWeek = wk;
+          saveSpending();
+          renderSpending();
+        });
+        tabsEl.appendChild(btn);
+      });
+
+      const totalSpent = wkData.items.reduce((sum, item) => sum + Number(item.amount || 0), 0);
+      document.getElementById("weekSpentLabel").textContent = `Week ${state.activeWeek} Spent`;
+      document.getElementById("weekSpentVal").textContent = formatMoney(totalSpent);
+
+      const budgetVal = Number(wkData.budget || 0);
+      const budgetInput = document.getElementById("weeklyBudgetInput");
+      budgetInput.value = budgetVal > 0 ? budgetVal : "";
+
+      const remEl = document.getElementById("weekRemainingVal");
+      const progFill = document.getElementById("spendProgressFill");
+      const progText = document.getElementById("spendProgressText");
+      const progPct = document.getElementById("spendProgressPct");
+
+      if (budgetVal > 0) {
+        const rem = budgetVal - totalSpent;
+        const pctRaw = (totalSpent / budgetVal) * 100;
+        const pctClamped = Math.min(100, Math.max(0, pctRaw));
+        const isOver = rem < 0;
+
+        remEl.textContent = formatMoney(rem);
+        remEl.style.color = isOver ? "#a63a4e" : "#657652";
+
+        progFill.style.width = `${pctClamped}%`;
+        progFill.classList.toggle("over", isOver);
+        progText.textContent = isOver
+          ? `Over cap by ${formatMoney(Math.abs(rem))}`
+          : `${formatMoney(rem)} left of ${formatMoney(budgetVal)} cap`;
+        progPct.textContent = `${Math.round(pctRaw)}%`;
+      } else {
+        remEl.textContent = "No cap set";
+        remEl.style.color = "var(--muted)";
+        progFill.style.width = "0%";
+        progFill.classList.remove("over");
+        progText.textContent = "Set a weekly cap to track budget usage";
+        progPct.textContent = "";
+      }
+
+      const listEl = document.getElementById("expenseList");
+      listEl.innerHTML = "";
+      if (!wkData.items.length) {
+        listEl.innerHTML = `<div class="empty-state">No expenses logged for Week ${state.activeWeek} yet.</div>`;
+      } else {
+        wkData.items.forEach((item, idx) => {
+          const row = document.createElement("div");
+          row.className = "expense-item";
+          const titleSpan = document.createElement("span");
+          titleSpan.textContent = item.desc;
+
+          const metaDiv = document.createElement("div");
+          metaDiv.className = "expense-meta";
+
+          const amtSpan = document.createElement("span");
+          amtSpan.className = "expense-amt";
+          amtSpan.textContent = formatMoney(item.amount);
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "del-btn";
+          delBtn.title = "Remove item";
+          delBtn.textContent = "✕";
+          delBtn.addEventListener("click", () => {
+            wkData.items.splice(idx, 1);
+            saveSpending();
+            renderSpending();
+          });
+
+          metaDiv.append(amtSpan, delBtn);
+          row.append(titleSpan, metaDiv);
+          listEl.appendChild(row);
+        });
+      }
+    }
+
+    document.getElementById("weeklyBudgetInput").addEventListener("input", (e) => {
+      const wkKey = String(state.activeWeek);
+      if (!state.spending[wkKey]) state.spending[wkKey] = { budget: 0, items: [] };
+      state.spending[wkKey].budget = Math.max(0, Number(e.target.value || 0));
+      saveSpending();
+      renderSpending();
+    });
+
+    document.getElementById("expenseForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const descInput = document.getElementById("expenseDesc");
+      const amtInput = document.getElementById("expenseAmount");
+      const desc = descInput.value.trim();
+      const amount = Number(amtInput.value);
+      if (!desc || !Number.isFinite(amount) || amount <= 0) return;
+
+      const wkKey = String(state.activeWeek);
+      if (!state.spending[wkKey]) state.spending[wkKey] = { budget: 0, items: [] };
+      state.spending[wkKey].items.unshift({ desc, amount });
+      saveSpending();
+
+      descInput.value = "";
+      amtInput.value = "";
+      renderSpending();
+    });
+
+    const waterAmountForm = document.getElementById("waterAmountForm");
+    const waterAmountInput = document.getElementById("waterAmountInput");
+
+    function addWaterAmount(ml) {
+      const safeMl = Number(ml);
+      if (!Number.isSafeInteger(safeMl) || safeMl < 1) return;
+      const currentAmount = Number(state.waterByDate[selectedDate] || 0);
+      state.waterByDate[selectedDate] = Math.max(0, currentAmount + safeMl);
+      saveWaterHistory();
+      renderWater();
+    }
+
+    function adjustWaterAmount(direction) {
+      const amountToAdjust = Number(waterAmountInput.value);
+      if (!Number.isSafeInteger(amountToAdjust) || amountToAdjust < 1) {
+        waterAmountInput.reportValidity();
+        return;
+      }
+      const currentAmount = Number(state.waterByDate[selectedDate] || 0);
+      state.waterByDate[selectedDate] = Math.max(0, currentAmount + direction * amountToAdjust);
+      saveWaterHistory();
+      renderWater();
+    }
+
+    document.querySelectorAll(".water-preset-btn[data-ml]").forEach((btn) => {
+      btn.addEventListener("click", () => addWaterAmount(Number(btn.dataset.ml)));
+    });
+
+    waterAmountForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      adjustWaterAmount(1);
+    });
+
+    document.getElementById("removeWaterBtn").addEventListener("click", () => {
+      adjustWaterAmount(-1);
+    });
+
+    document.getElementById("clearDailyBtn").addEventListener("click", () => {
+      state.dailyByDate[selectedDate] = {};
+      saveDailyHistory();
+      renderDaily();
+    });
+
+    const noteEl = document.getElementById("reflectionBox");
+    noteEl.value = state.noteByDate[selectedDate] || "";
+    noteEl.addEventListener("input", () => {
+      state.noteByDate[selectedDate] = noteEl.value;
+      saveNoteHistory();
+    });
+
+    const gratitudeEl = document.getElementById("gratitudeBox");
+    gratitudeEl.value = state.gratitudeByDate[selectedDate] || "";
+    gratitudeEl.addEventListener("input", () => {
+      state.gratitudeByDate[selectedDate] = gratitudeEl.value;
+      saveGratitudeHistory();
+    });
+
+    function switchDate(newDate) {
+      const todayKey = getLocalDateKey(now);
+      if (!newDate || newDate > todayKey) return;
+      selectedDate = newDate;
+      const date = parseLocalDate(newDate);
+      calendarMonth = new Date(date.getFullYear(), date.getMonth(), 1);
+      renderDateHeader();
+      renderDaily();
+      renderWater();
+      renderMoods();
+      renderSleepRating();
+      renderDayTodos();
+      noteEl.value = state.noteByDate[selectedDate] || "";
+      gratitudeEl.value = state.gratitudeByDate[selectedDate] || "";
+    }
+
+    document.getElementById("previousDayBtn").addEventListener("click", () => {
+      switchDate(addDays(selectedDate, -1));
+    });
+
+    document.getElementById("nextDayBtn").addEventListener("click", () => {
+      switchDate(addDays(selectedDate, 1));
+    });
+
+    document.getElementById("todayBtn").addEventListener("click", () => {
+      switchDate(getLocalDateKey(now));
+    });
+
+    document.getElementById("dashboardDate").addEventListener("change", (e) => {
+      switchDate(e.target.value);
+    });
+
+    const calendarPopover = document.getElementById("calendarPopover");
+    const calendarToggle = document.getElementById("calendarToggle");
+    calendarToggle.addEventListener("click", () => {
+      calendarPopover.hidden = !calendarPopover.hidden;
+      calendarToggle.setAttribute("aria-expanded", String(!calendarPopover.hidden));
+      if (!calendarPopover.hidden) renderCalendar();
+    });
+
+    document.getElementById("previousMonthBtn").addEventListener("click", () => {
+      calendarMonth.setMonth(calendarMonth.getMonth() - 1);
+      renderCalendar();
+    });
+
+    document.getElementById("nextMonthBtn").addEventListener("click", () => {
+      calendarMonth.setMonth(calendarMonth.getMonth() + 1);
+      renderCalendar();
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!document.querySelector(".calendar-wrap").contains(event.target)) {
+        calendarPopover.hidden = true;
+        calendarToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !calendarPopover.hidden) {
+        calendarPopover.hidden = true;
+        calendarToggle.setAttribute("aria-expanded", "false");
+        calendarToggle.focus();
+      }
+    });
+
+    renderDateHeader();
+    renderDaily();
+    renderWater();
+    renderMoods();
+    renderSleepRating();
+    renderWeekly();
+    renderSpending();
+    renderDayTodos();
+    renderGeneralTodos();
+    renderMealGuide();
+    syncActiveRailOnScroll();
+    scheduleWeeklyReset();
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) refreshWeeklyChecklist();
+    });
+  </script>
+</body>
+</html>
