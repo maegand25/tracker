@@ -2179,4 +2179,657 @@
       <section class="card weekly-card" id="weeklyCard" data-views="all,today">
         <div class="card-head">
           <div class="card-head-left">
-            <button type="button" class="collapse-btn" data-collapse-target="weekly
+            <button type="button" class="collapse-btn" data-collapse-target="weeklyBody" aria-expanded="true" aria-label="Toggle Weekly Checklist">▾</button>
+            <div>
+              <h2 class="editable-heading" id="weeklyHeading" contenteditable="true" role="textbox" aria-label="Edit weekly habits section title">Weekly Checklist</h2>
+              <p class="weekly-reset-note">Week runs Sunday–Saturday; checklist resets each Sunday.</p>
+            </div>
+          </div>
+          <div class="water-actions">
+            <button class="reset-btn" id="renameWeeklyHeadingBtn" type="button">Rename</button>
+            <button class="reset-btn" id="addWeeklyHabitBtn" type="button">+ Add habit</button>
+          </div>
+        </div>
+        <div class="card-body" id="weeklyBody">
+          <div class="weekly-history-nav" aria-label="Browse weekly checklist history">
+            <button class="reset-btn" id="previousChecklistWeekBtn" type="button">← Previous week</button>
+            <span class="weekly-period-label" id="weeklyPeriodLabel"></span>
+            <button class="reset-btn" id="nextChecklistWeekBtn" type="button">Next week →</button>
+            <button class="reset-btn" id="currentChecklistWeekBtn" type="button">Current week</button>
+          </div>
+          <div class="weekly-completion-count" id="weeklyCompletionCount" aria-live="polite"></div>
+          <div id="weeklyList"></div>
+        </div>
+      </section>
+
+      <section class="card spending-card" id="spendingCard" data-views="all,review">
+        <div class="card-head">
+          <div class="card-head-left">
+            <button type="button" class="collapse-btn" data-collapse-target="spendingBody" aria-expanded="true" aria-label="Toggle Weekly Spending">▾</button>
+            <h2>Weekly Spending</h2>
+          </div>
+          <div class="week-tabs" id="weekTabs"></div>
+        </div>
+
+        <div class="card-body" id="spendingBody">
+          <div class="spend-summary">
+            <div class="spend-stat">
+              <div class="spend-stat-label" id="weekSpentLabel">Week 1 Spent</div>
+              <div class="spend-stat-val" id="weekSpentVal">$0.00</div>
+            </div>
+            <div class="spend-stat">
+              <div class="spend-stat-label" id="weekRemainingLabel">Remaining</div>
+              <div class="spend-stat-val" id="weekRemainingVal">—</div>
+            </div>
+          </div>
+
+          <div class="spend-progress-wrap" id="spendProgressWrap">
+            <div class="spend-progress-track">
+              <div class="spend-progress-fill" id="spendProgressFill"></div>
+            </div>
+            <div class="spend-progress-caption">
+              <span id="spendProgressText">Set a weekly cap to track budget usage</span>
+              <span id="spendProgressPct"></span>
+            </div>
+          </div>
+
+          <div class="budget-row">
+            <span>Weekly cap (optional)</span>
+            <div class="budget-input-wrap">
+              <span>$</span>
+              <input type="number" id="weeklyBudgetInput" min="0" step="1" placeholder="0.00" />
+            </div>
+          </div>
+
+          <form class="spend-form" id="expenseForm">
+            <input type="text" id="expenseDesc" placeholder="Item or note (e.g. coffee, groceries)" required />
+            <input type="number" id="expenseAmount" placeholder="0.00" min="0.01" step="0.01" required />
+            <button type="submit" class="btn-mint">+ Add</button>
+          </form>
+
+          <div class="expense-list" id="expenseList"></div>
+        </div>
+      </section>
+
+      <section class="card todo-card" id="dayTodoCard" data-views="all,today">
+        <div class="card-head">
+          <div class="card-head-left">
+            <button type="button" class="collapse-btn" data-collapse-target="dayTodoBody" aria-expanded="true" aria-label="Toggle To Do for the Day">▾</button>
+            <h2 id="dayTodoHeading">To Do for the Day</h2>
+          </div>
+          <div class="water-actions">
+            <button class="reset-btn" id="pullUnfinishedTodoBtn" type="button" hidden></button>
+            <button class="reset-btn" id="clearCompletedTodoBtn" type="button">Clear done</button>
+          </div>
+        </div>
+        <div class="card-body" id="dayTodoBody">
+          <div class="todo-meta-row">
+            <span id="dayTodoDateLabel"></span>
+            <span id="dayTodoCountLabel" aria-live="polite">0 of 0 done</span>
+          </div>
+          <form class="todo-add-form" id="dayTodoForm">
+            <input type="text" id="dayTodoInput" placeholder="Add a task for this day (e.g. call bank, send follow-up)" maxlength="180" required />
+            <button type="submit" class="btn-primary">+ Add task</button>
+          </form>
+          <div class="todo-list" id="dayTodoList"></div>
+        </div>
+      </section>
+
+      <section class="card todo-card general-todo-card" id="generalTodoCard" data-views="all,meals">
+        <div class="card-head">
+          <div class="card-head-left">
+            <button type="button" class="collapse-btn" data-collapse-target="generalTodoBody" aria-expanded="true" aria-label="Toggle General To Do List">▾</button>
+            <h2 id="generalTodoHeading">General To Do List</h2>
+          </div>
+          <div class="water-actions">
+            <button class="reset-btn" id="clearCompletedGeneralTodoBtn" type="button">Clear done</button>
+          </div>
+        </div>
+        <div class="card-body" id="generalTodoBody">
+          <div class="todo-meta-row">
+            <div class="todo-filter-tabs" role="group" aria-label="Filter general to-do items">
+              <button type="button" class="todo-filter-btn active" data-filter="all">All</button>
+              <button type="button" class="todo-filter-btn" data-filter="active">Active</button>
+              <button type="button" class="todo-filter-btn" data-filter="done">Done</button>
+            </div>
+            <span id="generalTodoCountLabel" aria-live="polite">0 active · 0 done</span>
+          </div>
+          <form class="todo-add-form" id="generalTodoForm">
+            <input type="text" id="generalTodoInput" placeholder="Add an undated task or backlog item..." maxlength="180" required />
+            <button type="submit" class="btn-primary">+ Add</button>
+          </form>
+          <div class="todo-list" id="generalTodoList"></div>
+        </div>
+      </section>
+
+      <section class="card zone-card" id="zoneResetCard" data-views="all,today">
+        <div class="card-head">
+          <div class="card-head-left">
+            <button type="button" class="collapse-btn" data-collapse-target="zoneResetBody" aria-expanded="true" aria-label="Toggle Room and Zone Reset">▾</button>
+            <div>
+              <h2>Room & Zone Reset</h2>
+              <p class="weekly-reset-note">Quick 10–15 minute resets to keep your home calm without marathon cleaning.</p>
+            </div>
+          </div>
+        </div>
+        <div class="card-body" id="zoneResetBody">
+          <form class="phase2-add-row" id="zoneAddForm">
+            <input type="text" id="zoneNameInput" placeholder="Zone or room (e.g. entryway, desk)" maxlength="80" required />
+            <input type="text" id="zoneCueInput" placeholder="Quick cue (optional)" maxlength="80" />
+            <button type="submit" class="btn-soft">+ Add zone</button>
+          </form>
+          <div class="phase2-list" id="zoneResetList"></div>
+        </div>
+      </section>
+
+      <section class="card cadence-card" id="selfCareCard" data-views="all,today">
+        <div class="card-head">
+          <div class="card-head-left">
+            <button type="button" class="collapse-btn" data-collapse-target="selfCareBody" aria-expanded="true" aria-label="Toggle Body and Self-Care Cadence">▾</button>
+            <div>
+              <h2>Body & Self-Care Cadence</h2>
+              <p class="weekly-reset-note">Gentle intervals for routines that don't need to happen every single day.</p>
+            </div>
+          </div>
+        </div>
+        <div class="card-body" id="selfCareBody">
+          <form class="phase2-add-row" id="selfCareAddForm">
+            <input type="text" id="selfCareTitleInput" placeholder="Routine (e.g. stretch & mobility, hair mask)" maxlength="80" required />
+            <select id="selfCareIntervalSelect" aria-label="Cadence interval in days">
+              <option value="2">Every 2 days</option>
+              <option value="3">Every 3 days</option>
+              <option value="7" selected>Weekly (7d)</option>
+              <option value="14">Every 2 weeks</option>
+            </select>
+            <button type="submit" class="btn-soft">+ Add</button>
+          </form>
+          <div class="phase2-list" id="selfCareList"></div>
+        </div>
+      </section>
+
+      <section class="card movement-card" id="movementLogCard" data-views="all,today">
+        <div class="card-head">
+          <div class="card-head-left">
+            <button type="button" class="collapse-btn" data-collapse-target="movementLogBody" aria-expanded="true" aria-label="Toggle Movement and Trail Log">▾</button>
+            <div>
+              <h2>Movement & Trail Log</h2>
+              <p class="weekly-reset-note">Celebrate walks, hikes, stretches, and outdoor outings—big or small.</p>
+            </div>
+          </div>
+        </div>
+        <div class="card-body" id="movementLogBody">
+          <form class="phase2-add-row" id="movementAddForm">
+            <input type="text" id="movementPlaceInput" placeholder="Trail, walk, or workout" maxlength="100" required />
+            <input type="text" id="movementMetricInput" placeholder="Time or distance (e.g. 45m, 4.2 km)" maxlength="50" />
+            <button type="submit" class="btn-soft">+ Log</button>
+          </form>
+          <div class="phase2-list" id="movementList"></div>
+        </div>
+      </section>
+
+      <section class="card pantry-card" id="pantryCard" data-views="all,meals">
+        <div class="card-head">
+          <div class="card-head-left">
+            <button type="button" class="collapse-btn" data-collapse-target="pantryBody" aria-expanded="true" aria-label="Toggle Pantry and Fridge Staples">▾</button>
+            <div>
+              <h2>Pantry & Fridge Staples</h2>
+              <p class="weekly-reset-note">Keep track of staples and send low items straight to your General To Do list.</p>
+            </div>
+          </div>
+        </div>
+        <div class="card-body" id="pantryBody">
+          <form class="phase2-add-row" id="pantryAddForm">
+            <input type="text" id="pantryItemInput" placeholder="Staple (e.g. eggs, olive oil, yeast)" maxlength="80" required />
+            <select id="pantryStatusSelect" aria-label="Staple stock status">
+              <option value="stocked">Stocked</option>
+              <option value="low">Running low</option>
+              <option value="out">Out</option>
+            </select>
+            <button type="submit" class="btn-soft">+ Add</button>
+          </form>
+          <div class="phase2-list" id="pantryList"></div>
+        </div>
+      </section>
+
+      <section class="card meal-guide-card" id="mealGuideCard" data-views="all,meals">
+        <div class="card-head">
+          <div class="card-head-left">
+            <button type="button" class="collapse-btn" data-collapse-target="mealGuideBody" aria-expanded="true" aria-label="Toggle Meal Guide">▾</button>
+            <div>
+              <h2>Meal Guide</h2>
+              <p class="weekly-reset-note">Saved recipes & meal ideas—type your own or save links + captions from websites, Instagram, or TikTok.</p>
+            </div>
+          </div>
+          <div class="water-actions">
+            <button type="button" class="btn-primary" id="openAddRecipeBtn">+ Add recipe</button>
+          </div>
+        </div>
+
+        <div class="card-body" id="mealGuideBody">
+          <div class="meal-toolbar">
+            <input
+              type="search"
+              id="mealSearchInput"
+              class="meal-search-input"
+              placeholder="Search recipes by dish, ingredient, hydration, bake notes, or caption..."
+              aria-label="Search meal guide recipes"
+            />
+            <div class="meal-tag-tabs" id="mealTagTabs" role="group" aria-label="Filter recipes by category">
+              <button type="button" class="meal-tag-btn active" data-tag="All">All</button>
+              <button type="button" class="meal-tag-btn" data-tag="Quick Dinner">Quick Dinner</button>
+              <button type="button" class="meal-tag-btn" data-tag="Baking">Baking</button>
+              <button type="button" class="meal-tag-btn" data-tag="Meal Prep">Meal Prep</button>
+              <button type="button" class="meal-tag-btn" data-tag="Treat">Treat</button>
+              <button type="button" class="meal-tag-btn" data-tag="Other">Other</button>
+            </div>
+          </div>
+
+          <div class="meal-grid" id="mealGrid"></div>
+        </div>
+      </section>
+
+      <!-- Phase 3: Weekly Meal Lineup -->
+      <section class="card lineup-card" id="mealLineupCard" data-views="all,meals">
+        <div class="card-head">
+          <div class="card-head-left">
+            <button type="button" class="collapse-btn" data-collapse-target="mealLineupBody" aria-expanded="true" aria-label="Toggle Weekly Meal Lineup">▾</button>
+            <div>
+              <h2>Weekly Meal Lineup</h2>
+              <p class="weekly-reset-note">Assign saved recipes to Mon–Sun slots and pull needed ingredients into your General To Do List.</p>
+            </div>
+          </div>
+          <div class="water-actions">
+            <button type="button" class="btn-primary" id="pullLineupIngredientsBtn">Pull ingredients to General To Do</button>
+            <button type="button" class="reset-btn" id="clearLineupBtn">Clear week</button>
+          </div>
+        </div>
+
+        <div class="card-body" id="mealLineupBody">
+          <div class="lineup-assign-bar">
+            <select id="lineupDaySelect" aria-label="Day of the week">
+              <option value="Mon">Monday</option>
+              <option value="Tue">Tuesday</option>
+              <option value="Wed">Wednesday</option>
+              <option value="Thu">Thursday</option>
+              <option value="Fri">Friday</option>
+              <option value="Sat">Saturday</option>
+              <option value="Sun">Sunday</option>
+            </select>
+            <select id="lineupSlotSelect" aria-label="Meal or bake slot">
+              <option value="Lunch">Lunch</option>
+              <option value="Dinner">Dinner</option>
+              <option value="Bake">Bake</option>
+            </select>
+            <select id="lineupRecipeSelect" aria-label="Choose recipe from Meal Guide"></select>
+            <button type="button" class="btn-soft" id="assignLineupBtn">Assign slot</button>
+          </div>
+
+          <div class="lineup-days-grid" id="lineupDaysGrid"></div>
+        </div>
+      </section>
+
+      <!-- Phase 3: Dinner / Hosting Planner -->
+      <section class="card hosting-card" id="hostingPlannerCard" data-views="all,meals,review">
+        <div class="card-head">
+          <div class="card-head-left">
+            <button type="button" class="collapse-btn" data-collapse-target="hostingPlannerBody" aria-expanded="true" aria-label="Toggle Dinner and Hosting Planner">▾</button>
+            <div>
+              <h2>Dinner & Hosting Planner</h2>
+              <p class="weekly-reset-note">Scratchpad for guest count, menu courses, prep timeline, and shopping items when hosting.</p>
+            </div>
+          </div>
+          <div class="water-actions">
+            <button type="button" class="reset-btn" id="pushHostingShoppingBtn">+ Shopping to General To Do</button>
+          </div>
+        </div>
+
+        <div class="card-body" id="hostingPlannerBody">
+          <div class="hosting-top-bar">
+            <input type="text" id="hostingOccasionInput" placeholder="Gathering (e.g. Saturday dinner, bake tasting)" maxlength="100" aria-label="Gathering name" />
+            <input type="number" id="hostingGuestsInput" min="1" max="100" value="4" aria-label="Guest count" />
+            <input type="text" id="hostingVibeInput" placeholder="Notes / dietary / timing" maxlength="120" aria-label="Hosting notes" />
+            <button type="button" class="btn-soft" id="resetHostingBtn">New gathering</button>
+          </div>
+
+          <div class="hosting-columns">
+            <div class="hosting-panel">
+              <h3>Menu Courses</h3>
+              <form class="hosting-add-form" id="hostingCourseForm">
+                <select id="hostingCourseType" aria-label="Course type">
+                  <option value="Welcome / App">App / Welcome</option>
+                  <option value="Main" selected>Main</option>
+                  <option value="Side / Bread">Side / Bread</option>
+                  <option value="Dessert / Bake">Dessert / Bake</option>
+                </select>
+                <input type="text" id="hostingCourseDish" placeholder="Dish name" maxlength="100" required />
+                <button type="submit" class="lineup-mini-btn">+ Add</button>
+              </form>
+              <div class="hosting-list" id="hostingCourseList"></div>
+            </div>
+
+            <div class="hosting-panel">
+              <h3>Prep Timeline</h3>
+              <form class="hosting-add-form" id="hostingPrepForm">
+                <input type="text" id="hostingPrepTime" placeholder="When (e.g. Day before, 4pm)" maxlength="40" style="max-width:115px;" />
+                <input type="text" id="hostingPrepTask" placeholder="Prep step" maxlength="120" required />
+                <button type="submit" class="lineup-mini-btn">+ Add</button>
+              </form>
+              <div class="hosting-list" id="hostingPrepList"></div>
+            </div>
+
+            <div class="hosting-panel">
+              <h3>Hosting Shopping</h3>
+              <form class="hosting-add-form" id="hostingShopForm">
+                <input type="text" id="hostingShopItem" placeholder="Shopping item (e.g. wine, burrata)" maxlength="100" required />
+                <button type="submit" class="lineup-mini-btn">+ Add</button>
+              </form>
+              <div class="hosting-list" id="hostingShopList"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card note-card" id="promiseCard" data-views="all,today">
+        <div class="card-head">
+          <div class="card-head-left">
+            <button type="button" class="collapse-btn" data-collapse-target="promiseBody" aria-expanded="true" aria-label="Toggle Promise For The Day">▾</button>
+            <h2>Promise For The Day</h2>
+          </div>
+        </div>
+        <div class="card-body" id="promiseBody">
+          <textarea id="reflectionBox" aria-label="Promise For The Day" placeholder="What promise will you make to yourself today?"></textarea>
+        </div>
+      </section>
+
+      <section class="card note-card gratitude-card" id="gratitudeCard" data-views="all,today">
+        <div class="card-head">
+          <div class="card-head-left">
+            <button type="button" class="collapse-btn" data-collapse-target="gratitudeBody" aria-expanded="true" aria-label="Toggle Gratitude Card">▾</button>
+            <h2>One Thing I'm Grateful/Happy/Lucky For</h2>
+          </div>
+        </div>
+        <div class="card-body" id="gratitudeBody">
+          <textarea id="gratitudeBox" aria-label="One Thing I'm Grateful/Happy/Lucky For" placeholder="A person, moment, or small thing you feel grateful, happy, or lucky to have..."></textarea>
+        </div>
+      </section>
+
+      <section class="card review-card" id="reviewBackupCard" data-views="all,review">
+        <div class="card-head">
+          <div class="card-head-left">
+            <button type="button" class="collapse-btn" data-collapse-target="reviewBackupBody" aria-expanded="true" aria-label="Toggle Weekly Recap and Backup">▾</button>
+            <div>
+              <h2>Weekly Reflection & Backup</h2>
+              <p class="weekly-reset-note">7-day rhythm snapshot plus a single-click JSON backup & restore for all dashboard data.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-body" id="reviewBackupBody">
+          <div class="recap-grid" id="recapGrid">
+            <div class="recap-tile">
+              <div class="recap-label">7-Day Daily Habits</div>
+              <div class="recap-val" id="recapHabitsVal">0 / 0</div>
+              <div class="recap-sub" id="recapHabitsSub">Across past 7 days</div>
+            </div>
+            <div class="recap-tile">
+              <div class="recap-label">7-Day Sleep Average</div>
+              <div class="recap-val" id="recapSleepVal">—</div>
+              <div class="recap-sub" id="recapSleepSub">No sleep ratings logged yet</div>
+            </div>
+            <div class="recap-tile">
+              <div class="recap-label">Most Logged Mood</div>
+              <div class="recap-val" id="recapMoodVal">—</div>
+              <div class="recap-sub" id="recapMoodSub">Across past 7 days</div>
+            </div>
+            <div class="recap-tile">
+              <div class="recap-label" id="recapSpendLabel">Week 1 Spending</div>
+              <div class="recap-val" id="recapSpendVal">$0.00</div>
+              <div class="recap-sub" id="recapSpendSub">Active spending tab</div>
+            </div>
+          </div>
+
+          <div class="backup-bar">
+            <div class="backup-status" id="backupStatusText">
+              Backups include every saved key starting with <code>reset_</code> in this dashboard mode.
+            </div>
+            <div class="water-actions">
+              <button type="button" class="btn-primary" id="exportBackupBtn">Export Backup (.json)</button>
+              <button type="button" class="btn-soft" id="importBackupBtn">Import Backup</button>
+              <input type="file" id="importBackupFile" accept=".json,application/json" hidden />
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="habit-dialog" id="habitDialog" aria-labelledby="habitDialogTitle">
+    <form class="habit-form" id="habitForm">
+      <h2 id="habitDialogTitle">Add habit</h2>
+      <label for="habitTitleInput">Habit name</label>
+      <input id="habitTitleInput" type="text" maxlength="100" required />
+      <label for="habitDetailInput">Details (optional)</label>
+      <textarea id="habitDetailInput" maxlength="180"></textarea>
+      <div class="habit-form-actions">
+        <button class="btn-soft" id="cancelHabitBtn" type="button">Cancel</button>
+        <button class="btn-primary" type="submit">Save habit</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="habit-dialog" id="recipeFormDialog" aria-labelledby="recipeFormDialogTitle">
+    <form class="habit-form" id="recipeForm">
+      <h2 id="recipeFormDialogTitle">Add recipe</h2>
+      <label for="recipeTitleInput">Recipe or meal name</label>
+      <input id="recipeTitleInput" type="text" maxlength="120" placeholder="e.g. Tangzhong garlic herb buns or 15-min pasta" required />
+
+      <label for="recipeTagSelect">Category</label>
+      <select id="recipeTagSelect">
+        <option value="Quick Dinner">Quick Dinner</option>
+        <option value="Baking">Baking</option>
+        <option value="Meal Prep">Meal Prep</option>
+        <option value="Treat">Treat</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <label for="recipeUrlInput">Source link (website, Instagram, or TikTok — optional)</label>
+      <input id="recipeUrlInput" type="url" placeholder="https://..." />
+      <div class="link-preview-bar" id="recipeLinkPreview" hidden>
+        <span id="recipeSourceBadge" class="recipe-source-badge">Website</span>
+        <a id="recipePreviewLink" href="#" target="_blank" rel="noopener noreferrer">Open recipe / post ↗</a>
+      </div>
+
+      <label for="recipeIngredientsInput">Ingredients (one per line)</label>
+      <textarea id="recipeIngredientsInput" placeholder="e.g.&#10;500g high-protein flour&#10;120g tangzhong starter&#10;10g fresh yeast"></textarea>
+
+      <!-- Phase 3: Baking & Recipe Notes Upgrade -->
+      <div class="baking-box">
+        <div class="baking-box-title">Baking & Recipe Notes (Optional)</div>
+        <div class="baking-grid-2">
+          <div>
+            <label for="recipeHydrationInput">Hydration / Dough notes</label>
+            <input id="recipeHydrationInput" type="text" maxlength="120" placeholder="e.g. 68% hydration, 1:5 tangzhong" />
+            <div class="quick-chips-row" data-target-input="recipeHydrationInput">
+              <button type="button" class="quick-chip-btn" data-insert="65% hydration">65% hydration</button>
+              <button type="button" class="quick-chip-btn" data-insert="70% hydration">70% hydration</button>
+              <button type="button" class="quick-chip-btn" data-insert="1:5 tangzhong">1:5 tangzhong</button>
+            </div>
+          </div>
+          <div>
+            <label for="recipeBakeSpecInput">Bake time & temp</label>
+            <input id="recipeBakeSpecInput" type="text" maxlength="120" placeholder="e.g. 190°C / 375°F for 18–22 min" />
+            <div class="quick-chips-row" data-target-input="recipeBakeSpecInput">
+              <button type="button" class="quick-chip-btn" data-insert="190°C / 18–22m">190°C · 18–22m</button>
+              <button type="button" class="quick-chip-btn" data-insert="200°C / 25m">200°C · 25m</button>
+              <button type="button" class="quick-chip-btn" data-insert="175°C / 12–15m">175°C · 12–15m</button>
+            </div>
+          </div>
+        </div>
+        <div>
+          <label for="recipeMakeAheadInput">Make-ahead / experiment tweaks</label>
+          <input id="recipeMakeAheadInput" type="text" maxlength="160" placeholder="e.g. Cold retard overnight in fridge; shape 45m before bake" />
+          <div class="quick-chips-row" data-target-input="recipeMakeAheadInput">
+            <button type="button" class="quick-chip-btn" data-insert="Cold retard overnight">Cold retard overnight</button>
+            <button type="button" class="quick-chip-btn" data-insert="Shape dough ahead">Shape dough ahead</button>
+            <button type="button" class="quick-chip-btn" data-insert="Freezes well after bake">Freezes well</button>
+          </div>
+        </div>
+      </div>
+
+      <label for="recipeNotesInput">Paste caption / steps / notes</label>
+      <textarea id="recipeNotesInput" placeholder="Paste an Instagram/TikTok caption, steps, or general notes..."></textarea>
+
+      <div class="habit-form-actions">
+        <button class="btn-soft" id="cancelRecipeBtn" type="button">Cancel</button>
+        <button class="btn-primary" type="submit">Save recipe</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="habit-dialog" id="recipeViewDialog" aria-labelledby="recipeViewTitle">
+    <div>
+      <h2 id="recipeViewTitle">Recipe</h2>
+      <div class="recipe-detail-meta" id="recipeViewMeta"></div>
+      <div class="recipe-detail-section" id="recipeViewLinkWrap" hidden>
+        <h3>Source Link</h3>
+        <div class="recipe-detail-box">
+          <a id="recipeViewLink" href="#" target="_blank" rel="noopener noreferrer" class="recipe-link-out">Open recipe / post ↗</a>
+        </div>
+      </div>
+      <div class="recipe-detail-section" id="recipeViewBakingWrap" hidden>
+        <h3>Baking & Prep Specs</h3>
+        <div class="recipe-detail-box" id="recipeViewBaking"></div>
+      </div>
+      <div class="recipe-detail-section" id="recipeViewIngredientsWrap" hidden>
+        <h3>Ingredients</h3>
+        <div class="recipe-detail-box" id="recipeViewIngredients"></div>
+      </div>
+      <div class="recipe-detail-section" id="recipeViewNotesWrap" hidden>
+        <h3>Caption & Notes</h3>
+        <div class="recipe-detail-box" id="recipeViewNotes"></div>
+      </div>
+      <div class="habit-form-actions">
+        <button class="btn-soft" id="copyIngredientsToTodoBtn" type="button">+ Ingredients to General To Do</button>
+        <button class="btn-soft" id="editRecipeFromViewBtn" type="button">Edit</button>
+        <button class="btn-soft" id="deleteRecipeFromViewBtn" type="button">Delete</button>
+        <button class="btn-primary" id="closeRecipeViewBtn" type="button">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    const isTemplateMode = new URLSearchParams(window.location.search).get("template") === "1";
+    const storagePrefix = isTemplateMode ? "tracker-template:" : "";
+    const storage = {
+      getItem(key) {
+        return window.localStorage.getItem(`${storagePrefix}${key}`);
+      },
+      setItem(key, value) {
+        window.localStorage.setItem(`${storagePrefix}${key}`, value);
+      },
+      removeItem(key) {
+        window.localStorage.removeItem(`${storagePrefix}${key}`);
+      }
+    };
+
+    const defaultDailyHabits = [
+      { id: "daily-1", title: "Morning routine", sub: "Start the day in a way that feels good", color: "t-peach" },
+      { id: "daily-2", title: "Take a movement break", sub: "Stretch, walk, or do an activity you enjoy", color: "t-sage" },
+      { id: "daily-3", title: "Eat a nourishing meal", sub: "Make time for food that helps you feel your best", color: "t-butter" },
+      { id: "daily-4", title: "Take a mindful pause", sub: "Breathe, rest your eyes, or step away for a moment", color: "t-sky" },
+      { id: "daily-5", title: "Make space for what matters", sub: "Choose one task or activity to focus on", color: "t-lavender" },
+      { id: "daily-6", title: "Wind down", sub: "Create a calming end to your day", color: "t-rose" }
+    ];
+
+    const defaultWeeklyHabits = [
+      { id: "weekly-1", title: "Plan simple meals", sub: "Choose meals or snacks for the week ahead" },
+      { id: "weekly-2", title: "Spend time outdoors", sub: "Enjoy fresh air in a way that works for you" },
+      { id: "weekly-3", title: "Connect with someone", sub: "Reach out to a friend, family member, or community" },
+      { id: "weekly-4", title: "Make time to recharge", sub: "Set aside a little time for rest or fun" },
+      { id: "weekly-5", title: "Reset one space", sub: "Tidy or organize one area that matters to you" },
+      { id: "weekly-6", title: "Reflect and plan", sub: "Notice a win and choose a focus for next week" }
+    ];
+
+    const defaultZones = [
+      { id: "zone-1", name: "Kitchen & counters", cue: "Clear sink & wipe surfaces", lastReset: "" },
+      { id: "zone-2", name: "Entryway & shoes", cue: "Drop zone & coats tidy", lastReset: "" },
+      { id: "zone-3", name: "Living & desk area", cue: "Put stray items back", lastReset: "" }
+    ];
+
+    const defaultSelfCare = [
+      { id: "care-1", title: "Gentle stretch / mobility", intervalDays: 2, lastDone: "" },
+      { id: "care-2", title: "Hair or skin reset", intervalDays: 7, lastDone: "" },
+      { id: "care-3", title: "Digital detox evening", intervalDays: 7, lastDone: "" }
+    ];
+
+    const defaultPantry = [
+      { id: "pantry-1", name: "Eggs", status: "stocked" },
+      { id: "pantry-2", name: "Olive oil", status: "stocked" },
+      { id: "pantry-3", name: "Fresh / dried yeast", status: "low" }
+    ];
+
+    const lineupDays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+    const lineupSlots = ["Lunch", "Dinner", "Bake"];
+
+    function createEmptyLineup() {
+      const obj = {};
+      lineupDays.forEach((d) => {
+        obj[d] = { Lunch: "", Dinner: "", Bake: "" };
+      });
+      return obj;
+    }
+
+    function createDefaultHosting() {
+      return {
+        occasion: "",
+        guests: 4,
+        vibe: "",
+        courses: [],
+        prep: [],
+        shopping: []
+      };
+    }
+
+    const moods = [
+      { emoji: "🌧️", label: "Rough" },
+      { emoji: "☁️", label: "Low" },
+      { emoji: "🌤️", label: "Okay" },
+      { emoji: "☀️", label: "Good" },
+      { emoji: "✨", label: "Great" }
+    ];
+
+    const energyOptions = ["Low battery", "Steady", "Energized"];
+    const focusOptions = ["Scattered", "Moderate", "Dialed in"];
+
+    const sleepLabels = {
+      1: "Poor",
+      2: "Very rough",
+      3: "Rough",
+      4: "Restless",
+      5: "Okay",
+      6: "Decent",
+      7: "Good",
+      8: "Very good",
+      9: "Great",
+      10: "Restful"
+    };
+
+    function getSleepEmoji(score) {
+      if (score <= 3) return "😴";
+      if (score <= 7) return "🙂";
+      return "🌟";
+    }
+
+    function safeJsonParse(raw, fallback) {
+      try {
+        const parsed = JSON.parse(raw);
+        return parsed === null || parsed === undefined ? fallback : parsed;
+      } catch (_) {
+        return fallback;
+      }
+    }
+
+    function getLocalDateKey(date) {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "
