@@ -661,7 +661,6 @@
 
     .link-preview-bar a:hover { text-decoration: underline; }
 
-    /* Phase 3: Baking & Recipe Upgrade Box */
     .baking-upgrade-box {
       border: 1px solid #dfd0bc;
       background: #faf4ea;
@@ -1324,7 +1323,6 @@
       background: var(--butter);
     }
 
-    /* Phase 3: Weekly Meal Lineup & Hosting Planner */
     .meal-lineup-card {
       grid-column: span 12;
       background: linear-gradient(180deg, #f4f7ee 0%, #e7ede0 100%);
@@ -1628,6 +1626,352 @@
       line-height: 1.45;
     }
 
+    /* Phase 4: Projects, Goals & Big Milestones */
+    .focus-chapters-card {
+      grid-column: span 12;
+      background: linear-gradient(180deg, #f4eff8 0%, #e7dff0 100%);
+      border-color: #d5c9e3;
+    }
+
+    .focus-add-grid {
+      display: grid;
+      grid-template-columns: 160px 1fr 1fr auto;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .focus-add-grid input,
+    .focus-add-grid select {
+      padding: 9px 11px;
+      border-radius: 12px;
+      border: 1px solid #d4c8e2;
+      background: rgba(255, 250, 242, 0.95);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.86rem;
+      min-width: 0;
+    }
+
+    .chapters-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .chapter-card {
+      background: rgba(255, 250, 242, 0.94);
+      border: 1px solid #d7cce3;
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .chapter-card.done {
+      opacity: 0.72;
+    }
+
+    .chapter-area-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--lavender);
+      color: var(--ink);
+    }
+
+    .chapter-title {
+      margin: 7px 0 6px;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .chapter-card.done .chapter-title {
+      text-decoration: line-through;
+    }
+
+    .chapter-next-step {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 9px 11px;
+      font-size: 0.83rem;
+      line-height: 1.35;
+    }
+
+    .chapter-next-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .chapter-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      border-top: 1px solid #ece3f3;
+      padding-top: 8px;
+    }
+
+    .countdown-card {
+      grid-column: span 7;
+      background: linear-gradient(180deg, #eef4f5 0%, #e0ecee 100%);
+      border-color: #c8dce0;
+    }
+
+    .countdown-add-grid {
+      display: grid;
+      grid-template-columns: 1fr 145px 1fr auto;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .countdown-add-grid input {
+      padding: 9px 11px;
+      border-radius: 12px;
+      border: 1px solid #c6dce0;
+      background: rgba(255, 250, 242, 0.95);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.86rem;
+      min-width: 0;
+    }
+
+    .countdown-notes-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .countdown-notes-row input {
+      padding: 8px 11px;
+      border-radius: 12px;
+      border: 1px solid #c6dce0;
+      background: rgba(255, 250, 242, 0.95);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.84rem;
+    }
+
+    .countdown-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 460px;
+      overflow-y: auto;
+    }
+
+    .trip-card {
+      background: rgba(255, 250, 242, 0.94);
+      border: 1px solid #cadce0;
+      border-radius: 18px;
+      padding: 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .trip-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .trip-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .trip-date-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .countdown-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--butter);
+      color: var(--ink);
+    }
+
+    .countdown-badge.soon {
+      background: var(--peach);
+    }
+
+    .countdown-badge.past {
+      background: var(--bg);
+      color: var(--muted);
+    }
+
+    .trip-notes-box {
+      font-size: 0.82rem;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px 10px;
+      line-height: 1.4;
+    }
+
+    .trip-notes-box a {
+      color: var(--accent-dark);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .trip-notes-box a:hover { text-decoration: underline; }
+
+    .packing-box {
+      border-top: 1px dashed #d5e4e7;
+      padding-top: 8px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .packing-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .packing-add-form {
+      display: flex;
+      gap: 6px;
+    }
+
+    .packing-add-form input {
+      flex: 1;
+      padding: 6px 9px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.8rem;
+    }
+
+    .packing-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pack-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .pack-chip.packed {
+      background: var(--sage);
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .pack-chip-del {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.75rem;
+      padding: 0 2px;
+    }
+
+    .wishlist-card {
+      grid-column: span 5;
+      background: linear-gradient(180deg, #faf1ea 0%, #f1e3d8 100%);
+      border-color: #e4cfc0;
+    }
+
+    .wishlist-add-grid {
+      display: grid;
+      grid-template-columns: 1fr 95px auto;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .wishlist-add-grid input {
+      padding: 9px 11px;
+      border-radius: 12px;
+      border: 1px solid #e0c9b9;
+      background: rgba(255, 250, 242, 0.95);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.86rem;
+      min-width: 0;
+    }
+
+    .wishlist-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 460px;
+      overflow-y: auto;
+    }
+
+    .wish-item {
+      background: rgba(255, 250, 242, 0.94);
+      border: 1px solid #e3cec0;
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .wish-main {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .wish-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .wish-meta {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .wish-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
     .spending-card {
       grid-column: span 6;
       background: linear-gradient(180deg, #f4f6ed 0%, #e9eee2 100%);
@@ -1886,11 +2230,14 @@
         width: 100%;
         grid-template-columns: repeat(7, 1fr);
       }
-      .meal-grid, .hosting-cols {
+      .meal-grid, .hosting-cols, .chapters-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
       .recap-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .focus-add-grid, .countdown-add-grid {
+        grid-template-columns: 1fr 1fr;
       }
     }
 
@@ -1902,7 +2249,7 @@
         justify-content: center;
         padding: 10px;
       }
-      .habits-card, .right-stack, .weekly-card, .spending-card, .todo-card, .zone-card, .cadence-card, .movement-card, .pantry-card, .meal-lineup-card, .hosting-card, .meal-guide-card, .note-card, .review-card {
+      .habits-card, .right-stack, .weekly-card, .spending-card, .todo-card, .zone-card, .cadence-card, .movement-card, .pantry-card, .meal-lineup-card, .hosting-card, .meal-guide-card, .focus-chapters-card, .countdown-card, .wishlist-card, .note-card, .review-card {
         grid-column: span 12;
       }
       .meal-toolbar {
@@ -1913,7 +2260,7 @@
     @media (max-width: 540px) {
       .rail { justify-content: flex-start; overflow-x: auto; }
       .rail-dot { flex: 0 0 44px; }
-      .tiles-grid, .meal-grid, .recap-grid, .hosting-cols, .baking-grid-fields, .hosting-top-grid { grid-template-columns: 1fr; }
+      .tiles-grid, .meal-grid, .recap-grid, .hosting-cols, .baking-grid-fields, .hosting-top-grid, .chapters-grid, .focus-add-grid, .countdown-add-grid, .countdown-notes-row, .wishlist-add-grid { grid-template-columns: 1fr; }
       .spend-form, .todo-add-form { grid-template-columns: 1fr; }
     }
   </style>
@@ -1937,6 +2284,9 @@
       <button class="rail-dot" type="button" data-target="mealLineupCard" title="Weekly Meal Lineup" aria-label="Jump to Weekly Meal Lineup">🗓️</button>
       <button class="rail-dot" type="button" data-target="mealGuideCard" title="Meal Guide" aria-label="Jump to Meal Guide">🍽️</button>
       <button class="rail-dot" type="button" data-target="hostingPlannerCard" title="Dinner & Hosting Planner" aria-label="Jump to Dinner and Hosting Planner">🥂</button>
+      <button class="rail-dot" type="button" data-target="focusChaptersCard" title="Active Focus & Chapters" aria-label="Jump to Active Focus and Chapters">🧭</button>
+      <button class="rail-dot" type="button" data-target="countdownCard" title="Event & Trip Countdowns" aria-label="Jump to Event and Trip Countdowns">🧳</button>
+      <button class="rail-dot" type="button" data-target="wishlistCard" title="Wish List & Someday / Maybe" aria-label="Jump to Wish List and Someday Maybe Board">💭</button>
       <button class="rail-dot" type="button" data-target="promiseCard" title="Promise For The Day" aria-label="Jump to Promise For The Day">💌</button>
       <button class="rail-dot" type="button" data-target="gratitudeCard" title="One Thing I'm Grateful/Happy/Lucky For" aria-label="Jump to Gratitude & Joy">🌷</button>
       <button class="rail-dot" type="button" data-target="reviewBackupCard" title="Weekly Recap & Backup" aria-label="Jump to Weekly Recap and Backup">💾</button>
@@ -1949,6 +2299,7 @@
           <button type="button" class="view-tab-btn active" data-view="all">All</button>
           <button type="button" class="view-tab-btn" data-view="today">Today</button>
           <button type="button" class="view-tab-btn" data-view="meals">Meals & Lists</button>
+          <button type="button" class="view-tab-btn" data-view="milestones">Goals & Trips</button>
           <button type="button" class="view-tab-btn" data-view="review">Review & Backup</button>
         </div>
       </div>
@@ -2312,7 +2663,6 @@
         </div>
       </section>
 
-      <!-- Phase 3: Weekly Meal Lineup -->
       <section class="card meal-lineup-card" id="mealLineupCard" data-views="all,meals">
         <div class="card-head">
           <div class="card-head-left">
@@ -2387,7 +2737,6 @@
         </div>
       </section>
 
-      <!-- Phase 3: Dinner / Hosting Planner -->
       <section class="card hosting-card" id="hostingPlannerCard" data-views="all,meals">
         <div class="card-head">
           <div class="card-head-left">
@@ -2427,6 +2776,80 @@
               <textarea id="hostingShoppingInput" placeholder="Sparkling water&#10;Parmigiano / herbs&#10;Dessert / coffee"></textarea>
             </div>
           </div>
+        </div>
+      </section>
+
+      <!-- Phase 4: Active Focus / Current Chapters -->
+      <section class="card focus-chapters-card" id="focusChaptersCard" data-views="all,milestones">
+        <div class="card-head">
+          <div class="card-head-left">
+            <button type="button" class="collapse-btn" data-collapse-target="focusChaptersBody" aria-expanded="true" aria-label="Toggle Active Focus and Current Chapters">▾</button>
+            <div>
+              <h2>Active Focus & Current Chapters</h2>
+              <p class="weekly-reset-note">Highlight 2–3 current focus areas with one concrete next step so priorities stay clear.</p>
+            </div>
+          </div>
+        </div>
+        <div class="card-body" id="focusChaptersBody">
+          <form class="focus-add-grid" id="focusChapterForm">
+            <select id="focusAreaSelect" aria-label="Focus area">
+              <option value="Career & Work">Career & Work</option>
+              <option value="Home Setup">Home Setup</option>
+              <option value="Trip & Event">Trip & Event</option>
+              <option value="Personal Reset">Personal Reset</option>
+            </select>
+            <input type="text" id="focusChapterTitleInput" placeholder="Chapter or project (e.g. Home office & pantry setup)" maxlength="100" required />
+            <input type="text" id="focusNextStepInput" placeholder="Next concrete step (e.g. Measure shelf & order bins)" maxlength="140" required />
+            <button type="submit" class="btn-primary">+ Add</button>
+          </form>
+          <div class="chapters-grid" id="focusChaptersList"></div>
+        </div>
+      </section>
+
+      <!-- Phase 4: Event & Trip Countdown Cards -->
+      <section class="card countdown-card" id="countdownCard" data-views="all,milestones">
+        <div class="card-head">
+          <div class="card-head-left">
+            <button type="button" class="collapse-btn" data-collapse-target="countdownBody" aria-expanded="true" aria-label="Toggle Event and Trip Countdown Cards">▾</button>
+            <div>
+              <h2>Event & Trip Countdowns</h2>
+              <p class="weekly-reset-note">Track target dates, countdown badges, key notes/links, and packing checklists in one card.</p>
+            </div>
+          </div>
+        </div>
+        <div class="card-body" id="countdownBody">
+          <form class="countdown-add-grid" id="countdownAddForm">
+            <input type="text" id="tripTitleInput" placeholder="Trip or event name (e.g. Autumn coast getaway)" maxlength="100" required />
+            <input type="date" id="tripDateInput" aria-label="Event or trip date" required />
+            <input type="url" id="tripLinkInput" placeholder="Booking / itinerary link (optional)" />
+            <button type="submit" class="btn-primary">+ Add card</button>
+          </form>
+          <div class="countdown-notes-row">
+            <input type="text" id="tripNotesInput" placeholder="Key notes (e.g. check-in 3 PM, train ticket, dress code)" maxlength="180" />
+            <input type="text" id="tripInitialPackInput" placeholder="Starter packing items, comma-separated (optional)" maxlength="180" />
+          </div>
+          <div class="countdown-list" id="countdownList"></div>
+        </div>
+      </section>
+
+      <!-- Phase 4: Wish List & "Someday / Maybe" Board -->
+      <section class="card wishlist-card" id="wishlistCard" data-views="all,milestones">
+        <div class="card-head">
+          <div class="card-head-left">
+            <button type="button" class="collapse-btn" data-collapse-target="wishlistBody" aria-expanded="true" aria-label="Toggle Wish List and Someday Maybe Board">▾</button>
+            <div>
+              <h2>Wish List & "Someday / Maybe"</h2>
+              <p class="weekly-reset-note">Let impulse buys or future ideas sit for a few days before deciding—or move them to Weekly Spending.</p>
+            </div>
+          </div>
+        </div>
+        <div class="card-body" id="wishlistBody">
+          <form class="wishlist-add-grid" id="wishlistAddForm">
+            <input type="text" id="wishItemInput" placeholder="Idea or item (e.g. ceramic baking dish, linen throw)" maxlength="110" required />
+            <input type="number" id="wishPriceInput" placeholder="Est. $" min="0" step="0.01" aria-label="Estimated price" />
+            <button type="submit" class="btn-soft">+ Save idea</button>
+          </form>
+          <div class="wishlist-list" id="wishlistList"></div>
         </div>
       </section>
 
@@ -2540,7 +2963,6 @@
         <a id="recipePreviewLink" href="#" target="_blank" rel="noopener noreferrer">Open recipe / post ↗</a>
       </div>
 
-      <!-- Phase 3: Baking & Recipe Notes Upgrade -->
       <div class="baking-upgrade-box">
         <div class="baking-upgrade-title">Baking & Experiment Notes</div>
         <div class="baking-chips-row" aria-label="Quick insert baking note chips">
@@ -2668,6 +3090,30 @@
       shopping: ""
     };
 
+    const defaultFocusChapters = [
+      {
+        id: "chap-1",
+        area: "Career & Work",
+        title: "Key Milestone & Routine",
+        nextStep: "Pick one high-impact task to finish before noon",
+        done: false
+      },
+      {
+        id: "chap-2",
+        area: "Home Setup",
+        title: "Calm Space & Systems",
+        nextStep: "Clear one surface and set up a simple daily landing spot",
+        done: false
+      },
+      {
+        id: "chap-3",
+        area: "Trip & Event",
+        title: "Upcoming Getaway or Gathering",
+        nextStep: "Lock in dates, key links, and starter packing list",
+        done: false
+      }
+    ];
+
     const moods = [
       { emoji: "🌧️", label: "Rough" },
       { emoji: "☁️", label: "Low" },
@@ -2779,6 +3225,9 @@
       mealGuide: safeJsonParse(storage.getItem("reset_meal_guide_v1"), []),
       mealLineupByWeek: safeJsonParse(storage.getItem("reset_meal_lineup_v1"), {}),
       hostingPlan: safeJsonParse(storage.getItem("reset_hosting_plan_v1"), defaultHostingPlan),
+      focusChapters: safeJsonParse(storage.getItem("reset_focus_chapters_v1"), defaultFocusChapters),
+      countdowns: safeJsonParse(storage.getItem("reset_countdowns_v1"), []),
+      wishlist: safeJsonParse(storage.getItem("reset_wishlist_v1"), []),
       weekly: safeJsonParse(storage.getItem("reset_weekly_v1"), {}),
       weeklyHistoryByStart: safeJsonParse(storage.getItem("reset_weekly_history_v1"), {}),
       activeWeek: Number(storage.getItem("reset_active_week_v1") || "1"),
@@ -2938,6 +3387,18 @@
 
     function saveHostingPlan() {
       storage.setItem("reset_hosting_plan_v1", JSON.stringify(state.hostingPlan));
+    }
+
+    function saveFocusChapters() {
+      storage.setItem("reset_focus_chapters_v1", JSON.stringify(state.focusChapters));
+    }
+
+    function saveCountdowns() {
+      storage.setItem("reset_countdowns_v1", JSON.stringify(state.countdowns));
+    }
+
+    function saveWishlist() {
+      storage.setItem("reset_wishlist_v1", JSON.stringify(state.wishlist));
     }
 
     function createWeeklySnapshot(checked, habits) {
@@ -3104,6 +3565,9 @@
       state.mealGuide = safeJsonParse(storage.getItem("reset_meal_guide_v1"), []);
       state.mealLineupByWeek = safeJsonParse(storage.getItem("reset_meal_lineup_v1"), {});
       state.hostingPlan = safeJsonParse(storage.getItem("reset_hosting_plan_v1"), defaultHostingPlan);
+      state.focusChapters = safeJsonParse(storage.getItem("reset_focus_chapters_v1"), defaultFocusChapters);
+      state.countdowns = safeJsonParse(storage.getItem("reset_countdowns_v1"), []);
+      state.wishlist = safeJsonParse(storage.getItem("reset_wishlist_v1"), []);
       state.weekly = safeJsonParse(storage.getItem("reset_weekly_v1"), {});
       state.weeklyHistoryByStart = safeJsonParse(storage.getItem("reset_weekly_history_v1"), {});
       state.activeWeek = Number(storage.getItem("reset_active_week_v1") || "1");
@@ -3136,6 +3600,9 @@
       renderMealLineup();
       renderMealGuide();
       renderHostingPlan();
+      renderFocusChapters();
+      renderCountdowns();
+      renderWishlist();
       renderWeeklyRecap();
     }
 
@@ -3247,6 +3714,636 @@
       saveGeneralTodos();
       return true;
     }
+
+    function addDayTodoItem(text, dateKey = selectedDate) {
+      const clean = (text || "").trim();
+      if (!clean) return false;
+      const list = getDayTodos(dateKey);
+      const exists = list.some((item) => item.text.trim().toLowerCase() === clean.toLowerCase());
+      if (exists) return false;
+      list.push({
+        id: `todo-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        text: clean,
+        done: false
+      });
+      saveDayTodos();
+      return true;
+    }
+
+    /* Phase 4: Active Focus / Current Chapters */
+    function renderFocusChapters() {
+      if (!Array.isArray(state.focusChapters)) state.focusChapters = [];
+      const listEl = document.getElementById("focusChaptersList");
+      if (!listEl) return;
+      listEl.innerHTML = "";
+
+      if (!state.focusChapters.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.style.gridColumn = "1 / -1";
+        empty.textContent = "No active focus chapters yet. Add 2–3 current chapters above.";
+        listEl.appendChild(empty);
+        return;
+      }
+
+      state.focusChapters.forEach((chap) => {
+        const card = document.createElement("article");
+        card.className = "chapter-card" + (chap.done ? " done" : "");
+
+        const top = document.createElement("div");
+        const badge = document.createElement("span");
+        badge.className = "chapter-area-tag";
+        badge.textContent = chap.area || "Focus";
+
+        const title = document.createElement("h3");
+        title.className = "chapter-title";
+        title.textContent = chap.title;
+
+        const stepBox = document.createElement("div");
+        stepBox.className = "chapter-next-step";
+        const stepLabel = document.createElement("div");
+        stepLabel.className = "chapter-next-label";
+        stepLabel.textContent = "Next concrete step";
+        const stepText = document.createElement("div");
+        stepText.textContent = chap.nextStep || "Define next concrete step";
+        stepBox.append(stepLabel, stepText);
+
+        top.append(badge, title, stepBox);
+
+        const footer = document.createElement("div");
+        footer.className = "chapter-footer";
+
+        const leftBtns = document.createElement("div");
+        leftBtns.style.display = "flex";
+        leftBtns.style.gap = "5px";
+        leftBtns.style.flexWrap = "wrap";
+
+        const doneBtn = document.createElement("button");
+        doneBtn.type = "button";
+        doneBtn.className = "phase2-action-btn";
+        doneBtn.textContent = chap.done ? "Reopen" : "Done ✓";
+        doneBtn.addEventListener("click", () => {
+          chap.done = !chap.done;
+          saveFocusChapters();
+          renderFocusChapters();
+        });
+
+        const toDayBtn = document.createElement("button");
+        toDayBtn.type = "button";
+        toDayBtn.className = "phase2-action-btn";
+        toDayBtn.textContent = "→ Day To Do";
+        toDayBtn.title = "Send next concrete step to selected day's To Do list";
+        toDayBtn.addEventListener("click", () => {
+          if (!chap.nextStep) return;
+          addDayTodoItem(`${chap.nextStep} (${chap.title})`, selectedDate);
+          renderDayTodos();
+          toDayBtn.textContent = "Sent ✓";
+          window.setTimeout(() => { toDayBtn.textContent = "→ Day To Do"; }, 1300);
+        });
+
+        const updateStepBtn = document.createElement("button");
+        updateStepBtn.type = "button";
+        updateStepBtn.className = "phase2-action-btn";
+        updateStepBtn.textContent = "Edit step";
+        updateStepBtn.addEventListener("click", () => {
+          const updated = window.prompt("Update next concrete step:", chap.nextStep || "");
+          if (updated !== null && updated.trim()) {
+            chap.nextStep = updated.trim();
+            saveFocusChapters();
+            renderFocusChapters();
+          }
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "del-btn";
+        delBtn.textContent = "✕";
+        delBtn.setAttribute("aria-label", `Delete chapter ${chap.title}`);
+        delBtn.addEventListener("click", () => {
+          state.focusChapters = state.focusChapters.filter((c) => c.id !== chap.id);
+          saveFocusChapters();
+          renderFocusChapters();
+        });
+
+        leftBtns.append(doneBtn, toDayBtn, updateStepBtn);
+        footer.append(leftBtns, delBtn);
+        card.append(top, footer);
+        listEl.appendChild(card);
+      });
+    }
+
+    document.getElementById("focusChapterForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const areaEl = document.getElementById("focusAreaSelect");
+      const titleEl = document.getElementById("focusChapterTitleInput");
+      const stepEl = document.getElementById("focusNextStepInput");
+      const title = titleEl.value.trim();
+      const nextStep = stepEl.value.trim();
+      if (!title || !nextStep) return;
+
+      state.focusChapters.unshift({
+        id: `chap-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        area: areaEl.value || "Personal Reset",
+        title,
+        nextStep,
+        done: false
+      });
+      saveFocusChapters();
+      titleEl.value = "";
+      stepEl.value = "";
+      renderFocusChapters();
+    });
+
+    /* Phase 4: Event & Trip Countdown Cards */
+    function formatCountdownBadge(targetDateKey) {
+      const todayKey = getLocalDateKey(new Date());
+      const diff = daysBetweenKeys(todayKey, targetDateKey);
+      if (!Number.isFinite(diff)) return { text: "No date", cls: "" };
+      if (diff === 0) return { text: "Today!", cls: "soon" };
+      if (diff === 1) return { text: "Tomorrow (1d)", cls: "soon" };
+      if (diff > 1) return { text: `In ${diff} days`, cls: diff <= 7 ? "soon" : "" };
+      const pastDays = Math.abs(diff);
+      return { text: `${pastDays} ${pastDays === 1 ? "day" : "days"} ago`, cls: "past" };
+    }
+
+    function renderCountdowns() {
+      if (!Array.isArray(state.countdowns)) state.countdowns = [];
+      const listEl = document.getElementById("countdownList");
+      if (!listEl) return;
+      listEl.innerHTML = "";
+
+      if (!state.countdowns.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = "No trips or events added yet. Add a date, notes, and packing checklist above.";
+        listEl.appendChild(empty);
+        return;
+      }
+
+      const sorted = [...state.countdowns].sort((a, b) => String(a.date || "").localeCompare(String(b.date || "")));
+      sorted.forEach((trip) => {
+        const card = document.createElement("article");
+        card.className = "trip-card";
+
+        const header = document.createElement("div");
+        header.className = "trip-header";
+
+        const titleWrap = document.createElement("div");
+        const titleEl = document.createElement("h3");
+        titleEl.className = "trip-title";
+        titleEl.textContent = trip.title;
+
+        const dateObj = parseLocalDate(trip.date);
+        const dateSub = document.createElement("div");
+        dateSub.className = "trip-date-sub";
+        dateSub.textContent = trip.date
+          ? dateObj.toLocaleDateString(undefined, { weekday: "short", month: "long", day: "numeric", year: "numeric" })
+          : "Date TBD";
+        titleWrap.append(titleEl, dateSub);
+
+        const rightMeta = document.createElement("div");
+        rightMeta.style.display = "flex";
+        rightMeta.style.alignItems = "center";
+        rightMeta.style.gap = "6px";
+
+        const cd = formatCountdownBadge(trip.date);
+        const badge = document.createElement("span");
+        badge.className = `countdown-badge ${cd.cls}`;
+        badge.textContent = cd.text;
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "del-btn";
+        delBtn.textContent = "✕";
+        delBtn.setAttribute("aria-label", `Delete trip ${trip.title}`);
+        delBtn.addEventListener("click", () => {
+          state.countdowns = state.countdowns.filter((c) => c.id !== trip.id);
+          saveCountdowns();
+          renderCountdowns();
+        });
+
+        rightMeta.append(badge, delBtn);
+        header.append(titleWrap, rightMeta);
+        card.appendChild(header);
+
+        const safeUrl = sanitizeHttpUrl(trip.url);
+        if (trip.notes || safeUrl) {
+          const notesBox = document.createElement("div");
+          notesBox.className = "trip-notes-box";
+          if (trip.notes) {
+            const p = document.createElement("div");
+            p.textContent = trip.notes;
+            notesBox.appendChild(p);
+          }
+          if (safeUrl) {
+            const a = document.createElement("a");
+            a.href = safeUrl;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            a.textContent = `${safeUrl} ↗`;
+            a.style.display = "inline-block";
+            if (trip.notes) a.style.marginTop = "4px";
+            notesBox.appendChild(a);
+          }
+          card.appendChild(notesBox);
+        }
+
+        const packItems = Array.isArray(trip.packing) ? trip.packing : [];
+        const packedCount = packItems.filter((i) => i.packed).length;
+
+        const packBox = document.createElement("div");
+        packBox.className = "packing-box";
+
+        const packHead = document.createElement("div");
+        packHead.className = "packing-head";
+        packHead.innerHTML = `<span>Packing Checklist</span><span>${packedCount} / ${packItems.length} packed</span>`;
+
+        const packAddForm = document.createElement("form");
+        packAddForm.className = "packing-add-form";
+        const packInput = document.createElement("input");
+        packInput.type = "text";
+        packInput.placeholder = "Add packing item...";
+        packInput.maxLength = 80;
+        const packAddBtn = document.createElement("button");
+        packAddBtn.type = "submit";
+        packAddBtn.className = "phase2-action-btn";
+        packAddBtn.textContent = "+ Pack";
+        packAddForm.append(packInput, packAddBtn);
+        packAddForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const val = packInput.value.trim();
+          if (!val) return;
+          if (!Array.isArray(trip.packing)) trip.packing = [];
+          trip.packing.push({
+            id: `pack-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+            label: val,
+            packed: false
+          });
+          saveCountdowns();
+          renderCountdowns();
+        });
+
+        const packList = document.createElement("div");
+        packList.className = "packing-list";
+        packItems.forEach((pItem) => {
+          const chip = document.createElement("span");
+          chip.className = "pack-chip" + (pItem.packed ? " packed" : "");
+          chip.textContent = `${pItem.packed ? "✓ " : ""}${pItem.label}`;
+          chip.addEventListener("click", () => {
+            pItem.packed = !pItem.packed;
+            saveCountdowns();
+            renderCountdowns();
+          });
+
+          const chipDel = document.createElement("button");
+          chipDel.type = "button";
+          chipDel.className = "pack-chip-del";
+          chipDel.textContent = "×";
+          chipDel.setAttribute("aria-label", `Remove packing item ${pItem.label}`);
+          chipDel.addEventListener("click", (e) => {
+            e.stopPropagation();
+            trip.packing = trip.packing.filter((x) => x.id !== pItem.id);
+            saveCountdowns();
+            renderCountdowns();
+          });
+
+          chip.appendChild(chipDel);
+          packList.appendChild(chip);
+        });
+
+        packBox.append(packHead, packAddForm, packList);
+        card.appendChild(packBox);
+        listEl.appendChild(card);
+      });
+    }
+
+    document.getElementById("countdownAddForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const titleEl = document.getElementById("tripTitleInput");
+      const dateEl = document.getElementById("tripDateInput");
+      const linkEl = document.getElementById("tripLinkInput");
+      const notesEl = document.getElementById("tripNotesInput");
+      const packEl = document.getElementById("tripInitialPackInput");
+
+      const title = titleEl.value.trim();
+      const date = dateEl.value;
+      if (!title || !date) return;
+
+      const starterPack = (packEl.value || "")
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean)
+        .map((label, i) => ({
+          id: `pack-${Date.now()}-${i}-${Math.random().toString(36).slice(2, 5)}`,
+          label,
+          packed: false
+        }));
+
+      state.countdowns.push({
+        id: `trip-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        title,
+        date,
+        url: sanitizeHttpUrl(linkEl.value),
+        notes: notesEl.value.trim(),
+        packing: starterPack
+      });
+      saveCountdowns();
+
+      titleEl.value = "";
+      dateEl.value = "";
+      linkEl.value = "";
+      notesEl.value = "";
+      packEl.value = "";
+      renderCountdowns();
+    });
+
+    /* Phase 4: Wish List & "Someday / Maybe" Board */
+    function renderWishlist() {
+      if (!Array.isArray(state.wishlist)) state.wishlist = [];
+      const listEl = document.getElementById("wishlistList");
+      if (!listEl) return;
+      listEl.innerHTML = "";
+
+      if (!state.wishlist.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = 'No wish list or "someday / maybe" items yet. Save ideas here before spending.';
+        listEl.appendChild(empty);
+        return;
+      }
+
+      const todayKey = getLocalDateKey(new Date());
+      state.wishlist.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "wish-item";
+
+        const main = document.createElement("div");
+        main.className = "wish-main";
+
+        const titleEl = document.createElement("div");
+        titleEl.className = "wish-title";
+        titleEl.textContent = item.title;
+
+        const ageDays = item.addedDate ? Math.max(0, daysBetweenKeys(item.addedDate, todayKey)) : 0;
+        const ageText = ageDays === 0 ? "Added today" : `Sitting ${ageDays} ${ageDays === 1 ? "day" : "days"}`;
+        const priceText = Number(item.price || 0) > 0 ? ` · ~${formatMoney(item.price)}` : "";
+
+        const metaEl = document.createElement("div");
+        metaEl.className = "wish-meta";
+        metaEl.textContent = `${ageText}${priceText}`;
+
+        main.append(titleEl, metaEl);
+
+        const actions = document.createElement("div");
+        actions.className = "wish-actions";
+
+        if (Number(item.price || 0) > 0) {
+          const spendBtn = document.createElement("button");
+          spendBtn.type = "button";
+          spendBtn.className = "phase2-action-btn";
+          spendBtn.textContent = `→ Wk ${state.activeWeek}`;
+          spendBtn.title = `Move to Week ${state.activeWeek} Spending`;
+          spendBtn.addEventListener("click", () => {
+            const wkKey = String(state.activeWeek);
+            if (!state.spending[wkKey]) state.spending[wkKey] = { budget: 0, items: [] };
+            state.spending[wkKey].items.unshift({ desc: item.title, amount: Number(item.price) });
+            saveSpending();
+            state.wishlist = state.wishlist.filter((w) => w.id !== item.id);
+            saveWishlist();
+            renderSpending();
+            renderWishlist();
+          });
+          actions.appendChild(spendBtn);
+        }
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "del-btn";
+        delBtn.textContent = "✕";
+        delBtn.setAttribute("aria-label", `Remove wish list item ${item.title}`);
+        delBtn.addEventListener("click", () => {
+          state.wishlist = state.wishlist.filter((w) => w.id !== item.id);
+          saveWishlist();
+          renderWishlist();
+        });
+
+        actions.appendChild(delBtn);
+        row.append(main, actions);
+        listEl.appendChild(row);
+      });
+    }
+
+    document.getElementById("wishlistAddForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const titleEl = document.getElementById("wishItemInput");
+      const priceEl = document.getElementById("wishPriceInput");
+      const title = titleEl.value.trim();
+      if (!title) return;
+
+      state.wishlist.unshift({
+        id: `wish-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        title,
+        price: Math.max(0, Number(priceEl.value || 0)),
+        addedDate: getLocalDateKey(new Date())
+      });
+      saveWishlist();
+      titleEl.value = "";
+      priceEl.value = "";
+      renderWishlist();
+    });
+
+    /* Phase 3: Weekly Meal Lineup */
+    const lineupDays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+    const lineupMeals = ["lunch", "dinner", "bake"];
+
+    function getLineupForWeek(weekKey) {
+      if (!state.mealLineupByWeek[weekKey]) {
+        state.mealLineupByWeek[weekKey] = {};
+      }
+      lineupDays.forEach((day, idx) => {
+        const dayDate = addDays(weekKey, idx);
+        if (!state.mealLineupByWeek[weekKey][dayDate]) {
+          state.mealLineupByWeek[weekKey][dayDate] = { lunch: "", dinner: "", bake: "" };
+        }
+      });
+      return state.mealLineupByWeek[weekKey];
+    }
+
+    function renderMealLineup() {
+      const tbody = document.getElementById("mealLineupBodyRows");
+      const weekLabel = document.getElementById("mealLineupWeekLabel");
+      const statusEl = document.getElementById("mealLineupStatus");
+      if (!tbody || !weekLabel) return;
+
+      const startObj = parseLocalDate(mealLineupWeekStart);
+      const endObj = parseLocalDate(addDays(mealLineupWeekStart, 6));
+      weekLabel.textContent = `Week of ${startObj.toLocaleDateString(undefined, { month: "short", day: "numeric" })} – ${endObj.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}`;
+
+      const weekData = getLineupForWeek(mealLineupWeekStart);
+      const recipes = Array.isArray(state.mealGuide) ? state.mealGuide : [];
+      let assignedCount = 0;
+
+      tbody.innerHTML = "";
+      lineupDays.forEach((dayName, idx) => {
+        const dayKey = addDays(mealLineupWeekStart, idx);
+        const dayObj = parseLocalDate(dayKey);
+        const slotObj = weekData[dayKey] || { lunch: "", dinner: "", bake: "" };
+
+        const tr = document.createElement("tr");
+        const dayTd = document.createElement("td");
+        dayTd.innerHTML = `<strong>${dayName}</strong><br><span style="font-size:0.75rem;color:var(--muted);">${dayObj.toLocaleDateString(undefined, { month: "short", day: "numeric" })}</span>`;
+        tr.appendChild(dayTd);
+
+        lineupMeals.forEach((mealKey) => {
+          const td = document.createElement("td");
+          const sel = document.createElement("select");
+          sel.className = "lineup-slot-select";
+          sel.setAttribute("aria-label", `${dayName} ${mealKey} recipe`);
+
+          const blankOpt = document.createElement("option");
+          blankOpt.value = "";
+          blankOpt.textContent = "— None —";
+          sel.appendChild(blankOpt);
+
+          recipes.forEach((rec) => {
+            const opt = document.createElement("option");
+            opt.value = rec.id;
+            opt.textContent = rec.title;
+            sel.appendChild(opt);
+          });
+
+          const currentRecipeId = slotObj[mealKey] || "";
+          const matchedRecipe = recipes.find((r) => r.id === currentRecipeId);
+          sel.value = matchedRecipe ? matchedRecipe.id : "";
+          if (matchedRecipe) assignedCount += 1;
+
+          sel.addEventListener("change", () => {
+            slotObj[mealKey] = sel.value;
+            weekData[dayKey] = slotObj;
+            saveMealLineup();
+            renderMealLineup();
+          });
+
+          td.appendChild(sel);
+
+          if (matchedRecipe) {
+            const viewBtn = document.createElement("button");
+            viewBtn.type = "button";
+            viewBtn.className = "lineup-slot-link";
+            viewBtn.textContent = "View recipe ↗";
+            viewBtn.addEventListener("click", () => openRecipeView(matchedRecipe.id));
+            td.appendChild(viewBtn);
+          }
+
+          tr.appendChild(td);
+        });
+
+        tbody.appendChild(tr);
+      });
+
+      if (statusEl) {
+        statusEl.textContent = `${assignedCount} ${assignedCount === 1 ? "slot" : "slots"} planned this week`;
+      }
+    }
+
+    document.getElementById("prevMealWeekBtn").addEventListener("click", () => {
+      mealLineupWeekStart = addDays(mealLineupWeekStart, -7);
+      renderMealLineup();
+    });
+    document.getElementById("currentMealWeekBtn").addEventListener("click", () => {
+      mealLineupWeekStart = getMondayWeekStartKey(getLocalDateKey(new Date()));
+      renderMealLineup();
+    });
+    document.getElementById("nextMealWeekBtn").addEventListener("click", () => {
+      mealLineupWeekStart = addDays(mealLineupWeekStart, 7);
+      renderMealLineup();
+    });
+
+    document.getElementById("pullLineupIngredientsBtn").addEventListener("click", () => {
+      const weekData = getLineupForWeek(mealLineupWeekStart);
+      const chosenIds = new Set();
+      Object.values(weekData).forEach((slots) => {
+        lineupMeals.forEach((mKey) => {
+          if (slots?.[mKey]) chosenIds.add(slots[mKey]);
+        });
+      });
+
+      let addedCount = 0;
+      chosenIds.forEach((recId) => {
+        const rec = state.mealGuide.find((r) => r.id === recId);
+        if (!rec || !rec.ingredients) return;
+        rec.ingredients
+          .split(/\r?\n/)
+          .map((l) => l.replace(/^[-*•]\s*/, "").trim())
+          .filter(Boolean)
+          .forEach((ing) => {
+            if (addGeneralTodoItem(`${ing} (${rec.title})`)) addedCount += 1;
+          });
+      });
+
+      renderGeneralTodos();
+      const statusEl = document.getElementById("mealLineupStatus");
+      if (statusEl) {
+        statusEl.textContent = addedCount > 0
+          ? `Added ${addedCount} ${addedCount === 1 ? "ingredient" : "ingredients"} to General To Do ✓`
+          : chosenIds.size ? "Ingredients already on General To Do" : "Assign recipes first to pull ingredients";
+      }
+    });
+
+    /* Phase 3: Dinner / Hosting Planner */
+    const hostingGuestsInput = document.getElementById("hostingGuestsInput");
+    const hostingOccasionInput = document.getElementById("hostingOccasionInput");
+    const hostingMenuInput = document.getElementById("hostingMenuInput");
+    const hostingTimelineInput = document.getElementById("hostingTimelineInput");
+    const hostingShoppingInput = document.getElementById("hostingShoppingInput");
+
+    function renderHostingPlan() {
+      const plan = state.hostingPlan || defaultHostingPlan;
+      hostingGuestsInput.value = plan.guests || "";
+      hostingOccasionInput.value = plan.occasion || "";
+      hostingMenuInput.value = plan.menu || "";
+      hostingTimelineInput.value = plan.timeline || "";
+      hostingShoppingInput.value = plan.shopping || "";
+    }
+
+    function syncHostingInputsToState() {
+      state.hostingPlan = {
+        guests: hostingGuestsInput.value.trim(),
+        occasion: hostingOccasionInput.value,
+        menu: hostingMenuInput.value,
+        timeline: hostingTimelineInput.value,
+        shopping: hostingShoppingInput.value
+      };
+      saveHostingPlan();
+    }
+
+    [hostingGuestsInput, hostingOccasionInput, hostingMenuInput, hostingTimelineInput, hostingShoppingInput].forEach((el) => {
+      el.addEventListener("input", syncHostingInputsToState);
+    });
+
+    document.getElementById("pushHostingShoppingBtn").addEventListener("click", () => {
+      const lines = (hostingShoppingInput.value || "")
+        .split(/\r?\n/)
+        .map((l) => l.replace(/^[-*•]\s*/, "").trim())
+        .filter(Boolean);
+      let added = 0;
+      const suffix = (hostingOccasionInput.value || "").trim() ? ` (${hostingOccasionInput.value.trim()})` : "";
+      lines.forEach((line) => {
+        if (addGeneralTodoItem(`${line}${suffix}`)) added += 1;
+      });
+      renderGeneralTodos();
+      const btn = document.getElementById("pushHostingShoppingBtn");
+      const prev = btn.textContent;
+      btn.textContent = added > 0 ? `Added ${added} to To Do ✓` : "No new items to add";
+      window.setTimeout(() => { btn.textContent = prev; }, 1500);
+    });
+
+    document.getElementById("clearHostingBtn").addEventListener("click", () => {
+      if (!window.confirm("Clear your Dinner & Hosting Planner scratchpad?")) return;
+      state.hostingPlan = { ...defaultHostingPlan };
+      saveHostingPlan();
+      renderHostingPlan();
+    });
 
     function renderZones() {
       if (!Array.isArray(state.zones)) state.zones = [];
@@ -3585,199 +4682,6 @@
       savePantry();
       nameInput.value = "";
       renderPantry();
-    });
-
-    /* Phase 3: Weekly Meal Lineup */
-    const lineupDays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-    const lineupMeals = ["lunch", "dinner", "bake"];
-
-    function getLineupForWeek(weekKey) {
-      if (!state.mealLineupByWeek[weekKey]) {
-        state.mealLineupByWeek[weekKey] = {};
-      }
-      lineupDays.forEach((day, idx) => {
-        const dayDate = addDays(weekKey, idx);
-        if (!state.mealLineupByWeek[weekKey][dayDate]) {
-          state.mealLineupByWeek[weekKey][dayDate] = { lunch: "", dinner: "", bake: "" };
-        }
-      });
-      return state.mealLineupByWeek[weekKey];
-    }
-
-    function renderMealLineup() {
-      const tbody = document.getElementById("mealLineupBodyRows");
-      const weekLabel = document.getElementById("mealLineupWeekLabel");
-      const statusEl = document.getElementById("mealLineupStatus");
-      if (!tbody || !weekLabel) return;
-
-      const startObj = parseLocalDate(mealLineupWeekStart);
-      const endObj = parseLocalDate(addDays(mealLineupWeekStart, 6));
-      weekLabel.textContent = `Week of ${startObj.toLocaleDateString(undefined, { month: "short", day: "numeric" })} – ${endObj.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}`;
-
-      const weekData = getLineupForWeek(mealLineupWeekStart);
-      const recipes = Array.isArray(state.mealGuide) ? state.mealGuide : [];
-      let assignedCount = 0;
-
-      tbody.innerHTML = "";
-      lineupDays.forEach((dayName, idx) => {
-        const dayKey = addDays(mealLineupWeekStart, idx);
-        const dayObj = parseLocalDate(dayKey);
-        const slotObj = weekData[dayKey] || { lunch: "", dinner: "", bake: "" };
-
-        const tr = document.createElement("tr");
-        const dayTd = document.createElement("td");
-        dayTd.innerHTML = `<strong>${dayName}</strong><br><span style="font-size:0.75rem;color:var(--muted);">${dayObj.toLocaleDateString(undefined, { month: "short", day: "numeric" })}</span>`;
-        tr.appendChild(dayTd);
-
-        lineupMeals.forEach((mealKey) => {
-          const td = document.createElement("td");
-          const sel = document.createElement("select");
-          sel.className = "lineup-slot-select";
-          sel.setAttribute("aria-label", `${dayName} ${mealKey} recipe`);
-
-          const blankOpt = document.createElement("option");
-          blankOpt.value = "";
-          blankOpt.textContent = "— None —";
-          sel.appendChild(blankOpt);
-
-          recipes.forEach((rec) => {
-            const opt = document.createElement("option");
-            opt.value = rec.id;
-            opt.textContent = rec.title;
-            sel.appendChild(opt);
-          });
-
-          const currentRecipeId = slotObj[mealKey] || "";
-          const matchedRecipe = recipes.find((r) => r.id === currentRecipeId);
-          sel.value = matchedRecipe ? matchedRecipe.id : "";
-          if (matchedRecipe) assignedCount += 1;
-
-          sel.addEventListener("change", () => {
-            slotObj[mealKey] = sel.value;
-            weekData[dayKey] = slotObj;
-            saveMealLineup();
-            renderMealLineup();
-          });
-
-          td.appendChild(sel);
-
-          if (matchedRecipe) {
-            const viewBtn = document.createElement("button");
-            viewBtn.type = "button";
-            viewBtn.className = "lineup-slot-link";
-            viewBtn.textContent = "View recipe ↗";
-            viewBtn.addEventListener("click", () => openRecipeView(matchedRecipe.id));
-            td.appendChild(viewBtn);
-          }
-
-          tr.appendChild(td);
-        });
-
-        tbody.appendChild(tr);
-      });
-
-      if (statusEl) {
-        statusEl.textContent = `${assignedCount} ${assignedCount === 1 ? "slot" : "slots"} planned this week`;
-      }
-    }
-
-    document.getElementById("prevMealWeekBtn").addEventListener("click", () => {
-      mealLineupWeekStart = addDays(mealLineupWeekStart, -7);
-      renderMealLineup();
-    });
-    document.getElementById("currentMealWeekBtn").addEventListener("click", () => {
-      mealLineupWeekStart = getMondayWeekStartKey(getLocalDateKey(new Date()));
-      renderMealLineup();
-    });
-    document.getElementById("nextMealWeekBtn").addEventListener("click", () => {
-      mealLineupWeekStart = addDays(mealLineupWeekStart, 7);
-      renderMealLineup();
-    });
-
-    document.getElementById("pullLineupIngredientsBtn").addEventListener("click", () => {
-      const weekData = getLineupForWeek(mealLineupWeekStart);
-      const chosenIds = new Set();
-      Object.values(weekData).forEach((slots) => {
-        lineupMeals.forEach((mKey) => {
-          if (slots?.[mKey]) chosenIds.add(slots[mKey]);
-        });
-      });
-
-      let addedCount = 0;
-      chosenIds.forEach((recId) => {
-        const rec = state.mealGuide.find((r) => r.id === recId);
-        if (!rec || !rec.ingredients) return;
-        rec.ingredients
-          .split(/\r?\n/)
-          .map((l) => l.replace(/^[-*•]\s*/, "").trim())
-          .filter(Boolean)
-          .forEach((ing) => {
-            if (addGeneralTodoItem(`${ing} (${rec.title})`)) addedCount += 1;
-          });
-      });
-
-      renderGeneralTodos();
-      const statusEl = document.getElementById("mealLineupStatus");
-      if (statusEl) {
-        statusEl.textContent = addedCount > 0
-          ? `Added ${addedCount} ${addedCount === 1 ? "ingredient" : "ingredients"} to General To Do ✓`
-          : chosenIds.size ? "Ingredients already on General To Do" : "Assign recipes first to pull ingredients";
-      }
-    });
-
-    /* Phase 3: Dinner / Hosting Planner */
-    const hostingGuestsInput = document.getElementById("hostingGuestsInput");
-    const hostingOccasionInput = document.getElementById("hostingOccasionInput");
-    const hostingMenuInput = document.getElementById("hostingMenuInput");
-    const hostingTimelineInput = document.getElementById("hostingTimelineInput");
-    const hostingShoppingInput = document.getElementById("hostingShoppingInput");
-
-    function renderHostingPlan() {
-      const plan = state.hostingPlan || defaultHostingPlan;
-      hostingGuestsInput.value = plan.guests || "";
-      hostingOccasionInput.value = plan.occasion || "";
-      hostingMenuInput.value = plan.menu || "";
-      hostingTimelineInput.value = plan.timeline || "";
-      hostingShoppingInput.value = plan.shopping || "";
-    }
-
-    function syncHostingInputsToState() {
-      state.hostingPlan = {
-        guests: hostingGuestsInput.value.trim(),
-        occasion: hostingOccasionInput.value,
-        menu: hostingMenuInput.value,
-        timeline: hostingTimelineInput.value,
-        shopping: hostingShoppingInput.value
-      };
-      saveHostingPlan();
-    }
-
-    [hostingGuestsInput, hostingOccasionInput, hostingMenuInput, hostingTimelineInput, hostingShoppingInput].forEach((el) => {
-      el.addEventListener("input", syncHostingInputsToState);
-    });
-
-    document.getElementById("pushHostingShoppingBtn").addEventListener("click", () => {
-      const lines = (hostingShoppingInput.value || "")
-        .split(/\r?\n/)
-        .map((l) => l.replace(/^[-*•]\s*/, "").trim())
-        .filter(Boolean);
-      let added = 0;
-      const suffix = (hostingOccasionInput.value || "").trim() ? ` (${hostingOccasionInput.value.trim()})` : "";
-      lines.forEach((line) => {
-        if (addGeneralTodoItem(`${line}${suffix}`)) added += 1;
-      });
-      renderGeneralTodos();
-      const btn = document.getElementById("pushHostingShoppingBtn");
-      const prev = btn.textContent;
-      btn.textContent = added > 0 ? `Added ${added} to To Do ✓` : "No new items to add";
-      window.setTimeout(() => { btn.textContent = prev; }, 1500);
-    });
-
-    document.getElementById("clearHostingBtn").addEventListener("click", () => {
-      if (!window.confirm("Clear your Dinner & Hosting Planner scratchpad?")) return;
-      state.hostingPlan = { ...defaultHostingPlan };
-      saveHostingPlan();
-      renderHostingPlan();
     });
 
     function renderMealGuide() {
@@ -5012,6 +5916,7 @@
           state.activeWeek = wk;
           saveSpending();
           renderSpending();
+          renderWishlist();
         });
         tabsEl.appendChild(btn);
       });
@@ -5196,48 +6101,56 @@
     });
 
     document.getElementById("nextDayBtn").addEventListener("click", () => {
-      switchDate(addDays(selectedDate, 1));
+      const todayKey = getLocalDateKey(now);
+      if (selectedDate < todayKey) switchDate(addDays(selectedDate, 1));
+    });
+
+    document.getElementById("dashboardDate").addEventListener("change", (event) => {
+      switchDate(event.target.value);
     });
 
     document.getElementById("todayBtn").addEventListener("click", () => {
       switchDate(getLocalDateKey(now));
     });
 
-    document.getElementById("dashboardDate").addEventListener("change", (e) => {
-      switchDate(e.target.value);
-    });
-
-    const calendarPopover = document.getElementById("calendarPopover");
     const calendarToggle = document.getElementById("calendarToggle");
+    const calendarPopover = document.getElementById("calendarPopover");
+
     calendarToggle.addEventListener("click", () => {
-      calendarPopover.hidden = !calendarPopover.hidden;
-      calendarToggle.setAttribute("aria-expanded", String(!calendarPopover.hidden));
-      if (!calendarPopover.hidden) renderCalendar();
+      const isOpen = !calendarPopover.hidden;
+      calendarPopover.hidden = isOpen;
+      calendarToggle.setAttribute("aria-expanded", String(!isOpen));
+      if (!isOpen) {
+        const current = parseLocalDate(selectedDate);
+        calendarMonth = new Date(current.getFullYear(), current.getMonth(), 1);
+        renderCalendar();
+      }
     });
 
     document.getElementById("previousMonthBtn").addEventListener("click", () => {
-      calendarMonth.setMonth(calendarMonth.getMonth() - 1);
+      calendarMonth = new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() - 1, 1);
       renderCalendar();
     });
 
     document.getElementById("nextMonthBtn").addEventListener("click", () => {
-      calendarMonth.setMonth(calendarMonth.getMonth() + 1);
-      renderCalendar();
+      const currentMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+      const nextMonth = new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() + 1, 1);
+      if (nextMonth <= currentMonth) {
+        calendarMonth = nextMonth;
+        renderCalendar();
+      }
     });
 
     document.addEventListener("click", (event) => {
-      if (!document.querySelector(".calendar-wrap").contains(event.target)) {
+      if (!event.target.closest(".calendar-wrap")) {
         calendarPopover.hidden = true;
         calendarToggle.setAttribute("aria-expanded", "false");
       }
     });
 
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && !calendarPopover.hidden) {
-        calendarPopover.hidden = true;
-        calendarToggle.setAttribute("aria-expanded", "false");
-        calendarToggle.focus();
-      }
+    window.addEventListener("focus", refreshWeeklyChecklist);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) refreshWeeklyChecklist();
     });
 
     applyCollapsibleSections();
@@ -5259,12 +6172,12 @@
     renderMealLineup();
     renderMealGuide();
     renderHostingPlan();
+    renderFocusChapters();
+    renderCountdowns();
+    renderWishlist();
     renderWeeklyRecap();
     syncActiveRailOnScroll();
     scheduleWeeklyReset();
-    document.addEventListener("visibilitychange", () => {
-      if (!document.hidden) refreshWeeklyChecklist();
-    });
   </script>
 </body>
 </html>
