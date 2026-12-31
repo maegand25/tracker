@@ -808,6 +808,51 @@
       font-weight: 700;
     }
 
+    .energy-focus-box {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--line);
+      display: grid;
+      gap: 10px;
+    }
+
+    .ef-group-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 6px;
+    }
+
+    .ef-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .ef-chip {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .ef-chip:hover {
+      border-color: #d3bea7;
+    }
+
+    .ef-chip.selected {
+      background: var(--sage);
+      border-color: #b7c9ae;
+      color: var(--ink);
+    }
+
     .sleep-slider-wrap {
       margin-top: 12px;
       padding: 6px 2px 2px;
@@ -1019,7 +1064,8 @@
       margin-bottom: 12px;
     }
 
-    .todo-add-form input {
+    .todo-add-form input,
+    .todo-add-form select {
       padding: 10px 12px;
       border-radius: 12px;
       border: 1px solid #dfd0be;
@@ -1104,6 +1150,128 @@
     }
 
     .todo-move-btn:hover {
+      background: var(--butter);
+    }
+
+    .zone-card {
+      grid-column: span 6;
+      background: linear-gradient(180deg, #f6f1ea 0%, #ece3d5 100%);
+      border-color: #dfd0bc;
+    }
+
+    .cadence-card {
+      grid-column: span 6;
+      background: linear-gradient(180deg, #f6eef2 0%, #ece0e6 100%);
+      border-color: #e0cdd6;
+    }
+
+    .movement-card {
+      grid-column: span 6;
+      background: linear-gradient(180deg, #eef4ef 0%, #e1ebe3 100%);
+      border-color: #cad9cd;
+    }
+
+    .pantry-card {
+      grid-column: span 6;
+      background: linear-gradient(180deg, #f8f3e6 0%, #efe6cf 100%);
+      border-color: #e2d4b4;
+    }
+
+    .phase2-add-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .phase2-add-row input,
+    .phase2-add-row select {
+      flex: 1;
+      min-width: 130px;
+      padding: 9px 11px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(255, 250, 242, 0.95);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.86rem;
+    }
+
+    .phase2-list {
+      max-height: 230px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .phase2-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255, 250, 242, 0.92);
+      border: 1px solid var(--line);
+      font-size: 0.88rem;
+    }
+
+    .phase2-item-main {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .phase2-item-title {
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .phase2-item-meta {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .phase2-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: var(--sage);
+      color: var(--ink);
+      margin-left: 6px;
+    }
+
+    .phase2-badge.due {
+      background: var(--butter);
+    }
+
+    .phase2-badge.low {
+      background: var(--rose);
+    }
+
+    .phase2-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .phase2-action-btn {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      border-radius: 9px;
+      padding: 5px 9px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .phase2-action-btn:hover {
       background: var(--butter);
     }
 
@@ -1552,7 +1720,7 @@
         justify-content: center;
         padding: 10px;
       }
-      .habits-card, .right-stack, .weekly-card, .spending-card, .todo-card, .meal-guide-card, .note-card, .review-card {
+      .habits-card, .right-stack, .weekly-card, .spending-card, .todo-card, .zone-card, .cadence-card, .movement-card, .pantry-card, .meal-guide-card, .note-card, .review-card {
         grid-column: span 12;
       }
       .meal-toolbar {
@@ -1574,12 +1742,16 @@
       <button class="rail-dot active" type="button" data-target="topBanner" title="Overview" aria-label="Jump to Overview">✨</button>
       <button class="rail-dot" type="button" data-target="habitsCard" title="Daily Habits" aria-label="Jump to Daily Habits">🌿</button>
       <button class="rail-dot" type="button" data-target="waterCard" title="Drink Water" aria-label="Jump to Drink Water">💧</button>
-      <button class="rail-dot" type="button" data-target="moodCard" title="How do you feel right now?" aria-label="Jump to Mood Check-In">🌤️</button>
+      <button class="rail-dot" type="button" data-target="moodCard" title="Mood, Energy & Focus" aria-label="Jump to Mood, Energy and Focus Check-In">🌤️</button>
       <button class="rail-dot" type="button" data-target="sleepCard" title="Sleep Rating" aria-label="Jump to Sleep Rating">🌙</button>
       <button class="rail-dot" type="button" data-target="weeklyCard" title="Weekly Checklist" aria-label="Jump to Weekly Checklist">📋</button>
       <button class="rail-dot" type="button" data-target="spendingCard" title="Weekly Spending" aria-label="Jump to Weekly Spending">🧺</button>
       <button class="rail-dot" type="button" data-target="dayTodoCard" title="Daily To Do" aria-label="Jump to Daily To Do">✅</button>
       <button class="rail-dot" type="button" data-target="generalTodoCard" title="General To Do List" aria-label="Jump to General To Do List">📌</button>
+      <button class="rail-dot" type="button" data-target="zoneResetCard" title="Room & Zone Reset" aria-label="Jump to Room and Zone Reset">🏡</button>
+      <button class="rail-dot" type="button" data-target="selfCareCard" title="Body & Self-Care Cadence" aria-label="Jump to Body and Self-Care Cadence">🛁</button>
+      <button class="rail-dot" type="button" data-target="movementLogCard" title="Movement & Trail Log" aria-label="Jump to Movement and Trail Log">🥾</button>
+      <button class="rail-dot" type="button" data-target="pantryCard" title="Pantry & Fridge Staples" aria-label="Jump to Pantry and Fridge Staples">🥕</button>
       <button class="rail-dot" type="button" data-target="mealGuideCard" title="Meal Guide" aria-label="Jump to Meal Guide">🍽️</button>
       <button class="rail-dot" type="button" data-target="promiseCard" title="Promise For The Day" aria-label="Jump to Promise For The Day">💌</button>
       <button class="rail-dot" type="button" data-target="gratitudeCard" title="One Thing I'm Grateful/Happy/Lucky For" aria-label="Jump to Gratitude & Joy">🌷</button>
@@ -1687,12 +1859,23 @@
         <section class="card" id="moodCard" data-views="all,today">
           <div class="card-head">
             <div class="card-head-left">
-              <button type="button" class="collapse-btn" data-collapse-target="moodBody" aria-expanded="true" aria-label="Toggle Mood Check-In">▾</button>
+              <button type="button" class="collapse-btn" data-collapse-target="moodBody" aria-expanded="true" aria-label="Toggle Mood, Energy and Focus Check-In">▾</button>
               <h2>How do you feel right now?</h2>
             </div>
           </div>
           <div class="card-body" id="moodBody">
             <div class="mood-row" id="moodRow"></div>
+
+            <div class="energy-focus-box">
+              <div>
+                <div class="ef-group-label">Energy Level</div>
+                <div class="ef-chips" id="energyChips" role="group" aria-label="Energy level"></div>
+              </div>
+              <div>
+                <div class="ef-group-label">Mental Focus</div>
+                <div class="ef-chips" id="focusChips" role="group" aria-label="Mental focus"></div>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -1853,6 +2036,95 @@
             <button type="submit" class="btn-primary">+ Add</button>
           </form>
           <div class="todo-list" id="generalTodoList"></div>
+        </div>
+      </section>
+
+      <section class="card zone-card" id="zoneResetCard" data-views="all,today">
+        <div class="card-head">
+          <div class="card-head-left">
+            <button type="button" class="collapse-btn" data-collapse-target="zoneResetBody" aria-expanded="true" aria-label="Toggle Room and Zone Reset">▾</button>
+            <div>
+              <h2>Room & Zone Reset</h2>
+              <p class="weekly-reset-note">Quick 10–15 minute resets to keep your home calm without marathon cleaning.</p>
+            </div>
+          </div>
+        </div>
+        <div class="card-body" id="zoneResetBody">
+          <form class="phase2-add-row" id="zoneAddForm">
+            <input type="text" id="zoneNameInput" placeholder="Zone or room (e.g. entryway, desk)" maxlength="80" required />
+            <input type="text" id="zoneCueInput" placeholder="Quick cue (optional)" maxlength="80" />
+            <button type="submit" class="btn-soft">+ Add zone</button>
+          </form>
+          <div class="phase2-list" id="zoneResetList"></div>
+        </div>
+      </section>
+
+      <section class="card cadence-card" id="selfCareCard" data-views="all,today">
+        <div class="card-head">
+          <div class="card-head-left">
+            <button type="button" class="collapse-btn" data-collapse-target="selfCareBody" aria-expanded="true" aria-label="Toggle Body and Self-Care Cadence">▾</button>
+            <div>
+              <h2>Body & Self-Care Cadence</h2>
+              <p class="weekly-reset-note">Gentle intervals for routines that don't need to happen every single day.</p>
+            </div>
+          </div>
+        </div>
+        <div class="card-body" id="selfCareBody">
+          <form class="phase2-add-row" id="selfCareAddForm">
+            <input type="text" id="selfCareTitleInput" placeholder="Routine (e.g. stretch & mobility, hair mask)" maxlength="80" required />
+            <select id="selfCareIntervalSelect" aria-label="Cadence interval in days">
+              <option value="2">Every 2 days</option>
+              <option value="3">Every 3 days</option>
+              <option value="7" selected>Weekly (7d)</option>
+              <option value="14">Every 2 weeks</option>
+            </select>
+            <button type="submit" class="btn-soft">+ Add</button>
+          </form>
+          <div class="phase2-list" id="selfCareList"></div>
+        </div>
+      </section>
+
+      <section class="card movement-card" id="movementLogCard" data-views="all,today">
+        <div class="card-head">
+          <div class="card-head-left">
+            <button type="button" class="collapse-btn" data-collapse-target="movementLogBody" aria-expanded="true" aria-label="Toggle Movement and Trail Log">▾</button>
+            <div>
+              <h2>Movement & Trail Log</h2>
+              <p class="weekly-reset-note">Celebrate walks, hikes, stretches, and outdoor outings—big or small.</p>
+            </div>
+          </div>
+        </div>
+        <div class="card-body" id="movementLogBody">
+          <form class="phase2-add-row" id="movementAddForm">
+            <input type="text" id="movementPlaceInput" placeholder="Trail, walk, or workout" maxlength="100" required />
+            <input type="text" id="movementMetricInput" placeholder="Time or distance (e.g. 45m, 4.2 km)" maxlength="50" />
+            <button type="submit" class="btn-soft">+ Log</button>
+          </form>
+          <div class="phase2-list" id="movementList"></div>
+        </div>
+      </section>
+
+      <section class="card pantry-card" id="pantryCard" data-views="all,meals">
+        <div class="card-head">
+          <div class="card-head-left">
+            <button type="button" class="collapse-btn" data-collapse-target="pantryBody" aria-expanded="true" aria-label="Toggle Pantry and Fridge Staples">▾</button>
+            <div>
+              <h2>Pantry & Fridge Staples</h2>
+              <p class="weekly-reset-note">Keep track of staples and send low items straight to your General To Do list.</p>
+            </div>
+          </div>
+        </div>
+        <div class="card-body" id="pantryBody">
+          <form class="phase2-add-row" id="pantryAddForm">
+            <input type="text" id="pantryItemInput" placeholder="Staple (e.g. eggs, olive oil, yeast)" maxlength="80" required />
+            <select id="pantryStatusSelect" aria-label="Staple stock status">
+              <option value="stocked">Stocked</option>
+              <option value="low">Running low</option>
+              <option value="out">Out</option>
+            </select>
+            <button type="submit" class="btn-soft">+ Add</button>
+          </form>
+          <div class="phase2-list" id="pantryList"></div>
         </div>
       </section>
 
@@ -2076,6 +2348,24 @@
       { id: "weekly-6", title: "Reflect and plan", sub: "Notice a win and choose a focus for next week" }
     ];
 
+    const defaultZones = [
+      { id: "zone-1", name: "Kitchen & counters", cue: "Clear sink & wipe surfaces", lastReset: "" },
+      { id: "zone-2", name: "Entryway & shoes", cue: "Drop zone & coats tidy", lastReset: "" },
+      { id: "zone-3", name: "Living & desk area", cue: "Put stray items back", lastReset: "" }
+    ];
+
+    const defaultSelfCare = [
+      { id: "care-1", title: "Gentle stretch / mobility", intervalDays: 2, lastDone: "" },
+      { id: "care-2", title: "Hair or skin reset", intervalDays: 7, lastDone: "" },
+      { id: "care-3", title: "Digital detox evening", intervalDays: 7, lastDone: "" }
+    ];
+
+    const defaultPantry = [
+      { id: "pantry-1", name: "Eggs", status: "stocked" },
+      { id: "pantry-2", name: "Olive oil", status: "stocked" },
+      { id: "pantry-3", name: "Fresh / dried yeast", status: "low" }
+    ];
+
     const moods = [
       { emoji: "🌧️", label: "Rough" },
       { emoji: "☁️", label: "Low" },
@@ -2083,6 +2373,9 @@
       { emoji: "☀️", label: "Good" },
       { emoji: "✨", label: "Great" }
     ];
+
+    const energyOptions = ["Low battery", "Steady", "Energized"];
+    const focusOptions = ["Scattered", "Moderate", "Dialed in"];
 
     const sleepLabels = {
       1: "Poor",
@@ -2129,6 +2422,16 @@
       const date = parseLocalDate(key);
       date.setDate(date.getDate() + amount);
       return getLocalDateKey(date);
+    }
+
+    function daysBetweenKeys(fromKey, toKey) {
+      if (!fromKey || !toKey) return Infinity;
+      const msPerDay = 86400000;
+      const a = parseLocalDate(fromKey);
+      const b = parseLocalDate(toKey);
+      const utcA = Date.UTC(a.getFullYear(), a.getMonth(), a.getDate());
+      const utcB = Date.UTC(b.getFullYear(), b.getMonth(), b.getDate());
+      return Math.round((utcB - utcA) / msPerDay);
     }
 
     function getWeekStartKey(date) {
@@ -2179,11 +2482,17 @@
       dailyByDate: safeJsonParse(storage.getItem("reset_daily_by_date_v1"), {}),
       waterByDate: safeJsonParse(storage.getItem("reset_water_ml_by_date_v1"), {}),
       moodByDate: safeJsonParse(storage.getItem("reset_mood_by_date_v1"), {}),
+      energyByDate: safeJsonParse(storage.getItem("reset_energy_by_date_v1"), {}),
+      focusByDate: safeJsonParse(storage.getItem("reset_focus_by_date_v1"), {}),
       sleepByDate: safeJsonParse(storage.getItem("reset_sleep_by_date_v1"), {}),
       noteByDate: safeJsonParse(storage.getItem("reset_note_by_date_v1"), {}),
       gratitudeByDate: safeJsonParse(storage.getItem("reset_gratitude_by_date_v1"), {}),
       dayTodosByDate: safeJsonParse(storage.getItem("reset_day_todos_v1"), {}),
       generalTodos: safeJsonParse(storage.getItem("reset_general_todos_v1"), []),
+      zones: safeJsonParse(storage.getItem("reset_zones_v1"), defaultZones),
+      selfCare: safeJsonParse(storage.getItem("reset_self_care_v1"), defaultSelfCare),
+      movementByDate: safeJsonParse(storage.getItem("reset_movement_by_date_v1"), {}),
+      pantry: safeJsonParse(storage.getItem("reset_pantry_v1"), defaultPantry),
       mealGuide: safeJsonParse(storage.getItem("reset_meal_guide_v1"), []),
       weekly: safeJsonParse(storage.getItem("reset_weekly_v1"), {}),
       weeklyHistoryByStart: safeJsonParse(storage.getItem("reset_weekly_history_v1"), {}),
@@ -2291,6 +2600,11 @@
       renderWeeklyRecap();
     }
 
+    function saveEnergyFocusHistory() {
+      storage.setItem("reset_energy_by_date_v1", JSON.stringify(state.energyByDate));
+      storage.setItem("reset_focus_by_date_v1", JSON.stringify(state.focusByDate));
+    }
+
     function saveSleepHistory() {
       storage.setItem("reset_sleep_by_date_v1", JSON.stringify(state.sleepByDate));
       renderWeeklyRecap();
@@ -2310,6 +2624,22 @@
 
     function saveGeneralTodos() {
       storage.setItem("reset_general_todos_v1", JSON.stringify(state.generalTodos));
+    }
+
+    function saveZones() {
+      storage.setItem("reset_zones_v1", JSON.stringify(state.zones));
+    }
+
+    function saveSelfCare() {
+      storage.setItem("reset_self_care_v1", JSON.stringify(state.selfCare));
+    }
+
+    function saveMovement() {
+      storage.setItem("reset_movement_by_date_v1", JSON.stringify(state.movementByDate));
+    }
+
+    function savePantry() {
+      storage.setItem("reset_pantry_v1", JSON.stringify(state.pantry));
     }
 
     function saveMealGuide() {
@@ -2492,11 +2822,17 @@
       state.dailyByDate = safeJsonParse(storage.getItem("reset_daily_by_date_v1"), {});
       state.waterByDate = safeJsonParse(storage.getItem("reset_water_ml_by_date_v1"), {});
       state.moodByDate = safeJsonParse(storage.getItem("reset_mood_by_date_v1"), {});
+      state.energyByDate = safeJsonParse(storage.getItem("reset_energy_by_date_v1"), {});
+      state.focusByDate = safeJsonParse(storage.getItem("reset_focus_by_date_v1"), {});
       state.sleepByDate = safeJsonParse(storage.getItem("reset_sleep_by_date_v1"), {});
       state.noteByDate = safeJsonParse(storage.getItem("reset_note_by_date_v1"), {});
       state.gratitudeByDate = safeJsonParse(storage.getItem("reset_gratitude_by_date_v1"), {});
       state.dayTodosByDate = safeJsonParse(storage.getItem("reset_day_todos_v1"), {});
       state.generalTodos = safeJsonParse(storage.getItem("reset_general_todos_v1"), []);
+      state.zones = safeJsonParse(storage.getItem("reset_zones_v1"), defaultZones);
+      state.selfCare = safeJsonParse(storage.getItem("reset_self_care_v1"), defaultSelfCare);
+      state.movementByDate = safeJsonParse(storage.getItem("reset_movement_by_date_v1"), {});
+      state.pantry = safeJsonParse(storage.getItem("reset_pantry_v1"), defaultPantry);
       state.mealGuide = safeJsonParse(storage.getItem("reset_meal_guide_v1"), []);
       state.weekly = safeJsonParse(storage.getItem("reset_weekly_v1"), {});
       state.weeklyHistoryByStart = safeJsonParse(storage.getItem("reset_weekly_history_v1"), {});
@@ -2517,11 +2853,16 @@
       renderDaily();
       renderWater();
       renderMoods();
+      renderEnergyFocus();
       renderSleepRating();
       renderWeekly();
       renderSpending();
       renderDayTodos();
       renderGeneralTodos();
+      renderZones();
+      renderSelfCare();
+      renderMovement();
+      renderPantry();
       renderMealGuide();
       renderWeeklyRecap();
     }
@@ -2634,6 +2975,345 @@
       saveGeneralTodos();
       return true;
     }
+
+    function renderZones() {
+      if (!Array.isArray(state.zones)) state.zones = [];
+      const listEl = document.getElementById("zoneResetList");
+      listEl.innerHTML = "";
+      if (!state.zones.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = "No rooms or zones added yet.";
+        listEl.appendChild(empty);
+        return;
+      }
+
+      const todayKey = getLocalDateKey(new Date());
+      state.zones.forEach((zone) => {
+        const row = document.createElement("div");
+        row.className = "phase2-item";
+
+        const main = document.createElement("div");
+        main.className = "phase2-item-main";
+
+        const title = document.createElement("div");
+        title.className = "phase2-item-title";
+        title.textContent = zone.name;
+
+        const doneToday = zone.lastReset === todayKey;
+        const badge = document.createElement("span");
+        badge.className = "phase2-badge" + (doneToday ? "" : " due");
+        badge.textContent = doneToday ? "Reset today" : "Ready";
+        title.appendChild(badge);
+
+        const meta = document.createElement("div");
+        meta.className = "phase2-item-meta";
+        const ago = zone.lastReset
+          ? `Last reset: ${daysBetweenKeys(zone.lastReset, todayKey) === 0 ? "Today" : `${daysBetweenKeys(zone.lastReset, todayKey)}d ago`}`
+          : "Not reset yet";
+        meta.textContent = zone.cue ? `${zone.cue} · ${ago}` : ago;
+
+        main.append(title, meta);
+
+        const actions = document.createElement("div");
+        actions.className = "phase2-item-actions";
+
+        const resetBtn = document.createElement("button");
+        resetBtn.type = "button";
+        resetBtn.className = "phase2-action-btn";
+        resetBtn.textContent = "Reset ✓";
+        resetBtn.addEventListener("click", () => {
+          zone.lastReset = todayKey;
+          saveZones();
+          renderZones();
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "del-btn";
+        delBtn.textContent = "✕";
+        delBtn.setAttribute("aria-label", `Remove zone ${zone.name}`);
+        delBtn.addEventListener("click", () => {
+          state.zones = state.zones.filter((z) => z.id !== zone.id);
+          saveZones();
+          renderZones();
+        });
+
+        actions.append(resetBtn, delBtn);
+        row.append(main, actions);
+        listEl.appendChild(row);
+      });
+    }
+
+    document.getElementById("zoneAddForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById("zoneNameInput");
+      const cueInput = document.getElementById("zoneCueInput");
+      const name = nameInput.value.trim();
+      if (!name) return;
+      state.zones.push({
+        id: `zone-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        name,
+        cue: cueInput.value.trim(),
+        lastReset: ""
+      });
+      saveZones();
+      nameInput.value = "";
+      cueInput.value = "";
+      renderZones();
+    });
+
+    function renderSelfCare() {
+      if (!Array.isArray(state.selfCare)) state.selfCare = [];
+      const listEl = document.getElementById("selfCareList");
+      listEl.innerHTML = "";
+      if (!state.selfCare.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = "No self-care routines added yet.";
+        listEl.appendChild(empty);
+        return;
+      }
+
+      const todayKey = getLocalDateKey(new Date());
+      state.selfCare.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "phase2-item";
+
+        const main = document.createElement("div");
+        main.className = "phase2-item-main";
+
+        const interval = Math.max(1, Number(item.intervalDays || 7));
+        const elapsed = item.lastDone ? daysBetweenKeys(item.lastDone, todayKey) : Infinity;
+        const isDue = !item.lastDone || elapsed >= interval;
+
+        const title = document.createElement("div");
+        title.className = "phase2-item-title";
+        title.textContent = item.title;
+
+        const badge = document.createElement("span");
+        badge.className = "phase2-badge" + (isDue ? " due" : "");
+        badge.textContent = isDue ? "Due" : `Next in ${interval - elapsed}d`;
+        title.appendChild(badge);
+
+        const meta = document.createElement("div");
+        meta.className = "phase2-item-meta";
+        const lastText = item.lastDone
+          ? (elapsed === 0 ? "Done today" : `Last done ${elapsed}d ago`)
+          : "Not logged yet";
+        meta.textContent = `Every ${interval}d · ${lastText}`;
+
+        main.append(title, meta);
+
+        const actions = document.createElement("div");
+        actions.className = "phase2-item-actions";
+
+        const doneBtn = document.createElement("button");
+        doneBtn.type = "button";
+        doneBtn.className = "phase2-action-btn";
+        doneBtn.textContent = "Done ✓";
+        doneBtn.addEventListener("click", () => {
+          item.lastDone = todayKey;
+          saveSelfCare();
+          renderSelfCare();
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "del-btn";
+        delBtn.textContent = "✕";
+        delBtn.setAttribute("aria-label", `Remove routine ${item.title}`);
+        delBtn.addEventListener("click", () => {
+          state.selfCare = state.selfCare.filter((s) => s.id !== item.id);
+          saveSelfCare();
+          renderSelfCare();
+        });
+
+        actions.append(doneBtn, delBtn);
+        row.append(main, actions);
+        listEl.appendChild(row);
+      });
+    }
+
+    document.getElementById("selfCareAddForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const titleInput = document.getElementById("selfCareTitleInput");
+      const intervalSelect = document.getElementById("selfCareIntervalSelect");
+      const title = titleInput.value.trim();
+      if (!title) return;
+      state.selfCare.push({
+        id: `care-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        title,
+        intervalDays: Number(intervalSelect.value || 7),
+        lastDone: ""
+      });
+      saveSelfCare();
+      titleInput.value = "";
+      renderSelfCare();
+    });
+
+    function getDayMovement(dateKey = selectedDate) {
+      if (!Array.isArray(state.movementByDate[dateKey])) {
+        state.movementByDate[dateKey] = [];
+      }
+      return state.movementByDate[dateKey];
+    }
+
+    function renderMovement() {
+      const listEl = document.getElementById("movementList");
+      const entries = getDayMovement(selectedDate);
+      listEl.innerHTML = "";
+      if (!entries.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = "No movement or trail logged for this day yet.";
+        listEl.appendChild(empty);
+        return;
+      }
+
+      entries.forEach((entry) => {
+        const row = document.createElement("div");
+        row.className = "phase2-item";
+
+        const main = document.createElement("div");
+        main.className = "phase2-item-main";
+
+        const title = document.createElement("div");
+        title.className = "phase2-item-title";
+        title.textContent = entry.place;
+
+        if (entry.metric) {
+          const badge = document.createElement("span");
+          badge.className = "phase2-badge";
+          badge.textContent = entry.metric;
+          title.appendChild(badge);
+        }
+
+        main.appendChild(title);
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "del-btn";
+        delBtn.textContent = "✕";
+        delBtn.setAttribute("aria-label", `Delete movement entry ${entry.place}`);
+        delBtn.addEventListener("click", () => {
+          state.movementByDate[selectedDate] = getDayMovement(selectedDate).filter((m) => m.id !== entry.id);
+          saveMovement();
+          renderMovement();
+        });
+
+        row.append(main, delBtn);
+        listEl.appendChild(row);
+      });
+    }
+
+    document.getElementById("movementAddForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const placeInput = document.getElementById("movementPlaceInput");
+      const metricInput = document.getElementById("movementMetricInput");
+      const place = placeInput.value.trim();
+      if (!place) return;
+      const list = getDayMovement(selectedDate);
+      list.unshift({
+        id: `move-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        place,
+        metric: metricInput.value.trim()
+      });
+      saveMovement();
+      placeInput.value = "";
+      metricInput.value = "";
+      renderMovement();
+    });
+
+    function renderPantry() {
+      if (!Array.isArray(state.pantry)) state.pantry = [];
+      const listEl = document.getElementById("pantryList");
+      listEl.innerHTML = "";
+      if (!state.pantry.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = "No pantry or fridge staples tracked yet.";
+        listEl.appendChild(empty);
+        return;
+      }
+
+      const statusCycle = { stocked: "low", low: "out", out: "stocked" };
+      const statusText = { stocked: "Stocked", low: "Running low", out: "Out" };
+
+      state.pantry.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "phase2-item";
+
+        const main = document.createElement("div");
+        main.className = "phase2-item-main";
+
+        const title = document.createElement("div");
+        title.className = "phase2-item-title";
+        title.textContent = item.name;
+
+        const badge = document.createElement("span");
+        badge.className = "phase2-badge" + (item.status === "low" || item.status === "out" ? " low" : "");
+        badge.textContent = statusText[item.status] || "Stocked";
+        title.appendChild(badge);
+        main.appendChild(title);
+
+        const actions = document.createElement("div");
+        actions.className = "phase2-item-actions";
+
+        const cycleBtn = document.createElement("button");
+        cycleBtn.type = "button";
+        cycleBtn.className = "phase2-action-btn";
+        cycleBtn.textContent = "Cycle status";
+        cycleBtn.addEventListener("click", () => {
+          item.status = statusCycle[item.status] || "stocked";
+          savePantry();
+          renderPantry();
+        });
+
+        const todoBtn = document.createElement("button");
+        todoBtn.type = "button";
+        todoBtn.className = "phase2-action-btn";
+        todoBtn.textContent = "+ To Do";
+        todoBtn.title = "Add to General To Do list";
+        todoBtn.addEventListener("click", () => {
+          addGeneralTodoItem(`Buy ${item.name}`);
+          renderGeneralTodos();
+          todoBtn.textContent = "Added ✓";
+          window.setTimeout(() => { todoBtn.textContent = "+ To Do"; }, 1200);
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "del-btn";
+        delBtn.textContent = "✕";
+        delBtn.setAttribute("aria-label", `Remove staple ${item.name}`);
+        delBtn.addEventListener("click", () => {
+          state.pantry = state.pantry.filter((p) => p.id !== item.id);
+          savePantry();
+          renderPantry();
+        });
+
+        actions.append(cycleBtn, todoBtn, delBtn);
+        row.append(main, actions);
+        listEl.appendChild(row);
+      });
+    }
+
+    document.getElementById("pantryAddForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById("pantryItemInput");
+      const statusSelect = document.getElementById("pantryStatusSelect");
+      const name = nameInput.value.trim();
+      if (!name) return;
+      state.pantry.push({
+        id: `pantry-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        name,
+        status: statusSelect.value || "stocked"
+      });
+      savePantry();
+      nameInput.value = "";
+      renderPantry();
+    });
 
     function renderMealGuide() {
       if (!Array.isArray(state.mealGuide)) state.mealGuide = [];
@@ -3125,901 +3805,4 @@
           const moveBtn = document.createElement("button");
           moveBtn.type = "button";
           moveBtn.className = "todo-move-btn";
-          moveBtn.textContent = "→ Day";
-          moveBtn.title = "Copy task to selected day's To Do list";
-          moveBtn.setAttribute("aria-label", `Send "${todo.text}" to selected day`);
-          moveBtn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            const dayList = getDayTodos(selectedDate);
-            const exists = dayList.some((item) => item.text.trim().toLowerCase() === todo.text.trim().toLowerCase());
-            if (!exists) {
-              dayList.push({
-                id: `todo-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-                text: todo.text,
-                done: false
-              });
-              saveDayTodos();
-              renderDayTodos();
-            }
-          });
-          actions.appendChild(moveBtn);
-        }
-
-        const delBtn = document.createElement("button");
-        delBtn.type = "button";
-        delBtn.className = "del-btn";
-        delBtn.title = "Delete task";
-        delBtn.setAttribute("aria-label", `Delete general task "${todo.text}"`);
-        delBtn.textContent = "✕";
-        delBtn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          state.generalTodos = state.generalTodos.filter((t) => t.id !== todo.id);
-          saveGeneralTodos();
-          renderGeneralTodos();
-        });
-
-        actions.appendChild(delBtn);
-        left.append(cb, textSpan);
-        row.append(left, actions);
-        listEl.appendChild(row);
-      });
-    }
-
-    document.getElementById("dayTodoForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const input = document.getElementById("dayTodoInput");
-      const text = input.value.trim();
-      if (!text) return;
-
-      const list = getDayTodos(selectedDate);
-      list.push({
-        id: `todo-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-        text,
-        done: false
-      });
-      saveDayTodos();
-      input.value = "";
-      renderDayTodos();
-    });
-
-    document.getElementById("clearCompletedTodoBtn").addEventListener("click", () => {
-      state.dayTodosByDate[selectedDate] = getDayTodos(selectedDate).filter((t) => !t.done);
-      saveDayTodos();
-      renderDayTodos();
-    });
-
-    document.getElementById("generalTodoForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const input = document.getElementById("generalTodoInput");
-      const text = input.value.trim();
-      if (!text) return;
-
-      state.generalTodos.push({
-        id: `gtodo-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-        text,
-        done: false
-      });
-      saveGeneralTodos();
-      input.value = "";
-      renderGeneralTodos();
-    });
-
-    document.getElementById("clearCompletedGeneralTodoBtn").addEventListener("click", () => {
-      state.generalTodos = state.generalTodos.filter((t) => !t.done);
-      saveGeneralTodos();
-      renderGeneralTodos();
-    });
-
-    document.querySelectorAll(".todo-filter-btn[data-filter]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        generalTodoFilter = btn.dataset.filter;
-        renderGeneralTodos();
-      });
-    });
-
-    function getDaily() {
-      return state.dailyByDate[selectedDate] || {};
-    }
-
-    function renderSevenDayStrip() {
-      const strip = document.getElementById("sevenDayStrip");
-      if (!strip) return;
-      strip.innerHTML = "";
-      const todayKey = getLocalDateKey(now);
-      const totalHabits = Math.max(1, state.dailyHabits.length);
-
-      for (let offset = -6; offset <= 0; offset += 1) {
-        const key = addDays(todayKey, offset);
-        const dateObj = parseLocalDate(key);
-        const dayEntries = state.dailyByDate[key] || {};
-        const doneCount = state.dailyHabits.filter((h) => dayEntries[h.id]).length;
-        const litDots = doneCount === 0 ? 0 : Math.min(3, Math.max(1, Math.ceil((doneCount / totalHabits) * 3)));
-
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "week-strip-day" + (key === selectedDate ? " selected" : "");
-        btn.title = `${dateObj.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })} · ${doneCount}/${state.dailyHabits.length} habits`;
-        btn.setAttribute("aria-label", btn.title);
-        btn.setAttribute("aria-pressed", String(key === selectedDate));
-
-        const dow = document.createElement("span");
-        dow.className = "week-strip-dow";
-        dow.textContent = dateObj.toLocaleDateString(undefined, { weekday: "short" }).slice(0, 2);
-
-        const num = document.createElement("span");
-        num.className = "week-strip-num";
-        num.textContent = String(dateObj.getDate());
-
-        const dots = document.createElement("span");
-        dots.className = "week-strip-dots";
-        for (let d = 0; d < 3; d += 1) {
-          const dot = document.createElement("span");
-          dot.className = "week-strip-dot" + (d < litDots ? " active" : "");
-          dots.appendChild(dot);
-        }
-
-        btn.append(dow, num, dots);
-        btn.addEventListener("click", () => switchDate(key));
-        strip.appendChild(btn);
-      }
-    }
-
-    function renderCalendar() {
-      const monthLabel = document.getElementById("calendarMonthLabel");
-      const daysEl = document.getElementById("calendarDays");
-      const year = calendarMonth.getFullYear();
-      const month = calendarMonth.getMonth();
-      const todayKey = getLocalDateKey(now);
-      const currentMonth = new Date(now.getFullYear(), now.getMonth(), 1);
-
-      monthLabel.textContent = calendarMonth.toLocaleDateString(undefined, {
-        month: "long",
-        year: "numeric"
-      });
-      document.getElementById("nextMonthBtn").disabled =
-        calendarMonth.getTime() >= currentMonth.getTime();
-
-      daysEl.innerHTML = "";
-      const firstWeekday = new Date(year, month, 1).getDay();
-      const daysInMonth = new Date(year, month + 1, 0).getDate();
-
-      for (let blank = 0; blank < firstWeekday; blank += 1) {
-        const empty = document.createElement("span");
-        empty.className = "calendar-empty";
-        empty.setAttribute("aria-hidden", "true");
-        daysEl.appendChild(empty);
-      }
-
-      for (let day = 1; day <= daysInMonth; day += 1) {
-        const date = new Date(year, month, day);
-        const dateKey = getLocalDateKey(date);
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "calendar-day";
-        if (dateKey === selectedDate) button.classList.add("selected");
-        if (dateKey === todayKey) button.classList.add("today");
-        button.textContent = String(day);
-        button.setAttribute("aria-label", date.toLocaleDateString(undefined, {
-          month: "long",
-          day: "numeric",
-          year: "numeric"
-        }));
-        button.setAttribute("aria-pressed", String(dateKey === selectedDate));
-        button.disabled = dateKey > todayKey;
-        button.addEventListener("click", () => {
-          switchDate(dateKey);
-          document.getElementById("calendarPopover").hidden = true;
-          document.getElementById("calendarToggle").setAttribute("aria-expanded", "false");
-        });
-        daysEl.appendChild(button);
-      }
-    }
-
-    function renderDateHeader() {
-      const date = parseLocalDate(selectedDate);
-      const todayKey = getLocalDateKey(now);
-      const hour = now.getHours();
-      const timeGreeting = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
-      const dateLabel = date.toLocaleDateString(undefined, {
-        weekday: "long",
-        month: "long",
-        day: "numeric",
-        year: "numeric"
-      });
-
-      document.getElementById("greeting").textContent =
-        isTemplateMode
-          ? "Life & Habit Tracker · Template"
-          : selectedDate === todayKey
-            ? `${timeGreeting} · Life & Habit Tracker`
-            : `Life & Habit Tracker · ${dateLabel}`;
-      document.getElementById("dateSubline").textContent =
-        dateLabel + (isTemplateMode
-          ? " — a reusable template; your entries stay in this browser."
-          : " — one small promise at a time.");
-
-      const dateInput = document.getElementById("dashboardDate");
-      dateInput.value = selectedDate;
-      dateInput.max = todayKey;
-      document.getElementById("nextDayBtn").disabled = selectedDate >= todayKey;
-      document.getElementById("todayBtn").disabled = selectedDate === todayKey;
-      renderCalendar();
-      renderSevenDayStrip();
-    }
-
-    const railButtons = Array.from(document.querySelectorAll(".rail-dot[data-target]"));
-
-    function setActiveRailButton(targetId) {
-      railButtons.forEach((button) => {
-        button.classList.toggle("active", button.dataset.target === targetId);
-      });
-    }
-
-    function scrollToCard(id) {
-      const targetEl = document.getElementById(id);
-      if (targetEl && targetEl.hidden && activeDashboardView !== "all") {
-        activeDashboardView = "all";
-        applyViewFilter();
-      }
-      setActiveRailButton(id);
-      targetEl?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-
-    railButtons.forEach((button) => {
-      button.addEventListener("click", () => scrollToCard(button.dataset.target));
-    });
-
-    function syncActiveRailOnScroll() {
-      const offset = 110;
-      let currentId = railButtons[0]?.dataset.target || "topBanner";
-      railButtons.forEach((button) => {
-        const section = document.getElementById(button.dataset.target);
-        if (section && !section.hidden && section.getBoundingClientRect().top <= offset) {
-          currentId = button.dataset.target;
-        }
-      });
-      setActiveRailButton(currentId);
-    }
-
-    window.addEventListener("scroll", syncActiveRailOnScroll, { passive: true });
-
-    function updateProgressPill() {
-      const daily = getDaily();
-      const total = state.dailyHabits.length;
-      const doneCount = state.dailyHabits.filter((habit) => daily[habit.id]).length;
-      const pill = document.getElementById("progressPill");
-      const allDone = total > 0 && doneCount === total;
-      pill.textContent = allDone
-        ? `All ${total} daily habits done ✨`
-        : `${doneCount} of ${total} daily habits done`;
-      pill.classList.toggle("complete", allDone);
-      renderSevenDayStrip();
-    }
-
-    function createHabitAction(text, label, action, className) {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = className;
-      button.textContent = text;
-      button.setAttribute("aria-label", label);
-      button.addEventListener("click", (event) => {
-        event.stopPropagation();
-        action();
-      });
-      return button;
-    }
-
-    function renderDaily() {
-      const grid = document.getElementById("tilesGrid");
-      grid.innerHTML = "";
-      const daily = getDaily();
-      if (!state.dailyHabits.length) {
-        const empty = document.createElement("div");
-        empty.className = "empty-state";
-        empty.textContent = "No daily habits yet. Add one to get started.";
-        grid.appendChild(empty);
-      }
-      state.dailyHabits.forEach((habit, idx) => {
-        const isDone = !!daily[habit.id];
-        const wrap = document.createElement("div");
-        wrap.className = "habit-tile-wrap";
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = `habit-tile ${habit.color || "t-peach"}` + (isDone ? " done" : "");
-        btn.setAttribute("aria-pressed", String(isDone));
-        const top = document.createElement("div");
-        top.className = "tile-top";
-        const label = document.createElement("span");
-        label.textContent = `HABIT ${String(idx + 1).padStart(2, "0")}`;
-        const badge = document.createElement("span");
-        badge.className = "check-badge";
-        badge.textContent = isDone ? "✓" : "";
-        top.append(label, badge);
-        const content = document.createElement("div");
-        const title = document.createElement("div");
-        title.className = "tile-title";
-        title.textContent = habit.title;
-        content.appendChild(title);
-        if (habit.sub) {
-          const sub = document.createElement("div");
-          sub.className = "tile-sub";
-          sub.textContent = habit.sub;
-          content.appendChild(sub);
-        }
-        btn.append(top, content);
-        btn.addEventListener("click", () => {
-          const dailyForDate = getDaily();
-          dailyForDate[habit.id] = !dailyForDate[habit.id];
-          state.dailyByDate[selectedDate] = dailyForDate;
-          saveDailyHistory();
-          renderDaily();
-          updateProgressPill();
-        });
-        const actions = document.createElement("div");
-        actions.className = "habit-actions";
-        actions.append(
-          createHabitAction("Edit", "Edit habit", () => openHabitDialog("daily", habit.id), "habit-edit-btn"),
-          createHabitAction("×", "Remove habit", () => removeHabit("daily", habit.id), "habit-delete-btn")
-        );
-        wrap.append(btn, actions);
-        grid.appendChild(wrap);
-      });
-      updateProgressPill();
-    }
-
-    function renderWater() {
-      const amount = Math.max(0, Number(state.waterByDate[selectedDate] || 0));
-      state.waterByDate[selectedDate] = amount;
-      saveWaterHistory();
-      document.getElementById("waterCountLabel").textContent =
-        `${amount.toLocaleString()} / 2,200 ml`;
-      document.getElementById("waterRemainingLabel").textContent =
-        amount >= 2200
-          ? `Goal reached! ${amount.toLocaleString()} ml (${(amount / 1000).toFixed(2)} L)`
-          : `${(2200 - amount).toLocaleString()} ml to your 2.2 L goal`;
-      document.getElementById("glassFill").style.height = `${Math.min(100, (amount / 2200) * 100)}%`;
-    }
-
-    function renderMoods() {
-      const row = document.getElementById("moodRow");
-      row.innerHTML = "";
-      const selectedMood = state.moodByDate[selectedDate] || "";
-      moods.forEach((m) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "mood-btn" + (selectedMood === m.label ? " selected" : "");
-        b.innerHTML = `<span>${m.emoji}</span><span>${m.label}</span>`;
-        b.addEventListener("click", () => {
-          state.moodByDate[selectedDate] = m.label;
-          saveMoodHistory();
-          renderMoods();
-        });
-        row.appendChild(b);
-      });
-    }
-
-    function renderSleepAverageHint() {
-      const hintEl = document.getElementById("sleepAvgHint");
-      if (!hintEl) return;
-      const scores = [];
-      for (let i = -6; i <= 0; i += 1) {
-        const k = addDays(selectedDate, i);
-        const val = Number(state.sleepByDate?.[k] || 0);
-        if (val >= 1 && val <= 10) scores.push(val);
-      }
-      if (!scores.length) {
-        hintEl.textContent = "";
-        return;
-      }
-      const avg = (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(1);
-      hintEl.textContent = `7-day window avg: ${avg} / 10 across ${scores.length} logged ${scores.length === 1 ? "night" : "nights"}`;
-    }
-
-    function updateSleepVisuals(score) {
-      const slider = document.getElementById("sleepSlider");
-      const labelEl = document.getElementById("sleepRatingLabel");
-      const clearBtn = document.getElementById("clearSleepRatingBtn");
-      if (!slider || !labelEl || !clearBtn) return;
-
-      if (score >= 1 && score <= 10) {
-        const pct = ((score - 1) / 9) * 100;
-        slider.value = String(score);
-        slider.style.setProperty("--sleep-pct", `${pct}%`);
-        labelEl.innerHTML = `<span class="sleep-rating-badge">${getSleepEmoji(score)} ${score} / 10</span> ${sleepLabels[score] || ""}`;
-        clearBtn.hidden = false;
-      } else {
-        slider.value = "5";
-        slider.style.setProperty("--sleep-pct", "0%");
-        labelEl.textContent = "1 = poor · 10 = restful";
-        clearBtn.hidden = true;
-      }
-      renderSleepAverageHint();
-    }
-
-    function renderSleepRating() {
-      const saved = Number(state.sleepByDate?.[selectedDate] || 0);
-      updateSleepVisuals(saved);
-    }
-
-    const sleepSliderEl = document.getElementById("sleepSlider");
-    if (sleepSliderEl) {
-      sleepSliderEl.addEventListener("input", () => {
-        const val = Number(sleepSliderEl.value);
-        if (!state.sleepByDate) state.sleepByDate = {};
-        state.sleepByDate[selectedDate] = val;
-        updateSleepVisuals(val);
-      });
-
-      sleepSliderEl.addEventListener("change", () => {
-        saveSleepHistory();
-      });
-    }
-
-    document.getElementById("clearSleepRatingBtn").addEventListener("click", () => {
-      if (state.sleepByDate) {
-        delete state.sleepByDate[selectedDate];
-        saveSleepHistory();
-      }
-      updateSleepVisuals(0);
-    });
-
-    function renderWeekly() {
-      const wrap = document.getElementById("weeklyList");
-      wrap.innerHTML = "";
-      const currentWeekStart = getWeekStartKey(new Date());
-      const isCurrentWeek = viewedWeeklyStart === currentWeekStart;
-      const snapshot = isCurrentWeek
-        ? createWeeklySnapshot(state.weekly, state.weeklyHabits)
-        : state.weeklyHistoryByStart[viewedWeeklyStart];
-      const periodStart = parseLocalDate(viewedWeeklyStart);
-      const periodEnd = parseLocalDate(addDays(viewedWeeklyStart, 6));
-      const startLabel = periodStart.toLocaleDateString(undefined, { month: "short", day: "numeric" });
-      const endLabel = periodEnd.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
-      document.getElementById("weeklyPeriodLabel").textContent = `${startLabel} – ${endLabel}`;
-      document.getElementById("nextChecklistWeekBtn").disabled = viewedWeeklyStart >= currentWeekStart;
-      document.getElementById("currentChecklistWeekBtn").disabled = isCurrentWeek;
-      document.getElementById("addWeeklyHabitBtn").disabled = !isCurrentWeek;
-
-      if (!snapshot) {
-        document.getElementById("weeklyCompletionCount").textContent = "No saved checklist data for this week.";
-        const empty = document.createElement("div");
-        empty.className = "empty-state";
-        empty.textContent = "Weekly history starts being saved from this week onward.";
-        wrap.appendChild(empty);
-        return;
-      }
-      const checkedCount = snapshot.habits.filter((habit) => snapshot.checked[habit.id]).length;
-      document.getElementById("weeklyCompletionCount").textContent =
-        `${checkedCount} of ${snapshot.habits.length} items checked${isCurrentWeek ? "" : " · Past week"}`;
-
-      if (!snapshot.habits.length) {
-        const empty = document.createElement("div");
-        empty.className = "empty-state";
-        empty.textContent = "No weekly habits for this week.";
-        wrap.appendChild(empty);
-      }
-      snapshot.habits.forEach((habit) => {
-        const isDone = !!snapshot.checked[habit.id];
-        const row = document.createElement("div");
-        row.className = "weekly-item" + (isDone ? " done" : "");
-        const cb = document.createElement("input");
-        cb.type = "checkbox";
-        cb.checked = isDone;
-        cb.disabled = !isCurrentWeek;
-        cb.setAttribute("aria-label", `Mark ${habit.title} complete`);
-        cb.addEventListener("change", () => {
-          state.weekly[habit.id] = cb.checked;
-          storage.setItem("reset_weekly_v1", JSON.stringify(state.weekly));
-          saveCurrentWeeklySnapshot();
-          saveWeeklyHistory();
-          renderWeekly();
-        });
-        const content = document.createElement("div");
-        content.className = "weekly-item-content";
-        const title = document.createElement("div");
-        title.className = "weekly-item-title";
-        title.textContent = habit.title;
-        content.appendChild(title);
-        if (habit.sub) {
-          const sub = document.createElement("div");
-          sub.className = "weekly-item-sub";
-          sub.textContent = habit.sub;
-          content.appendChild(sub);
-        }
-        const actions = document.createElement("div");
-        actions.className = "habit-actions";
-        if (isCurrentWeek) {
-          actions.append(
-            createHabitAction("Edit", "Edit habit", () => openHabitDialog("weekly", habit.id), "habit-edit-btn"),
-            createHabitAction("×", "Remove habit", () => removeHabit("weekly", habit.id), "habit-delete-btn")
-          );
-        }
-        row.append(cb, content);
-        if (isCurrentWeek) row.appendChild(actions);
-        wrap.appendChild(row);
-      });
-    }
-
-    let editingHabit = null;
-    const habitDialog = document.getElementById("habitDialog");
-    const habitForm = document.getElementById("habitForm");
-    const habitTitleInput = document.getElementById("habitTitleInput");
-    const habitDetailInput = document.getElementById("habitDetailInput");
-
-    function openHabitDialog(type, habitId = null) {
-      const habits = type === "daily" ? state.dailyHabits : state.weeklyHabits;
-      const habit = habits.find((item) => item.id === habitId);
-      editingHabit = { type, habitId };
-      document.getElementById("habitDialogTitle").textContent =
-        `${habit ? "Edit" : "Add"} ${type} habit`;
-      habitTitleInput.value = habit?.title || "";
-      habitDetailInput.value = habit?.sub || "";
-      habitDialog.showModal();
-      habitTitleInput.focus();
-    }
-
-    habitForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const title = habitTitleInput.value.trim();
-      if (!title || !editingHabit) return;
-      const habits = editingHabit.type === "daily" ? state.dailyHabits : state.weeklyHabits;
-      const habit = habits.find((item) => item.id === editingHabit.habitId);
-      const colorClasses = ["t-peach", "t-sage", "t-butter", "t-sky", "t-lavender", "t-rose"];
-      if (habit) {
-        habit.title = title;
-        habit.sub = habitDetailInput.value.trim();
-      } else {
-        const newHabit = {
-          id: `habit-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-          title,
-          sub: habitDetailInput.value.trim()
-        };
-        if (editingHabit.type === "daily") {
-          newHabit.color = colorClasses[habits.length % colorClasses.length];
-        }
-        habits.push(newHabit);
-      }
-      saveHabitSettings();
-      if (editingHabit.type === "weekly") {
-        saveCurrentWeeklySnapshot();
-        saveWeeklyHistory();
-      }
-      habitDialog.close();
-      renderDaily();
-      renderWeekly();
-      editingHabit = null;
-    });
-
-    function removeHabit(type, habitId) {
-      if (!window.confirm("Remove this habit? Its saved progress will remain in history.")) return;
-      if (type === "daily") {
-        state.dailyHabits = state.dailyHabits.filter((habit) => habit.id !== habitId);
-        renderDaily();
-      } else {
-        state.weeklyHabits = state.weeklyHabits.filter((habit) => habit.id !== habitId);
-        delete state.weekly[habitId];
-        storage.setItem("reset_weekly_v1", JSON.stringify(state.weekly));
-        saveCurrentWeeklySnapshot();
-        saveWeeklyHistory();
-        renderWeekly();
-      }
-      saveHabitSettings();
-    }
-
-    document.getElementById("cancelHabitBtn").addEventListener("click", () => habitDialog.close());
-    habitDialog.addEventListener("close", () => { editingHabit = null; });
-
-    const dailyHeading = document.getElementById("dailyHeading");
-    const weeklyHeading = document.getElementById("weeklyHeading");
-    dailyHeading.textContent = state.dailyHeading;
-    weeklyHeading.textContent = state.weeklyHeading;
-
-    const templateModeLink = document.getElementById("templateModeLink");
-    if (isTemplateMode && templateModeLink) {
-      document.title = "Life & Habit Tracker · Shareable Template";
-      templateModeLink.textContent = "Back to personal dashboard";
-      templateModeLink.href = window.location.pathname;
-      templateModeLink.removeAttribute("target");
-    }
-
-    dailyHeading.addEventListener("blur", () => {
-      state.dailyHeading = dailyHeading.textContent.trim() || "Daily Habits";
-      dailyHeading.textContent = state.dailyHeading;
-      saveHabitSettings();
-    });
-    weeklyHeading.addEventListener("blur", () => {
-      state.weeklyHeading = weeklyHeading.textContent.trim() || "Weekly Checklist";
-      weeklyHeading.textContent = state.weeklyHeading;
-      saveHabitSettings();
-    });
-    document.getElementById("renameDailyHeadingBtn").addEventListener("click", () => dailyHeading.focus());
-    document.getElementById("renameWeeklyHeadingBtn").addEventListener("click", () => weeklyHeading.focus());
-    document.getElementById("addDailyHabitBtn").addEventListener("click", () => openHabitDialog("daily"));
-    document.getElementById("addWeeklyHabitBtn").addEventListener("click", () => openHabitDialog("weekly"));
-    document.getElementById("previousChecklistWeekBtn").addEventListener("click", () => {
-      viewedWeeklyStart = addDays(viewedWeeklyStart, -7);
-      renderWeekly();
-    });
-    document.getElementById("nextChecklistWeekBtn").addEventListener("click", () => {
-      const nextWeekStart = addDays(viewedWeeklyStart, 7);
-      if (nextWeekStart <= getWeekStartKey(new Date())) {
-        viewedWeeklyStart = nextWeekStart;
-        renderWeekly();
-      }
-    });
-    document.getElementById("currentChecklistWeekBtn").addEventListener("click", () => {
-      viewedWeeklyStart = getWeekStartKey(new Date());
-      renderWeekly();
-    });
-
-    function saveSpending() {
-      storage.setItem("reset_spending_v1", JSON.stringify(state.spending));
-      storage.setItem("reset_active_week_v1", String(state.activeWeek));
-      renderWeeklyRecap();
-    }
-
-    function renderSpending() {
-      const wkKey = String(state.activeWeek);
-      if (!state.spending[wkKey]) {
-        state.spending[wkKey] = { budget: 0, items: [] };
-      }
-      const wkData = state.spending[wkKey];
-
-      const tabsEl = document.getElementById("weekTabs");
-      tabsEl.innerHTML = "";
-      [1, 2, 3, 4].forEach((wk) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "week-tab" + (wk === state.activeWeek ? " active" : "");
-        btn.textContent = `Wk ${wk}`;
-        btn.addEventListener("click", () => {
-          state.activeWeek = wk;
-          saveSpending();
-          renderSpending();
-        });
-        tabsEl.appendChild(btn);
-      });
-
-      const totalSpent = wkData.items.reduce((sum, item) => sum + Number(item.amount || 0), 0);
-      document.getElementById("weekSpentLabel").textContent = `Week ${state.activeWeek} Spent`;
-      document.getElementById("weekSpentVal").textContent = formatMoney(totalSpent);
-
-      const budgetVal = Number(wkData.budget || 0);
-      const budgetInput = document.getElementById("weeklyBudgetInput");
-      budgetInput.value = budgetVal > 0 ? budgetVal : "";
-
-      const remEl = document.getElementById("weekRemainingVal");
-      const progFill = document.getElementById("spendProgressFill");
-      const progText = document.getElementById("spendProgressText");
-      const progPct = document.getElementById("spendProgressPct");
-
-      if (budgetVal > 0) {
-        const rem = budgetVal - totalSpent;
-        const pctRaw = (totalSpent / budgetVal) * 100;
-        const pctClamped = Math.min(100, Math.max(0, pctRaw));
-        const isOver = rem < 0;
-
-        remEl.textContent = formatMoney(rem);
-        remEl.style.color = isOver ? "#a63a4e" : "#657652";
-
-        progFill.style.width = `${pctClamped}%`;
-        progFill.classList.toggle("over", isOver);
-        progText.textContent = isOver
-          ? `Over cap by ${formatMoney(Math.abs(rem))}`
-          : `${formatMoney(rem)} left of ${formatMoney(budgetVal)} cap`;
-        progPct.textContent = `${Math.round(pctRaw)}%`;
-      } else {
-        remEl.textContent = "No cap set";
-        remEl.style.color = "var(--muted)";
-        progFill.style.width = "0%";
-        progFill.classList.remove("over");
-        progText.textContent = "Set a weekly cap to track budget usage";
-        progPct.textContent = "";
-      }
-
-      const listEl = document.getElementById("expenseList");
-      listEl.innerHTML = "";
-      if (!wkData.items.length) {
-        listEl.innerHTML = `<div class="empty-state">No expenses logged for Week ${state.activeWeek} yet.</div>`;
-      } else {
-        wkData.items.forEach((item, idx) => {
-          const row = document.createElement("div");
-          row.className = "expense-item";
-          const titleSpan = document.createElement("span");
-          titleSpan.textContent = item.desc;
-
-          const metaDiv = document.createElement("div");
-          metaDiv.className = "expense-meta";
-
-          const amtSpan = document.createElement("span");
-          amtSpan.className = "expense-amt";
-          amtSpan.textContent = formatMoney(item.amount);
-
-          const delBtn = document.createElement("button");
-          delBtn.type = "button";
-          delBtn.className = "del-btn";
-          delBtn.title = "Remove item";
-          delBtn.textContent = "✕";
-          delBtn.addEventListener("click", () => {
-            wkData.items.splice(idx, 1);
-            saveSpending();
-            renderSpending();
-          });
-
-          metaDiv.append(amtSpan, delBtn);
-          row.append(titleSpan, metaDiv);
-          listEl.appendChild(row);
-        });
-      }
-      renderWeeklyRecap();
-    }
-
-    document.getElementById("weeklyBudgetInput").addEventListener("input", (e) => {
-      const wkKey = String(state.activeWeek);
-      if (!state.spending[wkKey]) state.spending[wkKey] = { budget: 0, items: [] };
-      state.spending[wkKey].budget = Math.max(0, Number(e.target.value || 0));
-      saveSpending();
-      renderSpending();
-    });
-
-    document.getElementById("expenseForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const descInput = document.getElementById("expenseDesc");
-      const amtInput = document.getElementById("expenseAmount");
-      const desc = descInput.value.trim();
-      const amount = Number(amtInput.value);
-      if (!desc || !Number.isFinite(amount) || amount <= 0) return;
-
-      const wkKey = String(state.activeWeek);
-      if (!state.spending[wkKey]) state.spending[wkKey] = { budget: 0, items: [] };
-      state.spending[wkKey].items.unshift({ desc, amount });
-      saveSpending();
-
-      descInput.value = "";
-      amtInput.value = "";
-      renderSpending();
-    });
-
-    const waterAmountForm = document.getElementById("waterAmountForm");
-    const waterAmountInput = document.getElementById("waterAmountInput");
-
-    function addWaterAmount(ml) {
-      const safeMl = Number(ml);
-      if (!Number.isSafeInteger(safeMl) || safeMl < 1) return;
-      const currentAmount = Number(state.waterByDate[selectedDate] || 0);
-      state.waterByDate[selectedDate] = Math.max(0, currentAmount + safeMl);
-      saveWaterHistory();
-      renderWater();
-    }
-
-    function adjustWaterAmount(direction) {
-      const amountToAdjust = Number(waterAmountInput.value);
-      if (!Number.isSafeInteger(amountToAdjust) || amountToAdjust < 1) {
-        waterAmountInput.reportValidity();
-        return;
-      }
-      const currentAmount = Number(state.waterByDate[selectedDate] || 0);
-      state.waterByDate[selectedDate] = Math.max(0, currentAmount + direction * amountToAdjust);
-      saveWaterHistory();
-      renderWater();
-    }
-
-    document.querySelectorAll(".water-preset-btn[data-ml]").forEach((btn) => {
-      btn.addEventListener("click", () => addWaterAmount(Number(btn.dataset.ml)));
-    });
-
-    waterAmountForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-      adjustWaterAmount(1);
-    });
-
-    document.getElementById("removeWaterBtn").addEventListener("click", () => {
-      adjustWaterAmount(-1);
-    });
-
-    document.getElementById("clearDailyBtn").addEventListener("click", () => {
-      state.dailyByDate[selectedDate] = {};
-      saveDailyHistory();
-      renderDaily();
-    });
-
-    const noteEl = document.getElementById("reflectionBox");
-    noteEl.value = state.noteByDate[selectedDate] || "";
-    noteEl.addEventListener("input", () => {
-      state.noteByDate[selectedDate] = noteEl.value;
-      saveNoteHistory();
-    });
-
-    const gratitudeEl = document.getElementById("gratitudeBox");
-    gratitudeEl.value = state.gratitudeByDate[selectedDate] || "";
-    gratitudeEl.addEventListener("input", () => {
-      state.gratitudeByDate[selectedDate] = gratitudeEl.value;
-      saveGratitudeHistory();
-    });
-
-    function switchDate(newDate) {
-      const todayKey = getLocalDateKey(now);
-      if (!newDate || newDate > todayKey) return;
-      selectedDate = newDate;
-      const date = parseLocalDate(newDate);
-      calendarMonth = new Date(date.getFullYear(), date.getMonth(), 1);
-      renderDateHeader();
-      renderDaily();
-      renderWater();
-      renderMoods();
-      renderSleepRating();
-      renderDayTodos();
-      noteEl.value = state.noteByDate[selectedDate] || "";
-      gratitudeEl.value = state.gratitudeByDate[selectedDate] || "";
-    }
-
-    document.getElementById("previousDayBtn").addEventListener("click", () => {
-      switchDate(addDays(selectedDate, -1));
-    });
-
-    document.getElementById("nextDayBtn").addEventListener("click", () => {
-      switchDate(addDays(selectedDate, 1));
-    });
-
-    document.getElementById("todayBtn").addEventListener("click", () => {
-      switchDate(getLocalDateKey(now));
-    });
-
-    document.getElementById("dashboardDate").addEventListener("change", (e) => {
-      switchDate(e.target.value);
-    });
-
-    const calendarPopover = document.getElementById("calendarPopover");
-    const calendarToggle = document.getElementById("calendarToggle");
-    calendarToggle.addEventListener("click", () => {
-      calendarPopover.hidden = !calendarPopover.hidden;
-      calendarToggle.setAttribute("aria-expanded", String(!calendarPopover.hidden));
-      if (!calendarPopover.hidden) renderCalendar();
-    });
-
-    document.getElementById("previousMonthBtn").addEventListener("click", () => {
-      calendarMonth.setMonth(calendarMonth.getMonth() - 1);
-      renderCalendar();
-    });
-
-    document.getElementById("nextMonthBtn").addEventListener("click", () => {
-      calendarMonth.setMonth(calendarMonth.getMonth() + 1);
-      renderCalendar();
-    });
-
-    document.addEventListener("click", (event) => {
-      if (!document.querySelector(".calendar-wrap").contains(event.target)) {
-        calendarPopover.hidden = true;
-        calendarToggle.setAttribute("aria-expanded", "false");
-      }
-    });
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && !calendarPopover.hidden) {
-        calendarPopover.hidden = true;
-        calendarToggle.setAttribute("aria-expanded", "false");
-        calendarToggle.focus();
-      }
-    });
-
-    applyCollapsibleSections();
-    applyViewFilter();
-    renderDateHeader();
-    renderDaily();
-    renderWater();
-    renderMoods();
-    renderSleepRating();
-    renderWeekly();
-    renderSpending();
-    renderDayTodos();
-    renderGeneralTodos();
-    renderMealGuide();
-    renderWeeklyRecap();
-    syncActiveRailOnScroll();
-    scheduleWeeklyReset();
-    document.addEventListener("visibilitychange", () => {
-      if (!document.hidden) refreshWeeklyChecklist();
-    });
-  </script>
-</body>
-</html>
+          moveBtn.textContent =
