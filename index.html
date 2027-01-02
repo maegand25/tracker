@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>4-Week Solo Reset Dashboard</title>
+  <title>Personal Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -746,7 +746,7 @@
       display: grid;
       grid-template-columns: repeat(12, minmax(0, 1fr));
       gap: 16px;
-      align-items: start;
+      align-items: stretch;
     }
 
     .span-12 { grid-column: span 12; }
@@ -756,8 +756,15 @@
     .span-5  { grid-column: span 5; }
     .span-4  { grid-column: span 4; }
 
+    .left-stack {
+      grid-column: span 7;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
     .right-stack {
-      grid-column: span 4;
+      grid-column: span 5;
       display: flex;
       flex-direction: column;
       gap: 16px;
@@ -1223,6 +1230,27 @@
        ========================================================================== */
     @media (max-width: 1120px) {
       .workspace {
+        grid-template-columns: 185px minmax(0, 1fr);
+        gap: 14px;
+      }
+
+      .side-rail {
+        position: sticky;
+        top: 84px;
+      }
+
+      .rail-nav {
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      .meal-week-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 860px) {
+      .workspace {
         grid-template-columns: 1fr;
       }
 
@@ -1236,12 +1264,6 @@
         gap: 6px;
       }
 
-      .meal-week-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 860px) {
       .hero-banner {
         grid-template-columns: 1fr;
       }
@@ -1251,7 +1273,7 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
-      .span-8, .span-7, .span-6, .span-5, .span-4, .right-stack {
+      .span-8, .span-7, .span-6, .span-5, .span-4, .left-stack, .right-stack {
         grid-column: span 12;
       }
     }
@@ -1278,7 +1300,7 @@
       <div class="brand-block">
         <div class="brand-badge" aria-hidden="true">🌿</div>
         <div>
-          <h1 class="brand-title">4-Week Solo Reset Dashboard</h1>
+          <h1 class="brand-title">Personal Dashboard</h1>
           <div class="brand-sub">
             <span id="activeDateLabel">Loading date...</span>
             <span class="mode-pill" id="modeBadge">Personal Space</span>
@@ -1314,7 +1336,7 @@
          ====================================================================== -->
     <section class="hero-banner" aria-label="Daily overview banner">
       <div>
-        <div class="hero-eyebrow" id="heroDayTag">Solo Reset Rhythm</div>
+        <div class="hero-eyebrow" id="heroDayTag">Goal, Habit &amp; Lifestyle Tracker</div>
         <h2 class="hero-title" id="heroGreeting">Steady, gentle momentum today</h2>
         <p class="hero-copy" id="heroSummaryLine">
           Track what supports your energy today without pressure—habits, hydration, meals, and small wins.
@@ -1416,35 +1438,79 @@
       </aside>
 
       <main class="dashboard-grid" id="dashboardGrid">
-        <!-- 1. DAILY HABITS -->
-        <section class="card span-7" id="habitsCard" data-modes="all,daily-reset,today">
-          <div class="card-header">
-            <div class="card-title-wrap">
-              <div class="card-icon">✅</div>
-              <div>
-                <h2 class="card-title">Daily Habits</h2>
-                <p class="card-subtitle" id="habitsProgressLabel">0 of 0 completed today</p>
+        <!-- LEFT STACK: DAILY HABITS + PROMISE & GRATITUDE -->
+        <div class="left-stack" id="leftDailyStack" data-modes="all,daily-reset,today">
+          <!-- 1. DAILY HABITS -->
+          <section class="card" id="habitsCard" data-modes="all,daily-reset,today">
+            <div class="card-header">
+              <div class="card-title-wrap">
+                <div class="card-icon">✅</div>
+                <div>
+                  <h2 class="card-title">Daily Habits</h2>
+                  <p class="card-subtitle" id="habitsProgressLabel">0 of 0 completed today</p>
+                </div>
+              </div>
+              <div class="card-actions">
+                <button type="button" class="mini-btn" id="uncheckAllHabitsBtn">Uncheck all</button>
+                <button type="button" class="collapse-btn" data-collapse="habitsBody" aria-label="Toggle Daily Habits">−</button>
               </div>
             </div>
-            <div class="card-actions">
-              <button type="button" class="mini-btn" id="uncheckAllHabitsBtn">Uncheck all</button>
-              <button type="button" class="collapse-btn" data-collapse="habitsBody" aria-label="Toggle Daily Habits">−</button>
+
+            <div class="card-body" id="habitsBody">
+              <div class="progress-track" style="margin-bottom: 12px;">
+                <div class="progress-fill" id="habitsProgressBar"></div>
+              </div>
+
+              <div class="item-list" id="habitsList"></div>
+
+              <form class="row-form" id="addHabitForm">
+                <input type="text" class="input grow" id="newHabitInput" placeholder="Add a daily habit (e.g., Morning sunlight)..." required />
+                <input type="text" class="input grow" id="newHabitDetailsInput" placeholder="Optional details (e.g., Go outside first thing, morning meditation)..." />
+                <button type="submit" class="primary-btn">+ Add Habit</button>
+              </form>
             </div>
-          </div>
+          </section>
 
-          <div class="card-body" id="habitsBody">
-            <div class="progress-track" style="margin-bottom: 12px;">
-              <div class="progress-fill" id="habitsProgressBar"></div>
+          <!-- PROMISE FOR THE DAY -->
+          <section class="card" id="promiseCard" data-modes="all,daily-reset,today">
+            <div class="card-header">
+              <div class="card-title-wrap">
+                <div class="card-icon rose">💌</div>
+                <div>
+                  <h2 class="card-title">Promise For The Day</h2>
+                  <p class="card-subtitle">A gentle commitment to yourself today</p>
+                </div>
+              </div>
+              <div class="card-actions">
+                <button type="button" class="collapse-btn" data-collapse="promiseBody" aria-label="Toggle Promise">−</button>
+              </div>
             </div>
 
-            <div class="item-list" id="habitsList"></div>
+            <div class="card-body" id="promiseBody">
+              <textarea class="textarea" id="promiseInput" placeholder="Today I promise myself that I will..."></textarea>
+            </div>
+          </section>
 
-            <form class="row-form" id="addHabitForm">
-              <input type="text" class="input grow" id="newHabitInput" placeholder="Add a daily habit (e.g., Morning sunlight)..." required />
-              <button type="submit" class="primary-btn">+ Add Habit</button>
-            </form>
-          </div>
-        </section>
+          <!-- ONE THING GRATEFUL / HAPPY / LUCKY FOR -->
+          <section class="card" id="gratitudeCard" data-modes="all,daily-reset,today">
+            <div class="card-header">
+              <div class="card-title-wrap">
+                <div class="card-icon butter">🌻</div>
+                <div>
+                  <h2 class="card-title">One Thing I'm Grateful / Happy / Lucky For</h2>
+                  <p class="card-subtitle">Anchor one bright detail from today</p>
+                </div>
+              </div>
+              <div class="card-actions">
+                <button type="button" class="collapse-btn" data-collapse="gratitudeBody" aria-label="Toggle Gratitude">−</button>
+              </div>
+            </div>
+
+            <div class="card-body" id="gratitudeBody">
+              <textarea class="textarea" id="gratitudeInput" placeholder="One moment, person, or detail that felt warm today..."></textarea>
+            </div>
+          </section>
+        </div>
 
         <!-- RIGHT STACK: WATER + MOOD/ENERGY/FOCUS + SLEEP -->
         <div class="right-stack" id="rightCheckinStack" data-modes="all,daily-reset,today">
@@ -2296,10 +2362,10 @@
         generalFilter: "all",
 
         dailyHabits: [
-          { id: "h1", title: "Morning sunlight & fresh air (10 min)" },
-          { id: "h2", title: "Nourishing breakfast before caffeine" },
-          { id: "h3", title: "20-minute screen-free wind-down" },
-          { id: "h4", title: "Evening kitchen & counter reset" }
+          { id: "h1", title: "Morning sunlight & fresh air (10 min)", details: "Go outside first thing in the morning, morning meditation" },
+          { id: "h2", title: "Nourishing breakfast before caffeine", details: "" },
+          { id: "h3", title: "20-minute screen-free wind-down", details: "" },
+          { id: "h4", title: "Evening kitchen & counter reset", details: "" }
         ],
         dailyByDate: {
           [today]: { h1: true, h2: true, h3: false, h4: false }
@@ -2417,7 +2483,7 @@
         chapters: [
           {
             id: "ch1",
-            title: "4-Week Solo Reset",
+            title: "Goal, Habit & Lifestyle Tracker",
             nextStep: "Keep daily habits light and consistent through Sunday",
             done: false
           }
@@ -2849,7 +2915,7 @@
         if (val !== null) snapshot[k] = val;
       });
       return {
-        app: "4-Week Solo Reset Dashboard",
+        app: "Personal Dashboard",
         schemaVersion: 5,
         exportedAt: new Date().toISOString(),
         mode: isTemplateMode ? "template" : "personal",
@@ -2865,7 +2931,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = `solo-reset-backup-${getLocalDateKey(new Date())}.json`;
+        a.download = `personal-dashboard-backup-${getLocalDateKey(new Date())}.json`;
         document.body.appendChild(a);
         a.click();
         a.remove();
@@ -2981,7 +3047,7 @@
       document.getElementById("templateModeBtn").textContent = isTemplateMode ? "👤 Personal Mode" : "✨ Template Mode";
 
       const isToday = dKey === getLocalDateKey(new Date());
-      document.getElementById("heroDayTag").textContent = isToday ? "Today • Solo Reset Rhythm" : `Viewing ${formatFriendlyDate(dKey)}`;
+      document.getElementById("heroDayTag").textContent = isToday ? "Today • Goal, Habit & Lifestyle Tracker" : `Viewing ${formatFriendlyDate(dKey)}`;
 
       const dayMap = state.dailyByDate[dKey] || {};
       const doneHabits = state.dailyHabits.filter((h) => Boolean(dayMap[h.id])).length;
@@ -3101,16 +3167,29 @@
           cb.className = "check-box";
           cb.checked = checked;
           cb.addEventListener("change", () => {
-            state.dailyByDate[dKey][habit.id] = cb.checked;
+            dayMap[habit.id] = cb.checked;
             saveState();
           });
 
-          const titleSpan = document.createElement("span");
+          const titleWrap = document.createElement("div");
+          titleWrap.style.minWidth = "0";
+
+          const titleSpan = document.createElement("div");
           titleSpan.className = `row-title ${checked ? "done" : ""}`;
           titleSpan.textContent = habit.title;
 
+          titleWrap.appendChild(titleSpan);
+
+          if (habit.details && habit.details.trim()) {
+            const detailSpan = document.createElement("div");
+            detailSpan.className = "row-meta";
+            detailSpan.style.marginTop = "2px";
+            detailSpan.textContent = habit.details;
+            titleWrap.appendChild(detailSpan);
+          }
+
           main.appendChild(cb);
-          main.appendChild(titleSpan);
+          main.appendChild(titleWrap);
 
           const actions = document.createElement("div");
           actions.className = "row-actions";
@@ -3121,8 +3200,12 @@
           editBtn.textContent = "Edit";
           editBtn.addEventListener("click", () => {
             const nextTitle = prompt("Edit habit name:", habit.title);
-            if (nextTitle && nextTitle.trim()) {
+            if (nextTitle !== null && nextTitle.trim()) {
               habit.title = nextTitle.trim();
+              const nextDetails = prompt("Edit habit details (optional):", habit.details || "");
+              if (nextDetails !== null) {
+                habit.details = nextDetails.trim();
+              }
               saveState();
             }
           });
@@ -4259,10 +4342,16 @@
       document.getElementById("addHabitForm").addEventListener("submit", (e) => {
         e.preventDefault();
         const inp = document.getElementById("newHabitInput");
+        const detailsInp = document.getElementById("newHabitDetailsInput");
         const val = inp.value.trim();
         if (!val) return;
-        state.dailyHabits.push({ id: uid("h"), title: val });
+        state.dailyHabits.push({
+          id: uid("h"),
+          title: val,
+          details: detailsInp ? detailsInp.value.trim() : ""
+        });
         inp.value = "";
+        if (detailsInp) detailsInp.value = "";
         saveState();
       });
 
