@@ -48,6 +48,121 @@
       --transition: 180ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+    /* Corner Color & Theme Settings Customizer */
+    .theme-fab {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 75;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-float);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: transform var(--transition), background var(--transition), border-color var(--transition);
+    }
+
+    .theme-fab:hover {
+      transform: translateY(-2px);
+      background: var(--surface-soft);
+      border-color: var(--accent);
+    }
+
+    .theme-popover {
+      position: fixed;
+      right: 20px;
+      bottom: 70px;
+      z-index: 78;
+      width: min(340px, calc(100vw - 32px));
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-xl);
+      padding: 16px;
+      box-shadow: var(--shadow-float);
+      display: none;
+    }
+
+    .theme-popover.open {
+      display: block;
+      animation: fadeSlideIn 180ms ease;
+    }
+
+    .theme-presets-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+
+    .theme-preset-btn {
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      border-radius: var(--radius-md);
+      padding: 8px 10px;
+      text-align: left;
+      font-size: 0.76rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    .theme-preset-btn:hover,
+    .theme-preset-btn.active {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .theme-swatch-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+    }
+
+    .theme-color-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--line);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .theme-color-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .theme-color-input {
+      width: 32px;
+      height: 28px;
+      padding: 0;
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .theme-hex-label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      min-width: 60px;
+      text-align: right;
+    }
+
     * {
       box-sizing: border-box;
     }
@@ -1967,6 +2082,72 @@
   <!-- TOAST CONTAINER -->
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
+  <!-- CORNER COLOR & THEME SETTINGS BUTTON + POPOVER -->
+  <button
+    type="button"
+    class="theme-fab"
+    id="themeFabBtn"
+    aria-label="Customize colors and theme"
+    title="Customize colors and theme"
+  >
+    <span aria-hidden="true">🎨</span>
+    <span>Theme</span>
+  </button>
+
+  <div
+    class="theme-popover"
+    id="themePopover"
+    role="dialog"
+    aria-label="Color and theme settings"
+  >
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+      <div>
+        <h3 class="serif" style="margin:0; font-size:1rem;">Colors &amp; Theme</h3>
+        <div class="row-meta">Saved locally &amp; included in JSON backups</div>
+      </div>
+      <button type="button" class="icon-btn" id="closeThemePopoverBtn" aria-label="Close theme settings">✕</button>
+    </div>
+
+    <div class="row-meta" style="font-weight:700; margin-top:12px;">One-Click Presets</div>
+    <div class="theme-presets-grid" id="themePresetsGrid"></div>
+
+    <div class="row-meta" style="font-weight:700; margin-bottom:4px;">Custom Colors</div>
+    <div>
+      <label class="theme-color-row" for="pickerBg">
+        <span>Background</span>
+        <span class="theme-color-control">
+          <span class="theme-hex-label" id="hexBg">#f3ece2</span>
+          <input type="color" class="theme-color-input" id="pickerBg" value="#f3ece2" />
+        </span>
+      </label>
+      <label class="theme-color-row" for="pickerSurface">
+        <span>Card Surface</span>
+        <span class="theme-color-control">
+          <span class="theme-hex-label" id="hexSurface">#fffaf2</span>
+          <input type="color" class="theme-color-input" id="pickerSurface" value="#fffaf2" />
+        </span>
+      </label>
+      <label class="theme-color-row" for="pickerAccent">
+        <span>Accent</span>
+        <span class="theme-color-control">
+          <span class="theme-hex-label" id="hexAccent">#9a674f</span>
+          <input type="color" class="theme-color-input" id="pickerAccent" value="#9a674f" />
+        </span>
+      </label>
+      <label class="theme-color-row" for="pickerInk" style="border-bottom:none;">
+        <span>Text Color</span>
+        <span class="theme-color-control">
+          <span class="theme-hex-label" id="hexInk">#3a3028</span>
+          <input type="color" class="theme-color-input" id="pickerInk" value="#3a3028" />
+        </span>
+      </label>
+    </div>
+
+    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+      <button type="button" class="ghost-btn" id="resetThemeColorsBtn">Reset to Default Colors</button>
+    </div>
+  </div>
+
   <script>
     /* ========================================================================
        1. STORAGE KEYS, DATES & INITIAL SEED DATA
@@ -1977,19 +2158,67 @@
       TEMPLATE_STATE: "solo_reset_template_v5",
       COLLAPSED: "solo_reset_collapsed_v5",
       FOCUS_MODE: "solo_reset_focus_mode_v5",
-      LAST_BACKUP: "solo_reset_last_backup_v5"
+      LAST_BACKUP: "solo_reset_last_backup_v5",
+      THEME_COLORS: "reset_theme_colors_v1"
     };
 
-    const MOOD_OPTIONS = [
-      { label: "Calm", emoji: "🌿" },
-      { label: "Bright", emoji: "☀️" },
-      { label: "Grounded", emoji: "🪨" },
-      { label: "Tender", emoji: "🌷" },
-      { label: "Tired", emoji: "☁️" }
+    const THEME_PRESETS = [
+      {
+        id: "warm-cream",
+        name: "Warm Cream & Terracotta",
+        bg: "#f3ece2",
+        surface: "#fffaf2",
+        accent: "#9a674f",
+        ink: "#3a3028",
+        line: "#e7d8c7",
+        muted: "#7d6d60",
+        spendingGreen: "#657652"
+      },
+      {
+        id: "sage-botanical",
+        name: "Sage Botanical",
+        bg: "#eef3ec",
+        surface: "#fafcf8",
+        accent: "#4e7356",
+        ink: "#263328",
+        line: "#d4dfd0",
+        muted: "#627365",
+        spendingGreen: "#4e7356"
+      },
+      {
+        id: "soft-lavender",
+        name: "Soft Lavender",
+        bg: "#f3eef7",
+        surface: "#fcf9ff",
+        accent: "#7d5c94",
+        ink: "#32283a",
+        line: "#dfd4e8",
+        muted: "#72647d",
+        spendingGreen: "#5f7a68"
+      },
+      {
+        id: "calm-slate",
+        name: "Calm Slate & Sand",
+        bg: "#edf1f4",
+        surface: "#f8fafc",
+        accent: "#4d6b80",
+        ink: "#26313a",
+        line: "#d2dce3",
+        muted: "#60707c",
+        spendingGreen: "#537568"
+      }
     ];
 
     const ENERGY_OPTIONS = ["Low", "Steady", "Energized"];
     const FOCUS_OPTIONS = ["Scattered", "Gentle", "Locked In"];
+    const MOOD_OPTIONS = [
+      { emoji: "😊", label: "Happy" },
+      { emoji: "😌", label: "Calm" },
+      { emoji: "🙏", label: "Grateful" },
+      { emoji: "🙂", label: "Steady" },
+      { emoji: "😴", label: "Tired" },
+      { emoji: "😬", label: "Anxious" }
+    ];
 
     const BAKING_CHIPS = [
       "Room-temp butter",
@@ -2241,108 +2470,222 @@
     /* ========================================================================
        2. GLOBAL STATE & SAFE LOCALSTORAGE HELPERS
        ======================================================================== */
-    let isTemplateMode = localStorage.getItem(STORAGE_KEYS.MODE) === "template";
-    let state = loadStateForMode(isTemplateMode);
-    let collapsedSections = safeParseJson(localStorage.getItem(STORAGE_KEYS.COLLAPSED), {});
-    let activeFocusMode = localStorage.getItem(STORAGE_KEYS.FOCUS_MODE) || "all";
-    let calViewDate = parseDateKey(state.selectedDate);
-    let pendingRestorePayload = null;
-
     function safeParseJson(raw, fallback) {
-      if (!raw) return fallback;
+      if (raw === null || raw === undefined || raw === "") return fallback;
       try {
-        return JSON.parse(raw);
-      } catch (err) {
-        console.warn("JSON parse fallback:", err);
+        const parsed = JSON.parse(raw);
+        return parsed === null ? fallback : parsed;
+      } catch (_err) {
         return fallback;
       }
     }
 
     function loadStateForMode(templateMode) {
-      const key = templateMode ? STORAGE_KEYS.TEMPLATE_STATE : STORAGE_KEYS.PERSONAL_STATE;
-      const raw = localStorage.getItem(key);
-      const base = createDefaultData(templateMode);
-      if (!raw) return base;
-      const parsed = safeParseJson(raw, null);
-      if (!parsed || typeof parsed !== "object") return base;
+      const storageKey = templateMode ? STORAGE_KEYS.TEMPLATE_STATE : STORAGE_KEYS.PERSONAL_STATE;
+      const saved = safeParseJson(localStorage.getItem(storageKey), null);
+      const defaults = createDefaultData(templateMode);
+      if (!saved || typeof saved !== "object") {
+        return defaults;
+      }
       return {
-        ...base,
-        ...parsed,
-        spending: {
-          "1": { cap: 250, items: [], ...(parsed.spending?.["1"] || {}) },
-          "2": { cap: 250, items: [], ...(parsed.spending?.["2"] || {}) },
-          "3": { cap: 250, items: [], ...(parsed.spending?.["3"] || {}) },
-          "4": { cap: 250, items: [], ...(parsed.spending?.["4"] || {}) }
-        },
-        hosting: {
-          ...base.hosting,
-          ...(parsed.hosting || {})
-        }
+        ...defaults,
+        ...saved,
+        hosting: { ...defaults.hosting, ...(saved.hosting || {}) },
+        spending: { ...defaults.spending, ...(saved.spending || {}) }
       };
     }
 
     function saveState() {
-      const key = isTemplateMode ? STORAGE_KEYS.TEMPLATE_STATE : STORAGE_KEYS.PERSONAL_STATE;
+      const storageKey = isTemplateMode ? STORAGE_KEYS.TEMPLATE_STATE : STORAGE_KEYS.PERSONAL_STATE;
       try {
-        localStorage.setItem(key, JSON.stringify(state));
+        localStorage.setItem(storageKey, JSON.stringify(state));
       } catch (err) {
-        showToast("Storage limit reached—consider downloading a JSON backup.");
+        console.error("Failed to save state:", err);
       }
       renderAll();
     }
 
     function saveCollapsedState() {
-      localStorage.setItem(STORAGE_KEYS.COLLAPSED, JSON.stringify(collapsedSections));
+      try {
+        localStorage.setItem(STORAGE_KEYS.COLLAPSED, JSON.stringify(collapsedSections));
+      } catch (err) {
+        console.error("Failed to save collapsed state:", err);
+      }
     }
 
-    function showToast(message) {
-      const container = document.getElementById("toastContainer");
-      const toast = document.createElement("div");
-      toast.className = "toast";
-      toast.textContent = message;
-      container.appendChild(toast);
-      setTimeout(() => {
-        toast.style.opacity = "0";
-        toast.style.transform = "translateY(6px)";
-        toast.style.transition = "all 180ms ease";
-        setTimeout(() => toast.remove(), 190);
-      }, 2800);
-    }
-
-    /* ========================================================================
-       3. FOCUS MODES, COLLAPSIBLE SECTIONS & WEEKLY REFLECTION STRIP (PHASE 5)
-       ======================================================================== */
     function applyFocusMode(mode) {
       activeFocusMode = mode || "all";
-      localStorage.setItem(STORAGE_KEYS.FOCUS_MODE, activeFocusMode);
+      try {
+        localStorage.setItem(STORAGE_KEYS.FOCUS_MODE, activeFocusMode);
+      } catch (_err) {}
 
-      document.querySelectorAll(".focus-tab-btn").forEach((btn) => {
+      document.querySelectorAll("#focusTabs .focus-tab-btn").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.mode === activeFocusMode);
       });
 
-      const cards = document.querySelectorAll(".dashboard-grid .card, .right-stack");
-      cards.forEach((el) => {
-        const modesAttr = el.dataset.modes || "all";
-        const allowedModes = modesAttr.split(",").map((s) => s.trim());
-        const visible = activeFocusMode === "all" || allowedModes.includes(activeFocusMode);
+      document.querySelectorAll("#dashboardGrid [data-modes]").forEach((el) => {
+        const modes = (el.dataset.modes || "").split(",").map((m) => m.trim()).filter(Boolean);
+        const visible = activeFocusMode === "all" || modes.includes(activeFocusMode);
         el.classList.toggle("hidden-by-mode", !visible);
       });
-
-      const strip = document.getElementById("weeklyReflectionStrip");
-      if (strip) {
-        const showStrip = activeFocusMode !== "meals-groceries";
-        strip.classList.toggle("hidden-by-mode", !showStrip);
-      }
     }
 
     function applyCollapsibleSections() {
       document.querySelectorAll(".collapse-btn[data-collapse]").forEach((btn) => {
         const bodyId = btn.dataset.collapse;
         const bodyEl = document.getElementById(bodyId);
-        if (!bodyEl) return;
         const isCollapsed = Boolean(collapsedSections[bodyId]);
-        bodyEl.classList.toggle("collapsed", isCollapsed);
+        if (bodyEl) {
+          bodyEl.classList.toggle("collapsed", isCollapsed);
+        }
         btn.textContent = isCollapsed ? "+" : "−";
+      });
+    }
+
+    function showToast(message) {
+      const container = document.getElementById("toastContainer");
+      if (!container) return;
+      const toast = document.createElement("div");
+      toast.className = "toast";
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.remove();
+      }, 2600);
+    }
+
+    let isTemplateMode = localStorage.getItem(STORAGE_KEYS.MODE) === "template";
+    let state = loadStateForMode(isTemplateMode);
+    let collapsedSections = safeParseJson(localStorage.getItem(STORAGE_KEYS.COLLAPSED), {});
+    let activeFocusMode = localStorage.getItem(STORAGE_KEYS.FOCUS_MODE) || "all";
+    let calViewDate = parseDateKey(state.selectedDate);
+    let pendingRestorePayload = null;
+    let currentThemeColors = loadThemeColors();
+
+    function hexToRgb(hex) {
+      const clean = String(hex || "").replace("#", "");
+      if (clean.length !== 6) return { r: 243, g: 236, b: 226 };
+      return {
+        r: parseInt(clean.slice(0, 2), 16),
+        g: parseInt(clean.slice(2, 4), 16),
+        b: parseInt(clean.slice(4, 6), 16)
+      };
+    }
+
+    function rgbToHex(r, g, b) {
+      const clamp = (n) => Math.max(0, Math.min(255, Math.round(n)));
+      return `#${[clamp(r), clamp(g), clamp(b)].map((n) => n.toString(16).padStart(2, "0")).join("")}`;
+    }
+
+    function mixHex(hexA, hexB, weightB = 0.5) {
+      const a = hexToRgb(hexA);
+      const b = hexToRgb(hexB);
+      const w = Math.max(0, Math.min(1, weightB));
+      return rgbToHex(
+        a.r * (1 - w) + b.r * w,
+        a.g * (1 - w) + b.g * w,
+        a.b * (1 - w) + b.b * w
+      );
+    }
+
+    function loadThemeColors() {
+      const saved = safeParseJson(localStorage.getItem(STORAGE_KEYS.THEME_COLORS), null);
+      if (saved && typeof saved === "object" && saved.bg && saved.surface && saved.accent && saved.ink) {
+        return { ...THEME_PRESETS[0], ...saved };
+      }
+      return { ...THEME_PRESETS[0] };
+    }
+
+    function applyThemeColors(themeObj, persist = false) {
+      const root = document.documentElement.style;
+      const bg = themeObj.bg || "#f3ece2";
+      const surface = themeObj.surface || "#fffaf2";
+      const accent = themeObj.accent || "#9a674f";
+      const ink = themeObj.ink || "#3a3028";
+      const line = themeObj.line || mixHex(bg, ink, 0.14);
+      const muted = themeObj.muted || mixHex(surface, ink, 0.56);
+      const spendingGreen = themeObj.spendingGreen || "#657652";
+
+      currentThemeColors = {
+        id: themeObj.id || "custom",
+        name: themeObj.name || "Custom",
+        bg,
+        surface,
+        accent,
+        ink,
+        line,
+        muted,
+        spendingGreen
+      };
+
+      root.setProperty("--bg-cream", bg);
+      root.setProperty("--bg-warm", mixHex(bg, ink, 0.06));
+      root.setProperty("--surface", surface);
+      root.setProperty("--surface-soft", mixHex(surface, bg, 0.45));
+      root.setProperty("--accent", accent);
+      root.setProperty("--accent-dark", mixHex(accent, "#000000", 0.22));
+      root.setProperty("--accent-soft", mixHex(accent, surface, 0.84));
+      root.setProperty("--ink", ink);
+      root.setProperty("--ink-muted", muted);
+      root.setProperty("--ink-soft", mixHex(surface, ink, 0.42));
+      root.setProperty("--line", line);
+      root.setProperty("--line-strong", mixHex(line, ink, 0.14));
+      root.setProperty("--spending-green", spendingGreen);
+
+      if (persist) {
+        localStorage.setItem(STORAGE_KEYS.THEME_COLORS, JSON.stringify(currentThemeColors));
+      }
+
+      syncThemeControlsUI();
+    }
+
+    function syncThemeControlsUI() {
+      const pBg = document.getElementById("pickerBg");
+      const pSurface = document.getElementById("pickerSurface");
+      const pAccent = document.getElementById("pickerAccent");
+      const pInk = document.getElementById("pickerInk");
+      if (!pBg) return;
+
+      pBg.value = currentThemeColors.bg;
+      pSurface.value = currentThemeColors.surface;
+      pAccent.value = currentThemeColors.accent;
+      pInk.value = currentThemeColors.ink;
+
+      document.getElementById("hexBg").textContent = currentThemeColors.bg.toLowerCase();
+      document.getElementById("hexSurface").textContent = currentThemeColors.surface.toLowerCase();
+      document.getElementById("hexAccent").textContent = currentThemeColors.accent.toLowerCase();
+      document.getElementById("hexInk").textContent = currentThemeColors.ink.toLowerCase();
+
+      document.querySelectorAll(".theme-preset-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.presetId === currentThemeColors.id);
+      });
+    }
+
+    function renderThemePresets() {
+      const grid = document.getElementById("themePresetsGrid");
+      if (!grid) return;
+      grid.innerHTML = "";
+      THEME_PRESETS.forEach((preset) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `theme-preset-btn ${currentThemeColors.id === preset.id ? "active" : ""}`;
+        btn.dataset.presetId = preset.id;
+
+        const swatch = document.createElement("span");
+        swatch.className = "theme-swatch-dot";
+        swatch.style.background = `linear-gradient(135deg, ${preset.bg} 0%, ${preset.bg} 45%, ${preset.accent} 46%, ${preset.accent} 100%)`;
+
+        const label = document.createElement("span");
+        label.textContent = preset.name;
+
+        btn.appendChild(swatch);
+        btn.appendChild(label);
+        btn.addEventListener("click", () => {
+          applyThemeColors(preset, true);
+          showToast(`Applied ${preset.name}`);
+        });
+
+        grid.appendChild(btn);
       });
     }
 
@@ -2600,6 +2943,8 @@
         state = loadStateForMode(isTemplateMode);
         collapsedSections = safeParseJson(localStorage.getItem(STORAGE_KEYS.COLLAPSED), {});
         activeFocusMode = localStorage.getItem(STORAGE_KEYS.FOCUS_MODE) || "all";
+        currentThemeColors = loadThemeColors();
+        applyThemeColors(currentThemeColors, false);
         calViewDate = parseDateKey(state.selectedDate);
 
         pendingRestorePayload = null;
@@ -4270,10 +4615,60 @@
         state.gratitudeByDate[state.selectedDate] = e.target.value;
         saveState();
       });
+
+      // Corner Color & Theme Settings Customizer
+      const themeFabBtn = document.getElementById("themeFabBtn");
+      const themePopover = document.getElementById("themePopover");
+      const closeThemePopoverBtn = document.getElementById("closeThemePopoverBtn");
+
+      themeFabBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        themePopover.classList.toggle("open");
+      });
+
+      closeThemePopoverBtn.addEventListener("click", () => {
+        themePopover.classList.remove("open");
+      });
+
+      document.addEventListener("click", (e) => {
+        if (themePopover.classList.contains("open") && !themePopover.contains(e.target) && !themeFabBtn.contains(e.target)) {
+          themePopover.classList.remove("open");
+        }
+      });
+
+      const handleColorInput = () => {
+        const bg = document.getElementById("pickerBg").value;
+        const surface = document.getElementById("pickerSurface").value;
+        const accent = document.getElementById("pickerAccent").value;
+        const ink = document.getElementById("pickerInk").value;
+        applyThemeColors({
+          id: "custom",
+          name: "Custom",
+          bg,
+          surface,
+          accent,
+          ink,
+          line: mixHex(bg, ink, 0.14),
+          muted: mixHex(surface, ink, 0.56),
+          spendingGreen: currentThemeColors.spendingGreen || "#657652"
+        }, true);
+      };
+
+      ["pickerBg", "pickerSurface", "pickerAccent", "pickerInk"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", handleColorInput);
+      });
+
+      document.getElementById("resetThemeColorsBtn").addEventListener("click", () => {
+        localStorage.removeItem(STORAGE_KEYS.THEME_COLORS);
+        applyThemeColors(THEME_PRESETS[0], false);
+        showToast("Restored default Warm Cream & Terracotta colors");
+      });
     }
 
     // Initialize dashboard
     document.addEventListener("DOMContentLoaded", () => {
+      renderThemePresets();
+      applyThemeColors(currentThemeColors, false);
       bindEvents();
       applyFocusMode(activeFocusMode);
       applyCollapsibleSections();
