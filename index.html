@@ -1085,7 +1085,7 @@
     .meal-week-grid {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 8px;
+      gap: 10px;
       margin-top: 10px;
     }
 
@@ -1093,7 +1093,7 @@
       background: var(--surface-soft);
       border: 1px solid var(--line);
       border-radius: var(--radius-md);
-      padding: 9px;
+      padding: 10px;
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -1101,11 +1101,11 @@
     }
 
     .meal-day-head {
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 700;
       color: var(--accent-dark);
       border-bottom: 1px solid var(--line);
-      padding-bottom: 4px;
+      padding-bottom: 5px;
     }
 
     .meal-slot-label {
@@ -1113,15 +1113,60 @@
       font-weight: 700;
       text-transform: uppercase;
       color: var(--ink-soft);
+      margin-top: 2px;
     }
 
     .meal-slot-input {
       width: 100%;
+      min-height: 44px;
       border: 1px solid var(--line);
       background: var(--surface);
-      border-radius: 8px;
-      padding: 5px 7px;
-      font-size: 0.76rem;
+      border-radius: 9px;
+      padding: 6px 8px;
+      font-size: 0.8rem;
+      line-height: 1.35;
+      resize: vertical;
+    }
+
+    .meal-slot-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .meal-popout-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(44, 39, 35, 0.45);
+      backdrop-filter: blur(4px);
+      z-index: 72;
+      display: none;
+    }
+
+    .meal-popout-backdrop.open {
+      display: block;
+    }
+
+    .card.meal-popped-out {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 74;
+      width: min(1240px, calc(100vw - 32px));
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+      box-shadow: var(--shadow-float);
+      border-color: var(--accent);
+    }
+
+    .card.meal-popped-out .meal-week-grid {
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .card.meal-popped-out .meal-slot-input {
+      min-height: 56px;
+      font-size: 0.84rem;
     }
 
     .recipe-grid {
@@ -1244,7 +1289,8 @@
         gap: 3px;
       }
 
-      .meal-week-grid {
+      .meal-week-grid,
+      .card.meal-popped-out .meal-week-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
@@ -1755,7 +1801,7 @@
         </section>
 
         <!-- 7. PANTRY & FRIDGE STAPLES + WEEKLY MEAL LINEUP -->
-        <section class="card span-5" id="pantryCard" data-modes="all,meals-groceries">
+        <section class="card span-4" id="pantryCard" data-modes="all,meals-groceries">
           <div class="card-header">
             <div class="card-title-wrap">
               <div class="card-icon butter">🧺</div>
@@ -1778,7 +1824,7 @@
           </div>
         </section>
 
-        <section class="card span-7" id="mealLineupCard" data-modes="all,meals-groceries">
+        <section class="card span-8" id="mealLineupCard" data-modes="all,meals-groceries">
           <div class="card-header">
             <div class="card-title-wrap">
               <div class="card-icon peach">🥗</div>
@@ -1792,6 +1838,7 @@
               <button type="button" class="mini-btn" id="mealCurrWeekBtn">Current</button>
               <button type="button" class="mini-btn" id="mealNextWeekBtn">Next ›</button>
               <button type="button" class="mini-btn" id="pullMealsToTodoBtn" title="Send planned meals to General To Do">→ To Do</button>
+              <button type="button" class="mini-btn" id="popoutMealCardBtn" aria-pressed="false" title="Pop Weekly Meal Lineup out in front of the page">⤢ Pop Out</button>
               <button type="button" class="collapse-btn" data-collapse="mealLineupBody" aria-label="Toggle Meal Lineup">−</button>
             </div>
           </div>
@@ -2147,6 +2194,9 @@
 
   <!-- TOAST CONTAINER -->
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- MEAL LINEUP POP-OUT BACKDROP -->
+  <div class="meal-popout-backdrop" id="mealPopoutBackdrop" aria-hidden="true"></div>
 
   <!-- CORNER COLOR & THEME SETTINGS BUTTON + POPOVER -->
   <button
@@ -2627,6 +2677,27 @@
     let calViewDate = parseDateKey(state.selectedDate);
     let pendingRestorePayload = null;
     let currentThemeColors = loadThemeColors();
+    let isMealCardPoppedOut = false;
+
+    function setMealCardPopout(poppedOut) {
+      isMealCardPoppedOut = Boolean(poppedOut);
+      const card = document.getElementById("mealLineupCard");
+      const backdrop = document.getElementById("mealPopoutBackdrop");
+      const btn = document.getElementById("popoutMealCardBtn");
+
+      if (isMealCardPoppedOut && collapsedSections["mealLineupBody"]) {
+        collapsedSections["mealLineupBody"] = false;
+        saveCollapsedState();
+        applyCollapsibleSections();
+      }
+
+      if (card) card.classList.toggle("meal-popped-out", isMealCardPoppedOut);
+      if (backdrop) backdrop.classList.toggle("open", isMealCardPoppedOut);
+      if (btn) {
+        btn.setAttribute("aria-pressed", String(isMealCardPoppedOut));
+        btn.textContent = isMealCardPoppedOut ? "⤡ Dock Card" : "⤢ Pop Out";
+      }
+    }
 
     function hexToRgb(hex) {
       const clean = String(hex || "").replace("#", "");
@@ -3742,8 +3813,8 @@
           lbl.className = "meal-slot-label";
           lbl.textContent = slot;
 
-          const inp = document.createElement("input");
-          inp.type = "text";
+          const inp = document.createElement("textarea");
+          inp.rows = 2;
           inp.className = "meal-slot-input";
           inp.value = weekMeals[dayName][slot] || "";
           inp.placeholder = slot === "bake" ? "Bake / treat..." : `${slot}...`;
@@ -4539,6 +4610,17 @@
       document.getElementById("mealNextWeekBtn").addEventListener("click", () => {
         state.mealWeekStart = addDays(state.mealWeekStart, 7);
         saveState();
+      });
+      document.getElementById("popoutMealCardBtn").addEventListener("click", () => {
+        setMealCardPopout(!isMealCardPoppedOut);
+      });
+      document.getElementById("mealPopoutBackdrop").addEventListener("click", () => {
+        setMealCardPopout(false);
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && isMealCardPoppedOut) {
+          setMealCardPopout(false);
+        }
       });
       document.getElementById("pullMealsToTodoBtn").addEventListener("click", () => {
         const wkMeals = state.mealsByWeek[state.mealWeekStart] || {};
